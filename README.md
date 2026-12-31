@@ -1,1 +1,4 @@
-# horus-vision
+# Horus Vision V3
+Sube todos los archivos a la raíz del repositorio GitHub existente. Conserva el workflow de Pages. Abre https://brahimsd10-cpu.github.io/horus-vision/ en Chrome y concede permiso de cámara. Encuadra el gráfico de otro dispositivo, sin indicadores coloreados ni menús. Ajusta los recortes. Demo e imagen fija disponibles. La cámara analiza cada 150 ms como máximo, dependiendo del dispositivo.
+
+Los indicadores son aproximaciones en píxeles, no datos del mercado. RSI usa una ventana simple, MACD es la diferencia de EMA sin línea de señal. No hay feed OTC ni predicción validada. No operar con estas hipótesis. La última vela visible se excluye; no se verifica su cierre. La regularidad mide espaciado, no precisión ni rentabilidad. Las líneas de rango son extremos visuales, no soportes/resistencias confirmados.
