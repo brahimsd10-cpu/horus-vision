@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horus Vision 4 · Laboratorio de velas</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:0 4% 32px;background:#090d15;color:#edf2ff;font:14px/1.5 system-ui,sans-serif;color-scheme:dark;--mint:#56e4bf;--line:#253144;--dim:#a1afc5}
+header,.row,nav,button,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:2px;font-size:17px}.brand span{color:var(--mint);font-weight:450;margin-left:-5px}
+small,.muted,footer,summary,label{color:var(--dim);font-size:13px}
+.tag,.cap{font-size:11px;font-weight:650;letter-spacing:1.3px;text-transform:uppercase}
+.tag{background:#163433;color:var(--mint);padding:4px 9px;border-radius:6px}
+h1{font-size:clamp(24px,3vw,32px);letter-spacing:-1px;margin:0}h2{font-size:16px;margin:0}
+nav{margin:26px 0 20px;justify-content:space-between}
+button,select{font:inherit;font-weight:550;background:#192336;border:1px solid #303e55;color:inherit;padding:10px 15px;border-radius:10px;cursor:pointer;min-height:42px}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#start{background:var(--mint);color:#062820;border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(305px,1fr);gap:16px}
+section,aside,details{background:#111927;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pad,aside,details{padding:20px}
+select{background:#101927;padding:7px 9px;min-height:36px;font-size:13px}
+#stage{background:#090f1a;position:relative;display:grid;place-items:center;min-height:200px}
+canvas{width:100%;max-height:65vh;object-fit:contain;display:block}
+input{accent-color:var(--mint);vertical-align:middle;cursor:pointer}
+.ranges,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+input[type=range]{width:100%;margin:10px 0 0}
+output{float:right;color:#edf2ff;font-variant-numeric:tabular-nums}
+#status{margin:0 0 15px;font-size:13px;color:#c2cde0}
+#signal{font-size:26px;letter-spacing:-.8px;font-weight:680;margin:10px 0 4px}
+#detail{min-height:42px;margin:0 0 16px}
+.stats{background:#0b121f;border-radius:12px;padding:14px;gap:8px}
+strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+meter{width:100%;height:8px;display:block;appearance:none;background:none;margin:6px 0}
+meter::-webkit-meter-bar{background:#2a374b;border:0}meter::-webkit-meter-optimum-value{background:var(--mint)}
+.cap{color:var(--dim)}.metric{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:#bdc9de}
+b{color:#edf2ff;font:600 14px ui-monospace,monospace}
+#save{width:100%;justify-content:center;margin-top:18px}
+details{margin:16px 0;padding:14px 20px}summary{cursor:pointer;color:#dde7fa}
+footer{max-width:95%}video,[hidden]{display:none}
+@media(max-width:860px){main{grid-template-columns:1fr}nav{margin:18px 0 14px}.pad,aside{padding:15px}button{padding:9px 11px}.row{gap:7px}header{padding:15px 0}.brand{font-size:14px}header small{font-size:11px}#stage{min-height:140px}}
+</style></head><body>
+<header><div class="brand"><svg width="42" height="34" viewBox="0 0 46 36" fill="none" stroke="#56e4bf" stroke-width="2.5" stroke-linecap="round"><path d="M3 10Q16 -1 31 7L43 10M3 17Q20 1 41 16Q19 32 3 17ZM15 24V33M22 24Q27 35 35 28"/><circle cx="21" cy="16" r="5" fill="#56e4bf"/></svg>HORUS <span>VISION</span><small class="tag">V4</small></div><small>● &nbsp;Análisis local</small></header>
+<nav><h1>Laboratorio de velas</h1><div class="row">
+<button id="start"><svg viewBox="0 0 24 24"><path d="M2 7H7L9 4H15L17 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>Abrir cámara</button>
+<button id="upload"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M3 18L9 13L12 16L17 11L21 15"/></svg>Imagen</button>
+<button id="demo">Demo</button><button hidden id="stop">Detener</button></div></nav>
+<input type="file" id="file" accept="image/*" hidden><video muted playsinline id="video"></video>
+<main><section>
+<div class="row between pad"><div class="row"><select id="asset" aria-label="Activo manual"><option>EUR/USD OTC</option><option>GBP/USD OTC</option><option>Otro activo</option></select>
+<select id="tf" aria-label="Intervalo manual"><option>5 s</option><option>15 s</option><option>30 s</option><option selected>1 min</option><option>5 min</option></select></div><span class="tag" id="mode">Demo</span></div>
+<div id="stage"><canvas id="view" width="1060" height="530" aria-label="Gráfico de velas"></canvas></div>
+<div class="pad">
+<p role="status" id="status"></p>
+<div class="ranges"><label>Recorte lateral <output id="cx">0%</output><input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical <output id="cy">0%</output><input id="cropY" type="range" min="0" max="40" value="0"></label></div>
+<div class="row between" style="margin-top:13px"><label><input type="checkbox" id="marks" checked> Marcar cierres</label><label><input type="checkbox" id="lines" checked> EMA 9 y 21</label><button id="clear">Restablecer</button></div></div>
+</section>
+<aside><div class="cap">Lectura visual</div><div id="signal"></div><p id="detail" class="muted"></p>
+<div class="stats"><div><small>Velas usadas</small><strong id="count"></strong></div><div><small>Regularidad</small><strong id="score"></strong><meter id="bar" max="100"></meter></div></div>
+<div class="cap" style="margin-top:22px">Indicadores visuales</div>
+<div id="metrics"></div>
+<button id="save"><svg viewBox="0 0 24 24"><path d="M12 3V16M6 10L12 16L18 10M3 16V21H21V16"/></svg>Exportar lectura CSV</button>
+</aside></main>
+<details><summary>Guía de uso y cálculo</summary>
+<p>Abre la cámara desde HTTPS o carga una imagen. Encuadra un gráfico recto, con fondo neutro, velas verdes y rojas separadas y sin menús ni indicadores de color. Ajusta el recorte por cada lado hasta ver al menos 27 velas completas. La cámara se apaga al ocultar la página.</p>
+<p>Los puntos señalan cierres estimados. La cruz gris identifica la última vela detectada, que se descarta porque podría seguir abierta. Comprueba las marcas antes de interpretar la lectura. Las velas pequeñas, los reflejos y los colores parecidos pueden generar errores. La regularidad mide qué proporción de las separaciones se desvía como máximo un 35 % de la mediana.</p>
+<p>La altura se mide desde abajo en píxeles del lienzo analizado. Las medias exponenciales parten de una media simple. El RSI usa 14 cambios suavizados según Wilder. El MACD resta las EMA de 12 y 26, con señal EMA de 9 desde 34 velas. El rango incluye las mechas de las últimas 20 velas disponibles.</p>
+<p>El sesgo alcista requiere EMA 9 superior a EMA 21, MACD positivo y RSI entre 50 y 75. El bajista requiere la relación inversa, MACD negativo y RSI entre 25 y 50. Se exige un 80 % de regularidad. En cámara se requieren cuatro fotogramas consecutivos coincidentes. El CSV guarda la lectura visible al pulsar el botón.</p></details>
+<footer>Simulación educativa · Activo e intervalo manuales. Horus analiza píxeles en tu dispositivo. Sin cotizaciones OTC, predicción validada ni ejecución de órdenes. La regularidad no mide la probabilidad de acierto. No usar para operar.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), c=$('view'),ctx=c.getContext('2d',{willReadFrequently:true}),v=$('video');
+let source,stream,token=0,frame,last,streak=0,prev='',csv='',live=false;
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+function ema(a,n){
+ const out=Array(a.length).fill(null);
+ if(a.length>=n)out[n-1]=avg(a.slice(0,n));
+ for(let i=n;i<a.length;i++)out[i]=out[i-1]+2*(a[i]-out[i-1])/(n+1);
+ return out;
+}
+function rsi(p){
+ if(p.length<15)return null;
+ let g=0,l=0;
+ for(let i=1;i<p.length;i++){
+  const d=p[i]-p[i-1],k=i<=14?1:13/14;
+  g=g*k+Math.max(d,0)/14;l=l*k+Math.max(-d,0)/14;
+ }
+ return g+l?100*g/(g+l):50;
+}
+// Find contiguous bodies by colour and use the wider rows to separate wicks.
+function detect(data,w,h){
+ const mask=new Int8Array(w*h),cols=new Int32Array(w),out=[];
+ for(let i=0;i<mask.length;i++){
+  const j=i*4,r=data[j],g=data[j+1],b=data[j+2];
+  if(data[j+3]<120)continue;
+  mask[i]=g>65&&g-r>32&&g>b*1.025?1:r>75&&r-g>35&&r-b>22?-1:0;
+  cols[i%w]+=mask[i];
+ }
+ for(let x=0;x<w;){
+  if(Math.abs(cols[x])<2){x++;continue}
+  const left=x,s=Math.sign(cols[x]);
+  while(x<w&&cols[x]*s>=2)x++;
+  const width=x-left;
+  if(!left||x===w||width<3||width>w*.06)continue;
+  let top=h,bottom=-1,lo=h,hi=-1,best=0,run=0;
+  for(let y=0;y<h;y++){
+   let n=0;
+   for(let j=left;j<x;j++)if(mask[y*w+j]===s)n++;
+   if(n){lo=Math.min(lo,y);hi=y}
+   run=n>=width*.6?run+1:0;
+   if(run>best){best=run;top=y-run+1;bottom=y}
+  }
+  if(best>=2&&hi-lo>=4&&lo>0&&hi<h-1)out.push({x:(left+x-1)/2,lo,hi,close:h-1-(s>0?top:bottom)});
+ }
+ return out;
+}
+const fmt=x=>x==null?'—':x.toFixed(1);
+function show(all=[],advance=false){
+ const a=all.slice(0,-1),p=a.map(q=>q.close),n=p.length;
+ const gaps=a.slice(1).map((q,i)=>q.x-a[i].x).sort((x,y)=>x-y),mid=gaps[Math.floor(gaps.length/2)];
+ const reg=gaps.length?gaps.filter(x=>Math.abs(x-mid)<=mid*.35).length/gaps.length:0;
+ const fast=ema(p,9),slow=ema(p,21),short=ema(p,12),long=ema(p,26);
+ const mac=long.slice(25).map((x,i)=>short[i+25]-x),m=mac.at(-1),sig=ema(mac,9).at(-1),r=rsi(p);
+ const recent=a.slice(-20),range=n?Math.max(...recent.map(q=>q.hi))-Math.min(...recent.map(q=>q.lo)):null;
+ const d=fast.at(-1)-slow.at(-1);
+ const dir=d>0&&m>0&&r>50&&r<75?1:d<0&&m<0&&r<50&&r>25?-1:0;
+ const valid=n>=26&&reg>=.8;
+ if(advance){streak=valid?(prev===dir?streak+1:1):0;prev=dir}
+ const ready=valid&&(!live||streak>=4);
+ const title=!source?'Sin lectura':!valid?'Revisar encuadre':!ready?'Comprobando…':dir===1?'↗ Sesgo alcista':dir===-1?'↘ Sesgo bajista':'Sin sesgo claro';
+ $('signal').textContent=title;
+ $('signal').style.color=ready&&dir?(dir>0?'#56e4bf':'#ff8191'):'';
+ $('detail').textContent=!source?'Selecciona una fuente para empezar.':n<26?'Se necesitan 27 velas visibles. Ajusta el recorte.':!valid?'Espaciado irregular. Retira menús y líneas de color.':live?(ready?'Coincidencia en 4 fotogramas consecutivos.':streak+' de 4 fotogramas coincidentes.'):'Lectura de una sola imagen, sin comprobación temporal.';
+ $('count').textContent=n;$('score').textContent=gaps.length?Math.round(reg*100)+'%':'—';$('bar').value=100*reg;
+ const rows=[['RSI 14',r],['EMA 9 · px',fast.at(-1),'#ffc978'],['EMA 21 · px',slow.at(-1),'#a99aff'],['MACD · px',m],['Señal MACD · px',sig],['Rango · px',range]];
+ $('metrics').innerHTML=rows.map(([k,val,color])=>'<div class="row between metric"><span style="color:'+(color||'inherit')+'">'+k+'</span><b>'+fmt(val)+'</b></div>').join('');
+ $('save').disabled=!n;
+ csv=[['Fecha UTC','Fuente','Activo','Intervalo','Lectura','Velas','Regularidad %','Ancho px','Alto px',...rows.map(x=>x[0])],[new Date().toISOString(),$('mode').textContent,$('asset').value,$('tf').value,title,n,Math.round(reg*100),c.width,c.height,...rows.map(x=>fmt(x[1]))]].map(row=>row.join(';')).join('\r\n');
+ const y=v=>c.height-1-v;
+ if($('lines').checked)for(const [arr,color] of [[slow,'#a99aff'],[fast,'#ffc978']]){
+  ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.beginPath();
+  arr.forEach((v,i)=>{if(v!=null)ctx.lineTo(a[i].x,y(v))});ctx.stroke();
+ }
+ if($('marks').checked&&all.length){
+  ctx.fillStyle='#ffffff';
+  for(const q of a){ctx.beginPath();ctx.arc(q.x,y(q.close),2.4,0,Math.PI*2);ctx.fill()}
+  const q=all.at(-1);ctx.strokeStyle='#b5bdcd';ctx.lineWidth=3;ctx.beginPath();
+  for(const s of [-1,1]){ctx.moveTo(q.x-6,y(q.close)-6*s);ctx.lineTo(q.x+6,y(q.close)+6*s)}ctx.stroke();
+ }
+}
+function draw(advance=false){
+ if(!source)return;
+ const w=source.videoWidth||source.naturalWidth||source.width,h=source.videoHeight||source.naturalHeight||source.height;
+ if(!w||!h)return;
+ const x=w*$('crop').value/100,y=h*$('cropY').value/100,W=w-2*x,H=h-2*y,k=Math.min(1200/W,1300/H,2);
+ c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));
+ ctx.drawImage(source,x,y,W,H,0,0,c.width,c.height);
+ show(detect(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height),advance);
+}
+function resetCrop(){
+ for(const id of ['crop','cropY'])$(id).value=0;
+ $('cx').value=$('cy').value='0%';
+}
+function stop(msg='Cámara detenida.'){
+ token++;cancelAnimationFrame(frame);stream?.getTracks().forEach(t=>t.stop());
+ stream=source=v.srcObject=null;live=false;streak=0;last=-1;
+ $('stop').hidden=true;$('mode').textContent='En pausa';$('status').textContent=msg;
+ c.width=1060;c.height=530;show();
+}
+function demo(){
+ stop('Gráfico sintético · La última vela queda fuera del cálculo.');resetCrop();
+ const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=600;
+ const g=canvas.getContext('2d');g.fillStyle='#0a111e';g.fillRect(0,0,1200,600);
+ g.fillStyle='#1b2638';
+ for(let x=40;x<1200;x+=80)g.fillRect(x,0,1,600);
+ for(let y=30;y<600;y+=60)g.fillRect(0,y,1200,1);
+ let open=464;
+ for(let i=0;i<56;i++){
+  const x=48+i*20,close=Math.round(466-i*5.8-52*Math.sin(i*.32)-26*Math.sin(i*.76)+(i%3-1)*17);
+  g.fillStyle=close<open?'#37d6ad':'#f3617a';
+  const top=Math.min(open,close),height=Math.abs(open-close);
+  g.fillRect(x-1,top-10-i%13,2,height+24+i%13+i%9);
+  g.fillRect(x-6,top,12,Math.max(3,height));open=close;
+ }
+ source=canvas;$('mode').textContent='Demo';draw();
+}
+$('demo').onclick=demo;$('stop').onclick=()=>stop();
+$('upload').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ stop('Leyendo imagen…');const id=token,url=URL.createObjectURL(f),im=new Image();
+ try{
+  im.src=url;await im.decode();if(id!==token)return;
+  resetCrop();source=im;$('mode').textContent='Imagen';$('status').textContent='Imagen fija · Comprueba que los puntos coincidan con los cierres.';draw();
+ }catch{if(id===token)stop('No se pudo leer la imagen. Prueba con PNG o JPG.')}
+ finally{URL.revokeObjectURL(url)}
+};
+$('start').onclick=async()=>{
+ stop('Solicitando acceso a la cámara…');const id=token;$('stop').hidden=false;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)return stop('La cámara requiere un navegador compatible y HTTPS. Puedes cargar una imagen.');
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1600}},audio:false});
+  if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;v.srcObject=s;s.getVideoTracks()[0].onended=()=>{if(token===id)stop('Se perdió la conexión con la cámara.')};
+  await v.play();if(token!==id)return;
+  source=v;live=true;resetCrop();$('mode').textContent='Cámara';$('status').textContent='Cámara activa · Encuadra solo las velas.';
+  function loop(){
+   if(id!==token)return;
+   if(v.readyState>=2&&v.currentTime-last>=.15){last=v.currentTime;draw(true)}
+   frame=requestAnimationFrame(loop);
+  }loop();
+ }catch(e){if(id===token)stop(e.name==='NotAllowedError'?'Permiso denegado. Autoriza la cámara en el navegador o carga una imagen.':'Cámara no disponible. Comprueba que esté libre o carga una imagen.')}
+};
+function adjust(){
+ streak=0;$('cx').value=$('crop').value+'%';$('cy').value=$('cropY').value+'%';draw();
+}
+for(const id of ['asset','tf','crop','cropY'])$(id).oninput=adjust;
+for(const id of ['lines','marks'])$(id).onchange=()=>draw();
+$('clear').onclick=()=>{resetCrop();adjust()};
+$('save').onclick=()=>{
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+ link.download='Horus-'+Date.now()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+};
+window.addEventListener('pagehide',()=>stop());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!$('stop').hidden)stop('Cámara detenida por privacidad.')});
+demo();
+</script></body></html>
