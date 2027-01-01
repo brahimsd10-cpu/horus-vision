@@ -1,6 +1,6 @@
 const root=new URL('./',self.location.href)
 const prefix='horus12:'+root.pathname+':'
-const version=prefix+'7'
+const version=prefix+'8'
 const assets=['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'].map(name=>new URL(name,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -19,7 +19,7 @@ self.addEventListener('fetch',e=>{
  const cache=await caches.open(version)
  const local=await cache.match(url.href)
  try{
- const response=await fetch(e.request)
+ const response=await fetch(e.request,{cache:'no-cache'})
  if(response.ok&&!response.redirected){
  try{await cache.put(url.href,response.clone())}catch{}
  return response

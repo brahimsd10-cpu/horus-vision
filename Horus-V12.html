@@ -5,7 +5,7 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.5</em></span><button id="install10">Instalar</button></header>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.6</em></span><button id="install10">Instalar</button></header>
 <button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
@@ -24,7 +24,7 @@
 <small>Incluye la última vela. Excluye botones y precios. Comprueba los puntos blancos.</small></details><div id="setup" hidden>
 <div id="call125"><small>1 VELA · ORIENTATIVO</small><b id="action125">ESPERAR</b><span id="why125"></span></div><div id="health124"><i id="meter124"></i></div><p id="quality">Esperando la cámara…</p>
 <div id="sync12"><div><small>CIERRE DE VELA</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
-<div id="cal12"><p id="read124"></p><p>Toca el contador del gráfico en el vídeo para ajustar la hora.</p><details id="manual125"><summary>Ajuste manual</summary><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
+<div id="cal12"><p id="read124"></p><p>Toca los segundos del otro móvil en el vídeo. Al ajustar el reloj empieza otra sesión.</p><details id="manual125"><summary>Ajuste manual</summary><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
 <p>Si no coincide, pulsa «Nueva vela ahora» cuando cambie la vela del otro móvil. <button id="zero12">Restablecer reloj</button></p></details></div><button id="record" class="active">Reanudar registro automático</button>
 <p id="state" role="status">Comprueba el reloj antes de grabar.</p>
 </div>
@@ -296,8 +296,10 @@ function detect12(pixels,w,h){
  const first=pass(false)
  if(first.length>=15)return first
  const alt=pass(true)
- return alt.length>=15?alt:first
- function pass(bright){
+ if(alt.length>=15)return alt
+ const light=pass(true,true)
+ return light.length>=12&&light.length>Math.max(first.length,alt.length)?light:alt.length>first.length?alt:first
+ function pass(bright,light=false){
  const color=(r,g,b)=>   
     (bright?b>195&&b-r>32&&b-g>10:b>155&&b-r>42&&b-g>25)&&g>r-30?1:
     (bright?r>180&&g>155&&Math.min(r,g)-b>14:r>164&&g>145&&Math.min(r,g)-b>30)?-1:
@@ -307,7 +309,7 @@ function detect12(pixels,w,h){
   let sign=0,start=0,best=0,col=null
   for(let j=0;j<=h;j++){
    const p=(j*w+i)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2]
-   const s=j===h?0:color(r,g,b)
+   const s=j===h?0:light?+(g>185&&Math.max(r,b)>221):color(r,g,b)
    if(sign!==s){
     const len=j-start
     if(sign&&len>=4&&len>best){col={i,top:start,bot:j-1,sign};best=len}
@@ -315,6 +317,15 @@ function detect12(pixels,w,h){
    }
   }
   if(!col)continue
+  if(light){
+   let delta=0
+   for(let y=col.top;y<=col.bot;y++){
+    const p=(y*w+i)*4
+    delta+=pixels[p+2]-pixels[p]
+   }
+   col.sign=delta>0?1:-1
+   col.delta=delta
+  }
   let group=runs.at(-1),prev=group?.at(-1)
   if(!prev||prev.sign!==col.sign||i-prev.i>1||Math.abs(prev.top+prev.bot-col.top-col.bot)>.74*Math.max(16,prev.bot-prev.top,col.bot-col.top)||Math.min(prev.bot,col.bot)-Math.max(prev.top,col.top)<.25*Math.min(prev.bot-prev.top,col.bot-col.top))runs.push(group=[])
   group.push(col)
@@ -334,6 +345,11 @@ function detect12(pixels,w,h){
   const top=mid(group.map(t=>t.top)),bot=mid(group.map(t=>t.bot)),up=group[0].sign>0
   if(bot-top<Math.max(3,typical*.4)||bot-top>.65*h)continue
   const l=h-bot,H=h-top
+  if(light){
+   const contrast=Math.abs(group.reduce((v,t)=>v+t.delta,0))/group.reduce((v,t)=>v+t.bot-t.top+1,0)
+   data.push({x:(group[0].i+group.at(-1).i)/2,purity:contrast>=9?1:.66,h:H,l,o:up?l:H,c:up?H:l,uncertain:contrast<9})
+   continue
+  }
   let same=0,other=0
   for(const t of group)for(let j=top;j<=bot;j++){
    const p=(j*w+t.i)*4,c=color(pixels[p],pixels[p+1],pixels[p+2])
@@ -348,15 +364,15 @@ function detect12(pixels,w,h){
  // Reject isolated labels, thin price lines and controls outside the main run.
  const viable=data.filter(a=>a.purity>=.66&&a.h-a.l>=Math.max(3,typical*.48))
  const distances=viable.slice(1).map((t,i)=>t.x-viable[i].x).filter(d=>d>=3&&d<w*.14).sort((a,b)=>a-b)
- const pitch=distances[distances.length>>1]||typical
+ const pitch=distances[light?Math.floor(distances.length*.75):distances.length>>1]||typical
  const paths=[]
  let best=[]
  for(const t of viable){
   let chain=[]
   for(let i=paths.length-1;i>=0;i--){
    const last=viable[i],dx=t.x-last.x
-   if(dx>pitch*1.65)break
-   if(dx<pitch*.54)continue
+   if(dx>pitch*(light?2.35:1.65))break
+   if(dx<pitch*(light ? .62 : .54))continue
    const gap=Math.max(Math.min(last.o,last.c),Math.min(t.o,t.c))-Math.min(Math.max(last.o,last.c),Math.max(t.o,t.c))
    if(gap<=Math.max(pitch*2,h*.035)&&paths[i].length>chain.length)chain=paths[i]
   }
@@ -467,7 +483,7 @@ function cancel124(note=''){
  $('read124').textContent=note
 }
 $('feed12').addEventListener('click',e=>{
- if(mode!=='cam'||!stream||session||e.target.closest('button'))return
+ if(mode!=='cam'||!stream||e.target.closest('button'))return
  const rect=v.getBoundingClientRect()
  const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height
  if(x<0||x>1||y<0||y>1)return
@@ -478,19 +494,25 @@ $('feed12').addEventListener('click',e=>{
 })
 function read124(src,now){
  try{
- if(!target124||session||now-last124<180)return
+ if(!target124||now-last124<180)return
  if(now-target124.start>12500){cancel124('Sin sincronizar. Toca de nuevo los segundos o usa el ajuste manual.');return}
  last124=now
  if(!canvas124){canvas124=document.createElement('canvas');canvas124.width=110;canvas124.height=40}
- const cx=canvas124.getContext('2d',{willReadFrequently:true}),step=src.videoWidth/430
+ const cx=canvas124.getContext('2d',{willReadFrequently:true}),unit=src.videoWidth/430
+ let r
+ for(const scale of [1,.6]){
+ const step=unit*scale
  cx.clearRect(0,0,110,40)
  cx.drawImage(src,target124.x*src.videoWidth-55*step,target124.y*src.videoHeight-20*step,110*step,40*step,0,0,110,40)
- const r=clockOCR(cx.getImageData(0,0,110,40).data,110,40)
- if(!r||r.quality<.58||r.min<.55||r.margin<.034)return
+ r=clockOCR(cx.getImageData(0,0,110,40).data,110,40)
+ if(r&&r.quality>=.58&&r.min>=.55&&r.margin>=.034)break
+ r=null
+ }
+ if(!r)return
  const end=trackTime12(seen124,r.seconds,now,duration)
  if(end!==null){
-  align12(end%duration)
-  cancel124('Reloj ajustado por cámara. Comprueba que coincida antes de grabar.')
+  align12(end%duration,true)
+  cancel124('Reloj ajustado por cámara.')
  }else $('read124').textContent='Comprobando lectura · '+r.seconds+' s'
  }catch{cancel124('No se pudo leer el contador. Usa el ajuste manual.')}
 }
@@ -535,7 +557,7 @@ function render12(marks,w,h,captured){
  dots=layer.getContext('2d');dots.clearRect(0,0,w,h)
  }
  dots.fillStyle='white'
- for(const t of marks)dots.fillRect(t.x-2,h-t.h-6,4,4)
+ for(const t of marks){dots.fillStyle=t.uncertain?'#ffae37':'white';dots.fillRect(t.x-3,h-t.h-8,6,6)}
  $('clock').textContent=data.length+' detectadas';analyse();draw()
  if(mode==='cam'){$('source').textContent=session?'CÁMARA · GRABANDO':'CÁMARA · EN VIVO';recordFrame(captured);if(!session)estimate(0)}else estimate(0)
 }
@@ -873,7 +895,7 @@ function next125(left){
  frequencies(up,count);persist()
 }
 function row(end){const r={end,time:0,count:0,up:0,guess:0,actual:0,status:'pendiente',checked:0,note:''};session.rows.push(r);return r}
-let phase12=0,clockTick12=-1
+let visual126=false,phase12=0,clockTick12=-1
 function boundary12(now,period,phase){
  return (Math.floor((now-phase)/period)+1)*period+phase
 }
@@ -883,13 +905,14 @@ function tickClock12(now){
  const end=boundary12(now,duration,phase12)
  const seconds=Math.ceil((end-now)/1000),text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
  if($('time12').textContent!==text)$('overlayTime').textContent=$('time12').textContent=text
- const detail=phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1).replace('.',',')+' s':'Reloj del móvil'
+ const detail=visual126?'Ajustado por cámara':phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1).replace('.',',')+' s':'Reloj del móvil'
  const message=check||session&&deadline&&now>=deadline?'Confirmando el cierre anterior…':detail
  if($('countdown').textContent!==message)$('countdown').textContent=message
 }
-function align12(value){
+function align12(value,visual=false){
  if(typeof cancel124==='function')cancel124()
- if(session)return
+ if(session){endSession('Cambio de reloj');clearForecast();arm125(true)}
+ visual126=visual;$('manual125').open=false
  const half=duration/2
  phase12=((value+half)%duration+duration)%duration-half
  if(mode==='cam'){remember12('period',String(duration));remember12('phase',String(phase12))}
@@ -900,8 +923,8 @@ $('plus12').onclick=()=>align12(phase12+500)
 $('zero12').onclick=()=>align12(0)
 $('anchor12').onclick=()=>align12(Date.now()%duration)
 function lockClock12(on){
- for(const id of ['minus12','plus12','zero12','anchor12'])$(id).disabled=on
- $('cal12').hidden=on
+ $('cal12').hidden=false
+ if(on)$('manual125').open=false
 }
 function persist(){saveLog();renderSession();window.dispatchEvent(new Event('horus-refresh'))}
 function endSession(note='Sesión detenida'){
@@ -933,13 +956,13 @@ $('record').onclick=()=>{
 }
 function sample(now){
  const a=data.slice(-15),gaps=a.slice(1).map((t,i)=>t.x-a[i].x),step=gaps.slice().sort((a,b)=>a-b)[7]
- const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>t.h>t.l&&t.purity>=.65)
+ const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>!t.uncertain&&t.h>t.l&&t.purity>=.65)
  const code=ok?a.map(t=>t.c>t.o?'G':'R').join(''):''
  samples.push({now,code});samples=samples.slice(-3)
  const good=stable(now)
  $('meter124').style.width=(good?100:ok?65:Math.min(data.length*2,40))+'%'
  $('meter124').style.background=good?'#53efca':'#ffc56c'
- $('quality').textContent=data.length+' velas · '+(good?(data.length<27?'Lectura estable':'Lectura estable'):data.length<15?'Baja · encuadra al menos 15':'Verificando · mantén el móvil fijo')
+ $('quality').textContent=data.length+' velas · '+(good?(data.length<27?'Lectura estable':'Lectura estable'):a.some(t=>t.uncertain)?'Baja el brillo del otro móvil':data.length<15?'Acerca el gráfico y muestra 15 o más':!ok?'Centra las velas y evita reflejos':'Verificando · mantén el móvil fijo')
  return code
 }
 function stable(now){return samples.length===3&&now-samples[0].now<1550&&now-samples[2].now<650&&samples[0].code&&samples.every(t=>t.code.slice(0,14)===samples[0].code.slice(0,14))}
@@ -990,7 +1013,7 @@ $('storageNote').textContent=memOnly?'Solo en memoria. Descarga el CSV antes de 
 listSessions()
 function estimate(left){
 let t=data.at(-1),sign=z=>Math.sign(z.c-z.o),s=t?sign(t):0
-$('now').textContent=!t?'Sin vela':(mode==='demo'?'Actual ':'Última visible ≈ ')+(s>0?'↑ SUBE':s<0?'↓ BAJA':'= IGUAL')
+$('now').textContent=!t?'Sin vela':t.uncertain?'Color dudoso':(mode==='demo'?'Actual ':'Última visible ≈ ')+(s>0?'↑ SUBE':s<0?'↓ BAJA':'= IGUAL')
 $('now').style.color=s>0?green:s<0?red:'white'
 if(mode==='cam'){next125(left);return}
 if(mode==='img'||locked)return
@@ -1245,7 +1268,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':7'
+ const key='horus12:'+new URL('./',location.href).pathname+':8'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
