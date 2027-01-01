@@ -11,7 +11,7 @@
 <section>
 <div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
 <div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><p>Encuadra solo velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
+<div id="visual" hidden><p>Detector 12.1 · Encuadra velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
 <label for="market">Activo del gráfico</label>
 <input id="market" maxlength="36" value="EUR/USD OTC">
 <p id="quality">Esperando la cámara…</p>
@@ -244,13 +244,55 @@ if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').va
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast()}
 if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?155:295)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
 requestAnimationFrame(loop)}
-function detect12(pixels,w,h){const buffer=new Int32Array(3200),groups=[];let data=[];buffer.fill(0)
-for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){
-let r=pixels[p],a=pixels[p+1],z=pixels[p+2],s=shade(r,a,z)
-if(s){if(!buffer[i])buffer[i+1600]=j;buffer[i]++;buffer[i+800]+=s;buffer[i+2400]=j}}
-for(let i=0;i<w;i++){let count=buffer[i],sum=buffer[i+800],top=buffer[i+1600],bot=buffer[i+2400]
-if(count>=3&&bot-top<.65*h){let last=groups.at(-1);if(!last||last.at(-1).i<i-1)groups.push([]);groups.at(-1).push({i,top,bot,sum})}}
-data=[];for(let block of groups){if(block.length<2||block.length>65)continue;let top=Math.round(avg(block.map(z=>z.top))),bot=Math.round(avg(block.map(z=>z.bot))),up=avg(block.map(z=>z.sum))>0,l=h-bot,H=h-top;data.push({x:avg(block.map(z=>z.i)),purity:Math.abs(avg(block.map(z=>z.sum/(z.bot-z.top+1)))),h:H,l,o:up?l:H,c:up?H:l})}return data}
+function detect12(pixels,w,h){
+ const color=(r,g,b)=>
+    b>155&&b-r>42&&b-g>25&&g>r-30?1:
+    r>164&&g>145&&Math.min(r,g)-b>30?-1:
+    g>105&&g-r>42&&g>b-8?1:r>110&&r-g>46&&r-b>22?-1:0
+ const runs=[]
+ for(let i=0;i<w;i++){
+  let sign=0,start=0,best=0,col=null
+  for(let j=0;j<=h;j++){
+   const p=(j*w+i)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2]
+   const s=j===h?0:color(r,g,b)
+   if(sign!==s){
+    const len=j-start
+    if(sign&&len>=4&&len>best){col={i,top:start,bot:j-1,sign};best=len}
+    start=j;sign=s
+   }
+  }
+  if(!col)continue
+  let group=runs.at(-1),prev=group?.at(-1)
+  if(!prev||prev.sign!==col.sign||i-prev.i>1||Math.abs(prev.top+prev.bot-col.top-col.bot)>.74*Math.max(16,prev.bot-prev.top,col.bot-col.top)||Math.min(prev.bot,col.bot)-Math.max(prev.top,col.top)<.25*Math.min(prev.bot-prev.top,col.bot-col.top))runs.push(group=[])
+  group.push(col)
+ }
+ const data=[]
+ const sizes=runs.map(a=>a.length).filter(n=>n>=5&&n<=65).sort((a,b)=>a-b)
+ const typical=sizes[Math.floor(sizes.length*.6)]||8
+ const chunks=[]
+ for(const run of runs){
+  const pieces=typical>=12&&run.length>typical*1.66?Math.round(run.length/typical):1
+  if(pieces>7||pieces>1&&run.every(t=>Math.abs(t.top-run[0].top)<4&&Math.abs(t.bot-run[0].bot)<4))continue
+  for(let k=0;k<pieces;k++)chunks.push(run.slice(Math.round(run.length*k/pieces),Math.round(run.length*(k+1)/pieces)))
+ }
+ for(const group of chunks){
+  if(group.length<Math.max(2,typical*.38)||group.length>65)continue
+  const mid=a=>a.sort((x,y)=>x-y)[a.length>>1]
+  const top=mid(group.map(t=>t.top)),bot=mid(group.map(t=>t.bot)),up=group[0].sign>0
+  if(bot-top<Math.max(3,typical*.4)||bot-top>.65*h)continue
+  const l=h-bot,H=h-top
+  let same=0,other=0
+  for(const t of group)for(let j=top;j<=bot;j++){
+   const p=(j*w+t.i)*4,c=color(pixels[p],pixels[p+1],pixels[p+2])
+   if(c===t.sign)same++;else if(c)other++
+  }
+  const purity=same/(same+other||1)
+  if(same<.28*group.length*(bot-top+1))continue
+  data.push({x:(group[0].i+group.at(-1).i)/2,purity,h:H,l,o:up?l:H,c:up?H:l})
+ }
+ const linked=(a,b)=>Math.abs(a.x-b.x)<Math.max(55,typical*2.3)&&Math.max(a.l,b.l)-Math.min(a.h,b.h)<Math.max(h*.035,typical)
+ return data.filter((a,i)=>data.length<5||data.some((b,j)=>i!==j&&linked(a,b)))
+}
 let detector=null,busy=false,began=0,scanEpoch=0
 function stopDetector(){
  scanEpoch++;busy=false
@@ -539,7 +581,7 @@ function sample(now){
  const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>t.h>t.l&&t.purity>=.65)
  const code=ok?a.map(t=>t.c>t.o?'G':'R').join(''):''
  samples.push({now,code});samples=samples.slice(-3)
- $('quality').textContent=data.length+' velas detectadas · '+(stable(now)?'Lectura estable':'Ajusta el encuadre o espera')
+ $('quality').textContent=data.length+' velas detectadas · '+(stable(now)?(data.length<27?'Lectura estable para grabar · 27 para estimar':'Lectura estable'):data.length<15?'Amplía el encuadre hasta incluir 15 o más':'Mantén el móvil fijo y comprueba los puntos')
  return code
 }
 function stable(now){return samples.length===3&&now-samples[0].now<1550&&now-samples[2].now<650&&samples[0].code&&samples.every(t=>t.code===samples[0].code)}
@@ -846,7 +888,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':2'
+ const key='horus12:'+new URL('./',location.href).pathname+':3'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
