@@ -1,0 +1,17 @@
+{
+ "name":"Horus Vision V11",
+ "short_name":"Horus 11",
+ "lang":"es",
+ "id":"./Horus-V11.html",
+ "start_url":"./Horus-V11.html",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#080e18",
+ "theme_color":"#080e18",
+ "description":"Escáner visual de velas, comparación de capturas y registro local.",
+ "icons":[
+ {"src":"horus-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+ {"src":"horus-512.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}
+ ]
+}
+
