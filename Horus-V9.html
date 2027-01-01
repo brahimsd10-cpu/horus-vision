@@ -1,0 +1,626 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e18"><title>Horus Vision V9</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#080e18;color:#edf4ff;font:15px system-ui;max-width:880px;padding:16px;--a:#53efca;--b:#ff7387}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header{padding:8px 0 22px;font-weight:800;letter-spacing:1px}b,i{color:var(--a)}small,p,summary{color:#a6b8ce;font-size:13px;line-height:1.55}button,select{font:600 14px system-ui;color:inherit;background:#172437;border:1px solid #293b51;border-radius:12px;padding:11px 9px;min-height:44px;cursor:pointer}nav button,.row>*{flex:1;min-width:0}button.active{background:var(--a);color:#05251f}section,details{background:linear-gradient(135deg,#132134,#0e1726);border:1px solid #22334b;border-radius:19px;padding:15px;margin-top:13px}canvas{display:block;width:100%;height:clamp(205px,32vh,345px);touch-action:pan-y}#photo{height:auto;max-height:42vh;object-fit:contain}h2{font-size:24px;margin:4px 0}#meta{display:flex;justify-content:space-between;align-items:center}#clock{font:600 15px monospace;color:var(--a)}progress{width:100%;height:5px;accent-color:var(--a)}#tip{display:block;text-align:center;margin:6px auto 12px;font:12px monospace;color:#bbcbdf}#metrics div{background:#091321;border-radius:11px;padding:9px}strong{display:block;font:600 18px monospace;margin-top:5px}#bar{height:6px;background:var(--b);border-radius:8px;overflow:hidden;margin:14px 0 6px}#fill{height:100%;background:var(--a);transition:width .4s}p{margin:8px 0}summary{cursor:pointer}input{accent-color:var(--a);width:100%}footer{padding:18px 5px} [hidden]{display:none!important}#tools{display:flex;gap:6px;margin:10px 0}#tools>*{min-width:0;flex:1}#tools select{flex:2}#msg{color:#ffbf69}#lines{font:13px monospace;line-height:2;white-space:pre-wrap}svg{vertical-align:middle;margin-right:6px}
+#freq{margin:12px 0;padding:12px;border-radius:12px;background:#132337}#pair{display:flex;justify-content:space-between;gap:4px;font-weight:600;font-size:13px;margin:8px 0}#pair strong{font-size:25px}#track{height:9px;border-radius:8px;background:var(--b);overflow:hidden;margin-bottom:8px}#pct{height:100%;background:var(--a)}#sample{display:block}#phase{letter-spacing:.4px;font-size:11px}
+#market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
+.method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
+.shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}</style>
+<header><span><svg width="32" height="28" viewBox="0 0 32 28"><path d="M1 13Q16 -5 31 13Q16 31 1 13M17 21L13 27" fill="none" stroke="#53efca" stroke-width="2"/><circle cx="16" cy="13" r="5" fill="#53efca"/></svg>HORUS <b>VISION</b> V9</span><small>● Local</small></header>
+<details id="multi" open><summary style="font-size:18px;color:#53efca;font-weight:bold">Escáner de velas</summary>
+<p>Para medir un gráfico, toma una foto o carga una captura en su intervalo. Puedes analizar cada foto por separado.</p>
+<div class="row"><select id="span9" aria-label="Intervalo de la foto"><option>M1</option><option>M5</option><option>H1</option><option>H4</option></select><button class="active" id="take9" style="flex:2">Fotografiar gráfico</button></div><input id="snap9" hidden type="file" accept="image/*" capture="environment">
+<p>Para comparar, elige una captura por intervalo del mismo activo y de la misma sesión. Azul o verde indica subida y amarillo o rojo indica bajada. Comprueba en la vista previa que los puntos blancos sigan las velas.</p>
+<div class="row"><button id="sampleSet">Ver ejemplo</button><button id="fresh" class="active">Nuevo análisis</button></div>
+<p id="mode8"></p><input id="symbol8" aria-label="Activo de las capturas" value="EUR/USD OTC" maxlength="32">
+<div id="slots"></div>
+<div id="edit8" hidden><h2 id="which"></h2><div id="scanner">
+<div class="row"><button id="prev9" aria-label="Vela anterior">◀</button><small id="position9" style="flex:3;text-align:center"></small><button id="next9" aria-label="Vela siguiente">▶</button></div>
+<canvas width="800" height="490" id="lens9" style="height:auto;margin-top:10px;border-radius:12px"></canvas>
+<small>Toca una vela para medirla. Las flechas describen el cuerpo observado. La línea blanca une sus centros.</small>
+<h2 id="direction9"></h2>
+<div class="row" id="sizes"><div><small>Superior</small><strong id="upper9"></strong></div><div><small>Cuerpo</small><strong id="body9"></strong></div><div><small>Inferior</small><strong id="lower9"></strong></div></div>
+<p id="range9"></p><p id="verdict9"></p>
+<p>Medidas aproximadas en píxeles de la imagen analizada. Una mecha tenue puede quedar sin detectar. El porcentaje indica cuánto ocupa el cuerpo dentro del rango visible.</p>
+<div class="row"><button id="layer9">Ocultar marcas</button><button id="csv9">Medidas CSV</button></div>
+</div>
+<p>Comprueba el recorte</p><canvas id="preview8" style="height:auto"></canvas>
+<small id="found8"></small>
+<label>Inicio vertical<input id="top8" type="range" min="0" max="80" step=".1" value="27.3"></label>
+<label>Fin vertical<input id="bottom8" type="range" min="10" max="100" step=".1" value="63.5"></label>
+<label>Margen derecho<input id="right8" type="range" min="0" max="60" value="15"></label>
+<div class="row"><button id="cancel8">Cancelar</button><button id="apply8" class="active">Usar lectura</button></div></div>
+<p id="note8" role="status"></p><div id="summary8"></div>
+<p>Se comparan las posiciones medias de las primeras y últimas 4 marcas de las 12 anteriores a la última visible. Se excluye la última por si sigue abierta. Un cambio menor al 15 % del rango vertical de esas marcas se considera lateral. Las marcas pueden unir o perder velas.</p>
+<p>Las capturas no actualizan el gráfico en directo. Verifica tú el activo, el intervalo y la hora. El análisis de fotos se mantiene separado del modelo de cámara.</p>
+<button id="lock8" class="active">Guardar lectura previa</button>
+<p id="stored8"></p><div id="history8"></div>
+<button id="download8" hidden>Descargar lecturas JSON</button>
+</details>
+<nav style="margin-top:12px"><button id="demo" class="active">Demo</button><button id="img">Imagen</button><button id="cam">Cámara</button></nav><p><a style="color:#53efca" href="#book">Ver registro de cámara ↓</a></p>
+<input hidden type="file" accept="image/*" id="pick"><video hidden muted playsinline id="video"></video><p id="msg" role="status"></p>
+<section>
+<div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
+<div id="tools"><select id="scene" aria-label="Escenario"><option>Ascendente</option><option>Lateral</option><option>Descendente</option><option>Volátil</option></select><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="pause">Pausa</button></div>
+<div style="background:#091422;border-radius:12px;padding:12px;margin:10px 0;border-left:3px solid #53efca">
+<div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small>SIGUIENTE VELA</small><b id="now"></b></div>
+<h2 id="forecast" aria-live="polite"></h2><small id="reason"></small>
+<div id="freq" hidden><small id="phase"></small>
+<div id="pair"><span style="color:var(--a)">↑ Subidas<strong id="rise"></strong></span><span style="color:var(--b);text-align:right">↓ Bajadas<strong id="fall"></strong></span></div>
+<div id="track"><div id="pct"></div></div><small id="sample"></small><small>Colores previos del patrón V6. Estos porcentajes no miden la confianza de V7.</small></div>
+<div><small id="previous"  style="color:#ffcf71"></small></div><small id="score"></small>
+</div>
+<div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
+<div id="visual" hidden><p>Encuadra solo velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><canvas id="photo"></canvas><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label><div id="setup" hidden>
+<label for="market">Activo del gráfico</label>
+<input id="market" maxlength="36" value="EUR/USD OTC">
+<p id="quality">Esperando la cámara…</p>
+<p id="countdown"></p><button id="record" class="active">Sincronizar y grabar cierres</button>
+<p id="state" role="status">Pulsa al abrirse una vela. Mantén la pantalla encendida y la app visible.</p>
+</div>
+<button id="stop">Detener cámara</button></div>
+<canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
+<div class="row"><button id="zoom">Ver 20 velas</button><button id="ema">EMA 9 / 21 ✓</button></div></section>
+<section id="book">
+<small>REGISTRO VISUAL · CÁMARA</small>
+<h2 id="sessionTitle">Cierres observados</h2>
+<select id="sessions" aria-label="Sesión guardada"></select>
+<p id="empty">Abre Cámara y apunta al gráfico de otra pantalla. Guarda colores y horas aproximadas, sin fotos ni audio.</p>
+<div id="summary" hidden>
+<div class="row"><div><small>Válidas</small><strong id="valid"></strong></div><div><small>Dudosas</small><strong id="miss"></strong></div><div><small>Aciertos</small><strong id="rate"></strong></div></div>
+<p id="scoreline"></p>
+<div id="recent"></div>
+<button id="exportVisual">Descargar cierres CSV</button>
+<p id="chain"></p><button id="review" hidden>Evaluar colores consecutivos</button>
+</div>
+<p id="storageNote"></p>
+<details><summary>Cómo registrar una sesión</summary><p>En otra pantalla, abre el gráfico con velas verdes y rojas. Deja visibles al menos 15 velas regulares, incluida la que se está formando. Usa un soporte fijo y evita reflejos e indicadores de colores. En Horus, abre Cámara, ajusta el recorte y elige la duración correcta. Pulsa sincronizar al empezar una vela nueva.</p>
+<p>El reloj es manual. Tras cada cierre se compara la secuencia de colores anterior con tres lecturas de la nueva pantalla. Si no se distingue el avance de una vela, el cierre se marca dudoso. Incluso una lectura estable puede contener errores. Revisa el encuadre si hay muchos descartes.</p>
+<p>La primera vela no tiene predicción. Las siguientes se evalúan solo si hubo estimación previa y cierre válido. El CSV incluye los intentos sin resultado. Las horas están en UTC. Son datos de color, no precios OHLC. No se importan como precios en la prueba cronológica.</p>
+<p>Si ocultas la página, cambias de modo o detienes la cámara, la sesión termina. Al volver debes sincronizar de nuevo. Exporta el CSV antes de borrar datos del navegador.</p></details>
+</section>
+<section><small id="label">LECTURA · VELAS COMPLETAS</small><h2 id="trend"></h2><p id="why"></p><div id="bar"><div id="fill"></div></div><small id="ratio"></small><div class="row" id="metrics" style="margin-top:14px"><div><small>RSI 14</small><strong id="rsi"></strong></div><div><small>MACD</small><strong id="macd"></strong></div><div><small>Rango</small><strong id="range"></strong></div></div></section>
+<section id="backtest">
+<small>PRUEBA CRONOLÓGICA · INDEPENDIENTE DE LA CÁMARA</small>
+<h2>Rendimiento</h2>
+<div class="row"><button class="active" id="sim">Probar 5.000</button><button id="load">Importar CSV</button></div>
+<input type="file" accept=".csv,text/csv" id="dataset" hidden>
+<p>Importa los cierres de cámara de V6 o V7, o un CSV de precios.</p><p id="origin" role="status"></p>
+<div id="result" hidden>
+<div class="row"><div><small>Horus V7</small><strong id="acc"></strong></div><div><small>Referencia</small><strong id="ref"></strong></div><div><small>Cobertura</small><strong id="coverage"></strong></div></div>
+<p id="counts"></p><p id="compare"></p>
+<p id="pairs"></p><div id="methods"></div><p>Se evalúan los mismos cierres para todos los métodos. Una raya indica que faltan datos.</p><small>Aciertos de V7 por mayoría histórica del patrón V6</small>
+<div id="buckets"></div>
+<p id="loss"></p>
+<button id="audit">Exportar prueba CSV</button></div>
+<details><summary>Cómo leer la prueba e importar datos</summary>
+<p>La prueba integrada usa 5.000 velas artificiales independientes con igual probabilidad de subir o bajar y una semilla fija. Es un control para detectar falsas señales. No representa el mercado OTC.</p>
+<p>Acepta el CSV de cierres de cámara de V6 o V7 y analiza su tramo válido más largo. Para probar precios, importa de 121 a 100.000 velas cerradas y consecutivas de un único activo e intervalo. Usa un CSV simple en orden cronológico con encabezados time,open,close. Se admiten columnas adicionales, coma o punto y coma y tiempos Unix en segundos o milisegundos. Se rechazan huecos e intervalos irregulares.</p>
+<p>Para cada objetivo se omite la vela en formación y se usan las 119 anteriores. Los métodos individuales se comparan usando el mismo filtro. La referencia elige el color más frecuente de esas 119, con subida en empate. Ambos se puntúan solo cuando Horus estima. Un cierre plano cuenta como fallo para ambos. La cobertura indica en qué porcentaje de objetivos hubo estimación. Una raya significa que no hubo casos.</p>
+<p>Las bandas comparan el porcentaje observado antes de estimar con los aciertos posteriores. Las ventanas se solapan. Una diferencia positiva en esta muestra no demuestra una ventaja futura ni rentabilidad.</p></details></section>
+<details><summary>Historial de lecturas</summary><div id="lines"></div><button id="csv">Guardar CSV</button></details>
+<details><summary>¿Cómo estima la siguiente vela?</summary><p>Busca el mismo par de colores de las dos últimas velas completas y cuenta el color que apareció dos posiciones después, dejando una vela intermedia como la que ahora se está formando. Usa ese patrón como referencia para la siguiente, sin incluir la vela en formación. Se toman como máximo 119 velas completas. Los porcentajes excluyen empates y se redondean a una décima. V6 exige 10 casos y una mayoría del 60 %. V7 responde en las mismas ocasiones y combina la frecuencia general con la asociada a uno, dos y tres colores. Da más peso a los métodos con menor error reciente al estimar cierres anteriores. Puede discrepar de V6. Las frecuencias visibles son las del par de colores de V6. Son umbrales experimentales, sin probabilidad de acierto validada. La demo genera datos artificiales con el sesgo del escenario elegido. Los resultados solo describen ese ejercicio. En cámara debes sincronizar el reloj a mano y mantener visible la vela en formación. No uses esto para operar.</p></details><footer><small>Simulación educativa y lectura aproximada de píxeles. Sin precios en directo ni ejecución de órdenes. La cámara y las fotos se procesan en este dispositivo. En imágenes se excluye la última vela y se estima el cuerpo por color. Las mechas y otros elementos pueden alterar la lectura.</small></footer>
+<script>
+const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
+let data=[],mode='demo',running=true,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
+const rnd=()=>Math.random()-.5,avg=a=>a.reduce((x,y)=>x+y,0)/a.length
+function series(a,n){let m=a[0];return a.map(x=>m+=(x-m)*2/(n+1))}
+function start(){let o=data.at(-1)?.c??100,k=$('scene').selectedIndex,d=[.4,(100-o)*.19,-.4,0][k]+rnd()*(k===3?6:2.6);data.push({o,h:o,l:o,c:o,d});if(data.length>120)data.shift()}
+function tick(t){let a=data.at(-1);a.c=a.o+a.d*t+Math.sin(t*3.14159)*rnd()*.8;a.h=Math.max(a.h,a.c);a.l=Math.min(a.l,a.c)}
+function reset(){data=[];selected=null;elapsed=0;historyRows=[];$('lines').textContent='';for(let j=0;j<70;j++){start();for(let i=1;i<=12;i++)tick(i/12)}start();analyse();draw()}
+function analyse(){
+let a=data.slice(0,-1),q=a.slice(-20),x=a.map(t=>t.c),n=x.length,u=q.filter(t=>t.c>=t.o).length,unit=mode==='demo'?' u':' px'
+$('bar').hidden=!q.length;$('fill').style.width=100*u/q.length+'%';$('ratio').textContent=q.length?u+' verdes · '+(q.length-u)+' rojas de las últimas '+q.length:''
+$('range').textContent=q.length?(Math.max(...q.map(t=>t.h))-Math.min(...q.map(t=>t.l))).toFixed(1)+unit:'—'
+$('label').textContent=mode==='demo'?'SIMULACIÓN · VELAS COMPLETAS':'ESTIMACIÓN · '+n+' CANDIDATAS SIN LA ÚLTIMA'
+if(n<26){$('trend').textContent='Faltan velas';$('why').textContent='Muestra al menos 27 velas separadas y ajusta el recorte.';$('rsi').textContent=$('macd').textContent='—';return}
+let dif=x.slice(-14).map((y,i)=>y-x[n-15+i]),gain=dif.reduce((s,y)=>s+Math.max(y,0),0),total=dif.reduce((s,y)=>s+Math.abs(y),0),r=total?100*gain/total:50,m=series(x,12).at(-1)-series(x,26).at(-1),fast=series(x,9),slow=series(x,21),gap=fast.at(-1)-slow.at(-1),slope=slow.at(-1)-slow.at(-5),lim=avg(q.map(t=>t.h-t.l))*.25
+let dir=gap>lim&&slope>0?1:gap< -lim&&slope<0?-1:0
+$('trend').textContent=dir===1?'Sesgo ascendente':dir===-1?'Sesgo descendente':'Movimiento mixto'
+$('why').textContent='La EMA 9 está '+Math.abs(gap).toFixed(1)+unit+(gap>=0?' por encima':' por debajo')+' de la EMA 21. La media larga '+(slope>0?'sube':slope<0?'baja':'sigue plana')+' respecto a cuatro velas atrás.'
+$('rsi').textContent=r.toFixed(1);$('macd').textContent=m.toFixed(2)
+if(mode!=='cam'||Date.now()-prevLog>2000){prevLog=Date.now();historyRows.unshift([new Date().toLocaleTimeString('es-ES'),mode,$('trend').textContent,r.toFixed(1),m.toFixed(2)]);historyRows.length=Math.min(100,historyRows.length);$('lines').textContent=historyRows.slice(0,6).map(a=>a[0]+'  '+a[2]).join('\n')}
+}
+function draw(){
+let w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2);if(!w)return
+if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=w*d;c.height=h*d}
+g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h)
+let a=data.slice(-amount),n=a.length;if(!n){$('tip').textContent='Sin velas detectadas';return}
+let x=data.map(t=>t.c),lines=[9,21].map(k=>series(x,k).slice(-n)),hi=Math.max(...a.map(t=>t.h),...lines.flat()),lo=Math.min(...a.map(t=>t.l),...lines.flat()),y=p=>16+(hi-p)*(h-36)/(hi-lo||1),step=(w-47)/n,X=i=>(i+.5)*step
+function line(x,y,u,v,col){g.strokeStyle=col;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+g.font='11px monospace';for(let j=0;j<=4;j++){let p=lo+(hi-lo)*j/4;line(0,y(p),w-45,y(p),'#24354a');g.fillStyle='#93a7bc';g.fillText(p.toFixed(1),w-42,y(p)+4)}
+a.forEach((t,i)=>{let col=t.c>=t.o?green:red;line(X(i),y(t.h),X(i),y(t.l),col);g.fillStyle=col;g.fillRect(X(i)-step*.32,y(Math.max(t.o,t.c)),step*.64,Math.max(1,Math.abs(y(t.o)-y(t.c))))})
+if(show)lines.forEach((l,k)=>{g.lineWidth=1.6;for(let i=1;i<n;i++)line(X(i-1),y(l[i-1]),X(i),y(l[i]),k?'#a896ff':'#ffcf71');g.lineWidth=1})
+let i=selected===null?n-1:Math.min(n-1,selected),t=a[i];g.setLineDash([3,4]);line(0,y(t.c),w-44,y(t.c),'#e2edff99');if(selected!==null)line(X(i),0,X(i),h,'#fff');g.setLineDash([])
+$('tip').textContent=selected===null?'Toca una vela para ver sus datos':'Vela '+(i+1)+' · Abre '+t.o.toFixed(1)+' · Cierra '+t.c.toFixed(1)
+}
+function loop(now){let delta=Math.min(80,now-last);last=now
+if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
+if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast()}
+if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>300&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
+requestAnimationFrame(loop)}
+const buffer=new Int32Array(3200)
+function scan(src){
+let W=src.videoWidth||src.width,H=src.videoHeight||src.height,f=+$('crop').value/100,b=+$('vertical').value/100,w=800,h=Math.max(20,Math.min(1400,Math.round(800*H*(1-2*b)/(W*(1-2*f)))))
+if(ph.width!==w)ph.width=w;if(ph.height!==h)ph.height=h;ctx.drawImage(src,W*f,H*b,W*(1-2*f),H*(1-2*b),0,0,w,h)
+let pixels=ctx.getImageData(0,0,w,h).data,cols=[],groups=[]
+buffer.fill(0)
+for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){
+let r=pixels[p],a=pixels[p+1],z=pixels[p+2],s=shade(r,a,z)
+if(s){if(!buffer[i])buffer[i+1600]=j;buffer[i]++;buffer[i+800]+=s;buffer[i+2400]=j}}
+for(let i=0;i<w;i++){let count=buffer[i],sum=buffer[i+800],top=buffer[i+1600],bot=buffer[i+2400]
+if(count>=3&&bot-top<.65*h){let last=groups.at(-1);if(!last||last.at(-1).i<i-1)groups.push([]);groups.at(-1).push({i,top,bot,sum})}}
+data=[];for(let block of groups){if(block.length<2||block.length>65)continue;let top=Math.round(avg(block.map(z=>z.top))),bot=Math.round(avg(block.map(z=>z.bot))),up=avg(block.map(z=>z.sum))>0,l=h-bot,H=h-top;data.push({x:avg(block.map(z=>z.i)),purity:Math.abs(avg(block.map(z=>z.sum/(z.bot-z.top+1)))),h:H,l,o:up?l:H,c:up?H:l});ctx.fillStyle='white';ctx.fillRect(avg(block.map(z=>z.i))-2,top-6,4,4)}
+$('clock').textContent=data.length+' detectadas';analyse();draw();if(mode==='cam'){recordFrame(Date.now());if(!session)estimate(0)}else estimate(0)}
+function closeCam(){endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
+function switchTo(k){
+closeCam();mode=k;historyRows=[];$('lines').textContent='';$('msg').textContent='';selected=null;data=[];clearForecast()
+for(let id of ['cam','demo','img'])$(id).classList.toggle('active',id===k)
+$('source').textContent={cam:'CÁMARA · PÍXELES',img:'IMAGEN · PÍXELES',demo:'SIMULACIÓN'}[k]
+$('visual').hidden=k==='demo';$('tools').hidden=$('timer').hidden=k!=='demo';$('stop').hidden=k!=='cam';$('clock').textContent='';$('setup').hidden=k!=='cam';$('length').hidden=k==='img';analyse();draw()
+}
+$('demo').onclick=()=>{switchTo('demo');play(true);reset()}
+$('img').onclick=()=>$('pick').click()
+$('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=token;try{let p=await createImageBitmap(f);if(id!==token)return;switchTo('img');pic=p;scan(pic)}catch{$('msg').textContent='No se pudo leer. Prueba con un PNG o JPG.'}}
+$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();s.getVideoTracks()[0].onended=()=>{if(stream===s){$('demo').click();$('msg').textContent='Cámara desconectada. Revisa el registro visual.'}}}catch{if(token===id){$('demo').click();$('msg').textContent='Cámara no disponible. Usa Imagen o abre la página por HTTPS y permite la cámara.'}}}
+$('stop').onclick=()=>$('demo').click()
+for(let ev of ['pagehide','visibilitychange'])window.addEventListener(ev,()=>{if(mode==='cam'&&(document.hidden||ev==='pagehide'))$('demo').click()})
+for(let id of ['crop','vertical'])$(id).oninput=()=>{samples=[];if(mode==='img')scan(pic)}
+function play(on){running=on;$('pause').textContent=on?'Pausa':'Seguir';if(on)selected=null}
+$('pause').onclick=()=>play(!running)
+$('scene').onchange=()=>{clearForecast();play(true);reset()}
+$('zoom').onclick=()=>{amount=amount===40?20:40;selected=null;$('zoom').textContent='Ver '+(amount===40?20:40)+' velas';draw()}
+$('ema').onclick=()=>{show=!show;$('ema').textContent='EMA 9 / 21'+(show?' ✓':'');draw()}
+c.onclick=e=>{if(mode==='demo')play(false);selected=Math.max(0,Math.floor(e.offsetX/(c.clientWidth-47)*Math.min(data.length,amount)));draw()}
+window.onresize=draw
+$('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Hora,Fuente,Lectura,RSI,MACD\n'+historyRows.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.download='Horus.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+let duration=5000,deadline=0,locked=false,pending=null,target=null,hits=0,totalCalls=0
+function pattern(a,end){
+ const start=Math.max(0,end-119)
+ let count=0,up=0,balance=0
+ for(let i=start;i<end;i++){
+ balance+=a[i]
+ if(i>=start+3&&a[i-3]===a[end-2]&&a[i-2]===a[end-1]&&a[i]){count++;if(a[i]>0)up++}
+ }
+ let dir=count>=10&&Math.max(up,count-up)>=count*.6?Math.sign(up*2-count):0
+ return {count,up,dir,base:balance>=0?1:-1}
+}
+function ensemble(a,end){
+ const old=pattern(a,end),v6=old.dir
+ if(!v6)return {...old,v6,models:[]}
+ // Each training point has a one-candle gap. Only resolved examples can update the weights.
+ const start=Math.max(0,end-119),sums=new Int16Array(48),counts=new Uint16Array(48)
+ const loss=new Float64Array(5),votes=new Float64Array(5),ids=new Uint8Array(5)
+ function keys(i){
+ const x=a[i-2]+1,y=a[i-3]+1,z=a[i-4]+1
+ ids[0]=0;ids[1]=1+x;ids[2]=4+y;ids[3]=7+3*x+y;ids[4]=16+9*x+3*y+z
+ }
+ for(let i=start+4;i<=end+1;i++){
+ // When estimating i, the last available outcome is i-2.
+ if(i>=start+6&&a[i-2]){
+ keys(i-2)
+ for(let j=0;j<5;j++){let idx=ids[j];counts[idx]++;sums[idx]+=a[i-2]}
+ }
+ if(i===end||i<start+16)continue
+ keys(i)
+ for(let j=0;j<5;j++){
+ const idx=ids[j],vote=sums[idx]/(counts[idx]+6)
+ if(i===end+1)votes[j]=vote
+ else if(a[i])loss[j]=.98*loss[j]+(vote-a[i])**2
+ }
+ }
+ const low=Math.min(...loss)
+ let total=0
+ for(let j=0;j<5;j++)total+=votes[j]*Math.exp(-.5*(loss[j]-low))
+ return {...old,v6,dir:Math.sign(total)||v6,models:Array.from(votes,v=>Math.sign(v)||old.base)}
+}
+function control(){
+ let seed=51
+ return Array.from({length:5000},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed>=2147483648?1:-1})
+}
+function readVisual(txt){
+ const lines=txt.trim().split(/\r?\n/),head=lines.shift().split(',')
+ const indexes=['activo','intervalo_s','cierre_estimado_utc','color_observado','estado'].map(k=>head.indexOf(k))
+ if(indexes.includes(-1))throw Error('Faltan columnas del registro visual.')
+ let asset,sec,prev=0,rows=[]
+ for(const line of lines){
+ const cells=line.split(','),[name,period,stamp,color,status]=indexes.map(i=>cells[i])
+ const end=Date.parse(stamp)
+ if(!asset){asset=name;sec=Number(period)}
+ if(!asset||name!==asset||!Number.isFinite(sec)||sec<=0||Number(period)!==sec||!Number.isFinite(end)||end<=prev)throw Error('Usa una sesión con fechas ordenadas y el mismo activo e intervalo.')
+ prev=end
+ const actual=color==='verde'?1:color==='roja'?-1:0
+ if(status==='valida'&&!actual)throw Error('Hay una vela válida sin color reconocido.')
+ rows.push({end,status,actual})
+ }
+ const a=longestRun({rows,sec})
+ if(a.length<121||a.length>100000)throw Error('La serie válida más larga tiene '+a.length+' velas. Se necesitan entre 121 y 100.000 consecutivas.')
+ return {a,title:'Cámara · '+asset+' · '+sec+' s · Mayor serie válida de '+rows.length+' filas'}
+}
+function parseHistory(txt){
+ let lines=txt.trim().split(/\r?\n/),del=lines[0].includes(';')?';':',',split=x=>x.split(del).map(y=>y.trim().replace(/^"|"$/g,''))
+ let head=split(lines.shift().toLowerCase()),[t,o,c]=['time','open','close'].map(x=>head.indexOf(x))
+ if(Math.min(t,o,c)<0)throw Error('Faltan columnas. Usa time,open,close.')
+ if(lines.length<121||lines.length>100000)throw Error('Se necesitan entre 121 y 100.000 velas.')
+ let lastTime,step
+ return lines.map((line,i)=>{
+ let fields=split(line),time=Number(fields[t]),x=Number(fields[o]?.replace(',','.')),y=Number(fields[c]?.replace(',','.'))
+ if(fields.length!==head.length||!fields[t]||!Number.isSafeInteger(time)||time<0||![x,y].every(n=>Number.isFinite(n)&&n>0))throw Error('Revisa los valores de la fila '+(i+2))
+ if(i===1)step=time-lastTime
+ if(i&&(time<=lastTime||time-lastTime!==step))throw Error('Intervalo irregular o repetido en la fila '+(i+2))
+ lastTime=time;return Math.sign(y-x)
+ })
+}
+let report=[]
+const percent=(x,n)=>n?(100*x/n).toFixed(1).replace('.',',')+' %':'—'
+function runTest(a,title){
+ let oldHits=0,gained=0,lost=0,methods=[0,0,0,0,0],calls=0,hits=0,baseHits=0,streak=0,worst=0,bins=[[0,0],[0,0],[0,0],[0,0]]
+ report=['vela,casos,subidas_previas,v7,referencia,resultado,v6,global,ultima,penultima,par,trio']
+ for(let k=120;k<a.length;k++){
+ let {count,up,dir,base,v6,models}=ensemble(a,k-1)
+ report.push([k+1,count,up,dir,base,a[k],v6,...(dir?models:[0,0,0,0,0])].join(','))
+ if(!dir)continue
+ oldHits+=Number(v6===a[k]);gained+=Number(dir!==v6&&dir===a[k]);lost+=Number(dir!==v6&&v6===a[k])
+ models.forEach((d,i)=>methods[i]+=Number(d===a[k]))
+ calls++;const ok=Number(dir===a[k]);hits+=ok;baseHits+=Number(base===a[k]);streak=ok?0:streak+1;worst=Math.max(streak,worst)
+ let bin=bins[Math.min(3,Math.floor(10*Math.max(up,count-up)/count)-6)];bin[0]+=ok;bin[1]++
+ }
+ $('origin').textContent=title+' · '+a.length+' velas · '+(a.length-120)+' objetivos'
+ $('result').hidden=false
+ $('acc').textContent=percent(hits,calls);$('ref').textContent=percent(baseHits,calls);$('coverage').textContent=percent(calls,a.length-120)
+ $('counts').textContent=calls+' estimaciones · '+hits+' aciertos · '+(calls-hits)+' fallos · '+(a.length-120-calls)+' sin estimación.'
+ $('compare').textContent=calls?'Diferencia frente a la referencia en los mismos casos '+(hits>baseHits?'+':'')+((hits-baseHits)*100/calls).toFixed(2).replace('.',',')+' puntos porcentuales.':'Sin casos para comparar.'
+ $('loss').textContent='Mayor racha de fallos entre estimaciones consecutivas · '+worst
+ $('buckets').innerHTML=bins.map(([x,n],i)=>'<div class="row" style="margin-top:8px"><small>'+['60–<70','70–<80','80–<90','90–100'][i]+' %</small><progress max="1" value="'+(n?x/n:0)+'"></progress><small style="text-align:right">'+percent(x,n)+' ('+x+'/'+n+')</small></div>').join('')
+ $('pairs').textContent=calls?'V7 corrigió '+gained+' fallos de V6 y perdió '+lost+' aciertos. Balance '+(hits>oldHits?'+':'')+(hits-oldHits)+' en las mismas '+calls+' estimaciones.':'Sin estimaciones comparables.'
+ const labels=['Horus V7','Horus V6','Referencia','Frecuencia general','Último color','Penúltimo color','Par de colores','Trío de colores']
+ $('methods').innerHTML=[hits,oldHits,baseHits,...methods].map((x,i)=>'<div class="method"><span>'+labels[i]+'</span><small>'+x+' / '+calls+'</small><b>'+percent(x,calls)+'</b></div>').join('')
+ return {calls,hits,baseHits,oldHits,gained,lost,worst,bins}
+}
+$('sim').onclick=()=>runTest(control(),'CONTROL ALEATORIO · Sin datos del mercado')
+$('load').onclick=()=>$('dataset').click()
+$('dataset').onchange=async e=>{let file=e.target.files[0];if(!file)return;e.target.value=''
+ try{if(file.size>16000000)throw Error('El CSV supera 16 MB.');const txt=(await file.text()).trim();if(txt.startsWith('activo,intervalo_s,')){const {a,title}=readVisual(txt);runTest(a,title)}else runTest(parseHistory(txt),'CSV local · '+file.name)}
+ catch(err){$('result').hidden=true;$('origin').textContent=err.message}}
+$('audit').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report.join('\n')],{type:'text/csv'}));a.download='Horus-prueba.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('sim').click()
+function frequencies(up,count){
+$('freq').hidden=count<10
+if(count<10)return
+const tenths=Math.round(1000*up/count),fmt=n=>(n/10).toLocaleString('es-ES')+' %'
+$('rise').textContent=fmt(tenths)
+$('fall').textContent=fmt(1000-tenths)
+$('pct').style.width=(tenths/10)+'%'
+$('phase').textContent='PATRÓN · SIGUIENTE VELA'
+$('sample').textContent=(mode==='demo'?'Demo':'Cámara')+' · '+count+' casos similares · '+up+' subidas y '+(count-up)+' bajadas.'
+}
+function clearForecast(){$('freq').hidden=true;$('previous').textContent='';locked=false;deadline=0;pending=target=null;hits=totalCalls=0;$('score').textContent='';$('now').textContent='';$('forecast').textContent='Sin estimación';$('reason').textContent=mode==='img'?'Una foto no permite sincronizar el cierre.':mode==='cam'?'Selecciona la duración y sincroniza al abrirse una vela. Para estimar se requieren al menos 27 velas visibles.':'Se fija antes del cierre.'}
+$('period').onchange=()=>{duration=Number($('period').value);clearForecast();if(mode==='demo'){play(true);reset()}}
+let lastVideoTime=-1
+const storeKey='horus-visual-v6',byColor=t=>Math.sign(t.c-t.o)
+let storedSnapshot=null,archive=[],session=null,samples=[],before=[],check=null,liveRow=null,nextRow=null,memOnly=false,lastRead=0
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||'[]');if(!Array.isArray(saved)||saved.some(x=>!Array.isArray(x.rows)))throw Error();archive=saved;storedSnapshot=localStorage.getItem(storeKey)}catch{memOnly=true}
+function saveLog(){
+ if(!memOnly)try{if(localStorage.getItem(storeKey)!==storedSnapshot)throw Error();const next=JSON.stringify(archive);localStorage.setItem(storeKey,next);storedSnapshot=next}catch{memOnly=true}
+ $('storageNote').textContent=memOnly?'Solo en memoria. Descarga el CSV antes de salir.':'Guardado en este navegador. No se envían imágenes.'
+}
+function listSessions(){
+ const el=$('sessions');el.hidden=!archive.length;el.replaceChildren()
+ archive.forEach((s,i)=>el.add(new Option('V'+(s.version||6)+' · '+s.asset+' · '+s.sec+' s · '+new Date(s.start).toLocaleString('es-ES'),i)))
+ el.value='0';renderSession()
+}
+function renderSession(){
+ const s=archive[Number($('sessions').value)]
+ $('empty').hidden=!!s;$('summary').hidden=!s
+ if(!s)return
+ const chain=longestRun(s).length
+ $('chain').textContent='Mayor serie válida · '+chain+' velas seguidas. '+(chain<121?'Se necesitan 121 para la prueba retrospectiva.':'La prueba usa la mayor serie sin huecos de esta sesión.')
+ $('review').hidden=chain<121
+ let v6wins=0,valid=0,bad=0,calls=0,wins=0,skip=0
+ for(const r of s.rows){
+ if(r.status==='dudosa'||r.status==='interrumpida')bad++
+ if(r.status!=='valida')continue
+ valid++
+ if(!r.guess){skip++;continue}
+ calls++;wins+=Number(r.guess===r.actual);v6wins+=Number(r.v6===r.actual)
+ }
+ $('valid').textContent=valid;$('miss').textContent=bad;$('rate').textContent=percent(wins,calls)
+ $('scoreline').textContent=wins+' aciertos · '+(calls-wins)+' fallos · '+skip+' válidas sin estimación. '+(s.version===7?'V6 en los mismos cierres · '+percent(v6wins,calls):'Sesión original V6.')
+ $('recent').textContent=s.rows.slice(-6).reverse().map(r=>new Date(r.end).toLocaleTimeString('es-ES')+'  '+(r.guess===1?'↑':r.guess===-1?'↓':'·')+'  '+(r.actual===1?'Verde':r.actual===-1?'Roja':r.status)+(r.guess&&r.actual?(r.guess===r.actual?'  ✓':'  ×'):'')).join('\n')
+}
+function longestRun(s){
+ let best=[],current=[],last=0
+ for(const r of s.rows){
+ if(r.status!=='valida'||r.end-last!==s.sec*1000)current=[]
+ if(r.status==='valida'){current.push(r.actual);if(current.length>best.length)best=current}
+ last=r.end
+ }
+ return best
+}
+$('review').onclick=()=>{
+ const s=archive[Number($('sessions').value)],a=longestRun(s)
+ if(a.length<121)return
+ runTest(a,'Revisión visual retrospectiva · '+'V'+(s.version||6)+' · '+s.asset+' · '+s.sec+' s · Sin precios')
+ $('backtest').scrollIntoView()
+}
+$('sessions').onchange=renderSession
+function visualCSV(s){
+ const iso=n=>n?new Date(n).toISOString():''
+ return ['activo,intervalo_s,cierre_estimado_utc,estimacion_utc,casos,subidas_previas,estimacion,color_observado,estado,resultado,verificacion_utc,motivo,version,estimacion_v6',...s.rows.map(r=>[s.asset,s.sec,iso(r.end),iso(r.time),r.count,r.up,r.guess===1?'sube':r.guess===-1?'baja':'sin_estimacion',r.actual===1?'verde':r.actual===-1?'roja':'',r.status,r.guess&&r.actual?(r.guess===r.actual?'acierto':'fallo'):'sin_evaluar',iso(r.checked),r.note,s.version||6,(r.v6??r.guess)||0].join(','))].join('\r\n')
+}
+$('exportVisual').onclick=()=>{const s=archive[Number($('sessions').value)];if(!s)return
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([visualCSV(s)],{type:'text/csv;charset=utf-8'}));link.download='Horus-visual-'+s.start+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
+function row(end){const r={end,time:0,count:0,up:0,guess:0,actual:0,status:'pendiente',checked:0,note:''};session.rows.push(r);return r}
+function persist(){saveLog();renderSession()}
+function endSession(note='Sesión detenida'){
+ if(session){
+ for(const r of session.rows.slice(-3))if(r.status==='pendiente'){r.status='interrumpida';r.note=note}
+ persist()
+ }
+ $('countdown').textContent='';session=null;check=liveRow=nextRow=null;deadline=0;before=[];samples=[]
+ $('period').disabled=$('market').disabled=$('crop').disabled=$('vertical').disabled=false
+ $('record').textContent='Sincronizar y grabar cierres';$('state').textContent=note+' · Sincroniza al empezar una vela.'
+}
+function startSession(now){
+ clearForecast()
+ let asset=$('market').value.replace(/[^A-Za-z0-9áéíóúÁÉÍÓÚñÑ /_.-]/g,'').trim().replace(/^[^A-Za-z0-9]+/,'').slice(0,36)
+ if(!asset){$('state').textContent='Indica el activo del gráfico.';return}
+ session={version:7,asset,start:now,sec:duration/1000,rows:[]};archive.unshift(session)
+ deadline=now+duration;lastRead=now;liveRow=row(deadline);liveRow.note='primera vela'
+ $('period').disabled=$('market').disabled=$('crop').disabled=$('vertical').disabled=true
+ $('record').textContent='Finalizar sesión';$('state').textContent='● Registrando · '+asset+' · Mantén la pantalla activa.'
+ listSessions();persist()
+}
+$('record').onclick=()=>{
+ if(session){endSession();clearForecast();return}
+ if(!stream||!stable(Date.now())){$('state').textContent='Espera una lectura estable con 15 velas o más.';return}
+ startSession(Date.now())
+}
+function sample(now){
+ const a=data.slice(-15),gaps=a.slice(1).map((t,i)=>t.x-a[i].x),step=gaps.slice().sort((a,b)=>a-b)[7]
+ const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>t.h>t.l&&t.purity>=.65)
+ const code=ok?a.map(t=>t.c>t.o?'G':'R').join(''):''
+ samples.push({now,code});samples=samples.slice(-3)
+ $('quality').textContent=data.length+' velas detectadas · '+(stable(now)?'Lectura estable':'Ajusta el encuadre o espera')
+ return code
+}
+function stable(now){return samples.length===3&&now-samples[0].now<1550&&now-samples[2].now<650&&samples[0].code&&samples.every(t=>t.code===samples[0].code)}
+function finishCheck(now,sign,note){
+ let r=check.r;r.actual=sign;r.checked=now;r.status=sign?'valida':'dudosa';r.note=note
+ $('state').textContent='● Registrando · Último cierre '+(sign?(sign>0?'verde':'rojo'):'dudoso · '+note)
+ check=null;persist()
+}
+function recordFrame(now){
+ let code=sample(now)
+ if(!session)return
+ if(now-lastRead>2200||now<lastRead){endSession('Pérdida de sincronía');clearForecast();return}
+ lastRead=now
+ if(now>=deadline){
+ let prior=before.filter(t=>deadline-t.now<1650)
+ let key=prior.length>=2&&prior.at(-1).code&&prior.at(-1).code===prior.at(-2).code?prior.at(-1).code:''
+ if(check)finishCheck(now,0,'sin confirmación');check={r:liveRow,key,after:[]}
+ rollover();deadline+=duration;liveRow=nextRow||row(deadline);nextRow=null;before=[];persist()
+ }
+ if(check){
+ const age=now-check.r.end
+ if(age>2900)finishCheck(now,0,'avance sin confirmar')
+ else if(!check.key)finishCheck(now,0,'lectura previa inestable')
+ else if(age>=250){
+ let shifted=code&&code.slice(0,14)===check.key.slice(1)&&code.slice(0,14)!==check.key.slice(0,14)
+ check.after.push(shifted?code[13]:'');check.after=check.after.slice(-3)
+ if(check.after.length===3&&check.after[0]&&check.after.every(x=>x===check.after[0]))finishCheck(now,check.after[0]==='G'?1:-1,'avance observado')
+ }
+ }
+ before.push({now,code});before=before.slice(-5)
+ const left=deadline-now;$('countdown').textContent='Cierre en '+(left/1000).toFixed(1)+' s · Reloj manual';$('clock').textContent=(left/1000).toFixed(1)+' s ≈'
+ estimate(left)
+}
+for(const past of archive)for(const r of past.rows)if(r.status==='pendiente'){r.status='interrumpida';r.note='sesión anterior sin cierre'}
+$('storageNote').textContent=memOnly?'Solo en memoria. Descarga el CSV antes de salir.':'Registro local en este navegador.'
+listSessions()
+function estimate(left){
+let t=data.at(-1),sign=z=>Math.sign(z.c-z.o),s=t?sign(t):0
+$('now').textContent=!t?'Sin vela':(mode==='demo'?'Actual ':'Última visible ≈ ')+(s>0?'↑ SUBE':s<0?'↓ BAJA':'= IGUAL')
+$('now').style.color=s>0?green:s<0?red:'white'
+if(mode==='img'||locked)return
+if(mode==='cam'&&!deadline)return
+let lead=Math.min(5000,duration/4)
+$('forecast').textContent='En '+Math.max(0,(left-lead)/1000).toFixed(1)+' s'
+$('reason').textContent='Se fija a '+lead/1000+' s del cierre'+(mode==='cam'?' · reloj manual':' · tiempo simulado')
+if(left>lead)return
+locked=true;let {count,up,dir,v6}=ensemble(data.map(sign),data.length-1)
+if(mode==='cam'){
+ const now=Date.now()
+ if(!session||now>=deadline||!stable(now)||data.length<27){dir=v6=0;count=up=0}
+ if(session){
+ nextRow=row(deadline+duration)
+ Object.assign(nextRow,{time:now,count,up,v6,guess:dir,note:count?'patrón registrado':'sin muestra suficiente'})
+ persist()
+ }
+}
+pending=dir;frequencies(up,count)
+$('forecast').textContent=dir>0?'↑ V7 estima subida':dir<0?'↓ V7 estima bajada':'Sin estimación'
+$('reason').textContent=count<10?count+' de 10 casos mínimos. Sin porcentajes.':!dir?'Sin mayoría del 60 %.':(dir===v6?'V6 coincide.':'V6 estima lo contrario.')+' Estimación fijada antes del cierre.'
+}
+function rollover(){
+$('phase').textContent='PATRÓN · VELA EN CURSO'
+if(mode==='demo'){
+if(target){let ok=Math.sign(data.at(-1).c-data.at(-1).o)===target;hits+=Number(ok);totalCalls++;$('score').textContent='Última prueba '+(ok?'✓ acierto':'× fallo')+' · '+hits+' de '+totalCalls+' en demo'}
+target=pending}
+$('previous').textContent=pending?'Estimación para la vela en curso '+(pending>0?'↑ subida':'↓ bajada'):''
+pending=null;locked=false
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='cam')$('demo').click()})
+$('demo').click();requestAnimationFrame(loop)
+function shade(r,g,b){
+ if(b>80&&b-r>39&&b-g>31&&g-r<26)return 1
+ if(r>153&&g>111&&g-b>67&&r-b>88)return -1
+ return g>95&&g-r>42&&g>b-8?1:r>110&&r-g>46&&r-b>22?-1:0
+}
+function geometry9(a){
+ const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)]
+ const x=a[Math.floor(a.length/2)].x,y=median(a.map(t=>t.y)),s=a[0].s
+ const bodyTop=median(a.map(t=>t.first)),bodyBottom=Math.max(bodyTop+1,median(a.map(t=>t.end)))
+ const top=Math.min(...a.map(t=>t.first)),bottom=Math.max(...a.map(t=>t.end),bodyBottom)
+ return {x,y,s,bodyTop,bodyBottom,top,bottom,upper:bodyTop-top,lower:bottom-bodyBottom,body:bodyBottom-bodyTop,range:bottom-top}
+}
+let chosen9=0,layer9=true,centers9=[]
+function paint9(){
+ const a=pending8,n=a.length,canvas=$('lens9'),q=canvas.getContext('2d')
+ $('scanner').hidden=!n;centers9=[]
+ q.clearRect(0,0,800,490)
+ if(!n)return
+ chosen9=Math.min(n-1,Math.max(0,chosen9))
+ const i=chosen9,t=a[i],start=Math.max(0,Math.min(n-13,i-6)),part=a.slice(start,start+13)
+ const img=$('preview8'),left=Math.max(0,part[0].x-12),right=Math.min(img.width,part.at(-1).x+12)
+ const top=Math.max(0,Math.min(...part.map(v=>v.top))-12),bottom=Math.min(img.height,Math.max(...part.map(v=>v.bottom))+12)
+ const scale=Math.min(750/(right-left),395/(bottom-top)),ox=(800-(right-left)*scale)/2,oy=(490-(bottom-top)*scale)/2
+ const X=v=>ox+(v.x-left)*scale,Y=y=>oy+(y-top)*scale
+ q.fillStyle='#060e1d';q.fillRect(0,0,800,490)
+ q.drawImage(bitmap8,left*bitmap8.width/img.width,top*bitmap8.height/img.height,(right-left)*bitmap8.width/img.width,(bottom-top)*bitmap8.height/img.height,ox,oy,(right-left)*scale,(bottom-top)*scale)
+ centers9=part.map((v,j)=>({x:X(v),i:start+j}))
+ const line=(x,y,u,v,color,width)=>{q.beginPath();q.moveTo(x,y);q.lineTo(u,v);q.lineWidth=width;q.strokeStyle=color;q.stroke()}
+ if(layer9){
+ q.fillStyle='#ffffff18';q.fillRect(X(t)-15,0,30,490)
+ part.forEach((m,j)=>{
+ const x=X(m),y=Y(m.y)
+ if(j)line(X(part[j-1]),Y(part[j-1].y),x,y,'#efffff99',2)
+ const tail=Y(m.s>0?m.bodyBottom:m.bodyTop),head=Y(m.s>0?m.bodyTop:m.bodyBottom)
+ const color=m.s>0?'#63ffe0':'#ff8c95'
+ const dx=x+Math.min(16,4*scale),cap=Math.min(9,Math.abs(head-tail)*.7)
+ line(dx,tail,dx,head,'#061427',7);line(dx,tail,dx,head,color,3)
+ for(const side of [-1,1])line(dx,head,dx+side*cap*.7,head+m.s*cap,color,4)
+ })
+ for(const h of [t.top,t.bottom])line(X(t)-18,Y(h),X(t)+18,Y(h),'#fff',3)
+ q.fillStyle='#53efca';q.beginPath();q.arc(X(t),18,7,0,Math.PI*2);q.fill()
+ }
+ $('prev9').disabled=!i;$('next9').disabled=i===n-1
+ $('position9').textContent='Vela '+(i+1)+' de '+n
+ $('direction9').textContent=(t.s>0?'↑ Alcista':'↓ Bajista')+(i===n-1?' · Posible vela abierta':'')
+ $('direction9').style.color=t.s>0?'#53efca':'#ff8997'
+ for(const k of ['upper','body','lower'])$(k+'9').textContent=t[k]+' px'
+ $('range9').textContent='Rango '+t.range+' px · Cuerpo '+Math.round(100*t.body/t.range)+' % del rango.'
+ const m=measure8(a)
+ $('verdict9').textContent=m?editing8+' · '+names8[m.dir+1]+' en el tramo analizado. '+m.up+' cuerpos alcistas y '+(12-m.up)+' bajistas. Se excluye la última marca.':'Faltan marcas para analizar el tramo. Puedes medir velas individuales.'
+}
+function init9(){
+ $('prev9').onclick=()=>{chosen9--;paint9()};$('next9').onclick=()=>{chosen9++;paint9()}
+ $('lens9').onclick=e=>{if(!centers9.length)return;const x=800*e.offsetX/$('lens9').clientWidth;chosen9=centers9.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a).i;paint9()}
+ $('layer9').onclick=()=>{layer9=!layer9;$('layer9').textContent=layer9?'Ocultar marcas':'Mostrar marcas';paint9()}
+ $('csv9').onclick=()=>{
+ const rows=['intervalo,marca,direccion,cuerpo_px,mecha_superior_px,mecha_inferior_px,rango_px,cuerpo_porcentaje,posible_abierta',...pending8.map((v,j)=>[editing8,j+1,v.s>0?'alcista':'bajista',v.body,v.upper,v.lower,v.range,Math.round(100*v.body/v.range),Number(j===pending8.length-1)].join(','))]
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv'}));link.download='Horus-medidas-'+editing8+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ }
+ $('take9').onclick=()=>$('snap9').click()
+ $('snap9').onchange=e=>{const file=e.target.files[0];e.target.value='';open8($('span9').value,file)}
+}
+
+function detectChart(p,w,h,low,high,right){
+ const cols=[],groups=[]
+ for(let x=0;x<Math.round(w*right);x++){
+ let best=0,first=0,color=0,n=0,prev=0
+ for(let y=Math.floor(low*h);y<Math.ceil(high*h);y++){
+ const i=4*(y*w+x),s=shade(p[i],p[i+1],p[i+2])
+ n=s?(prev===s?n+1:1):0;prev=s
+ if(n>best){best=n;color=s;first=y-n+1}
+ }
+ if(best<3)continue
+ let a=groups.at(-1)
+ if(!a||a.at(-1).x<x-1||a[0].s!==color)groups.push([])
+ groups.at(-1).push({x,s:color,y:first+best/2,first,end:first+best})
+ }
+ const bars=groups.filter(a=>a.length>=Math.max(2,w*.003)&&a.length<w*.06).map(geometry9)
+ if(bars.length>6){const gap=bars.slice(1).map((b,i)=>b.x-bars[i].x).sort((a,b)=>a-b)[Math.floor((bars.length-1)/2)];while(bars.length>2&&bars.at(-1).x-bars.at(-2).x>gap*3)bars.pop()}
+ return bars
+}
+
+const spans8=['H4','H1','M5','M1'],example8={"H4":{"dir":-1,"up":4,"trail":[[0,-1],[4,-1],[6,-1],[12,-1],[17,1],[18,-1],[22,-1],[25,-1],[24,1],[22,1],[17,1],[14,-1]]},"H1":{"dir":1,"up":6,"trail":[[25,1],[23,-1],[24,1],[25,-1],[23,1],[11,1],[0,1],[0,-1],[6,-1],[10,1],[12,-1],[17,-1]]},"M5":{"dir":-1,"up":4,"trail":[[1,-1],[7,-1],[11,-1],[5,1],[3,-1],[0,1],[4,-1],[8,1],[9,-1],[17,-1],[23,-1],[25,1]]},"M1":{"dir":-1,"up":3,"trail":[[0,-1],[6,-1],[12,-1],[15,-1],[18,-1],[20,1],[11,1],[7,-1],[14,-1],[18,1],[18,-1],[25,-1]]}}
+
+let active8={},demo8=false,bitmap8=null,editing8='',pending8=[],saved8=[],request8=0
+const names8=['Bajada','Lateral','Subida']
+function measure8(bars){
+ if(bars.length<13)return null
+ const a=bars.slice(-13,-1),ys=a.map(x=>x.y),range=Math.max(...ys)-Math.min(...ys),delta=avg(ys.slice(0,4))-avg(ys.slice(-4))
+ const dir=range&&Math.abs(delta)>=range*.15?Math.sign(delta):0
+ return {dir,up:a.filter(x=>x.s>0).length,trail:ys.map((y,i)=>[range?Math.round(25*(y-Math.min(...ys))/range):12,a[i].s])}
+}
+function show8(){
+ $('mode8').textContent=demo8?'Ejemplo histórico · EUR/USD OTC · Cada trazo representa una detección.':'Tus capturas · Solo se guardan las lecturas al pulsar Guardar.'
+ $('symbol8').disabled=demo8
+ let n=0,up=0,down=0
+ for(const k of spans8){
+ let m=active8[k],box=$('line'+k)
+ $('choose'+k).textContent=(m?'Cambiar ':'Cargar ')+k
+ if(!m){box.textContent='Sin captura';continue}
+ n++;if(m.dir>0)up++;if(m.dir<0)down++
+ box.innerHTML='<b>'+names8[1+m.dir]+'</b> · '+m.up+' ↑ / '+(12-m.up)+' ↓<div class="trail">'+m.trail.map(([y,s])=>'<i style="top:'+y+'px;background:'+(s>0?'#828aff':'#ffcc45')+'"></i>').join('')+'</div>'
+ }
+ $('summary8').textContent=n===4?'Último tramo · '+up+' en subida, '+down+' en bajada y '+(4-up-down)+' laterales. '+(up===4||down===4?'Coinciden los cuatro intervalos.':'Lectura mixta.')+' Sin probabilidad validada para la siguiente vela.':n+' de 4 capturas listas'
+ $('lock8').disabled=n!==4||demo8||!!bitmap8
+}
+function stop8(){$('lens9').width=800;centers9=[];request8++;bitmap8?.close();bitmap8=null;$('edit8').hidden=true;$('preview8').width=1;pending8=[]}
+function reset8(sample){
+ stop8();active8=sample?{...example8}:{};demo8=sample;$('symbol8').value='EUR/USD OTC';$('note8').textContent='';show8()
+}
+function preview8(){
+ if(!bitmap8)return
+ const canvas=$('preview8'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+ let w=canvas.width=Math.min(1050,bitmap8.width),h=canvas.height=Math.min(2400,Math.round(w*bitmap8.height/bitmap8.width))
+ ctx.drawImage(bitmap8,0,0,w,h)
+ let lo=Number($('top8').value)/100,hi=Number($('bottom8').value)/100,x=1-Number($('right8').value)/100
+ pending8=hi>lo?detectChart(ctx.getImageData(0,0,w,h).data,w,h,lo,hi,x):[]
+ ctx.fillStyle='#020811ce';ctx.fillRect(0,0,w,lo*h);ctx.fillRect(0,hi*h,w,h*(1-hi));ctx.fillRect(x*w,0,w,h)
+ ctx.strokeStyle='#53efca';ctx.lineWidth=2;ctx.strokeRect(0,lo*h,x*w,(hi-lo)*h)
+ for(const mark of pending8){ctx.fillStyle='#fff';ctx.fillRect(mark.x-2,mark.y-3,5,6)}
+ chosen9=Math.max(0,pending8.length-2);paint9()
+ $('apply8').disabled=pending8.length<13
+ $('found8').textContent=pending8.length+' marcas · '+(pending8.length<13?'Necesitas 13 como mínimo. Ajusta los márgenes.':'Confirma que hay una por vela y que se ve el extremo derecho.')
+}
+async function open8(k,file){
+ if(!file)return
+ stop8();const ticket=request8
+ try{
+ const b=await createImageBitmap(file)
+ if(ticket!==request8){b.close();return}
+ bitmap8=b;editing8=k;$('which').textContent='Revisar '+k
+ const portrait=b.height/b.width>1.8
+ $('top8').value=portrait?27.3:0;$('bottom8').value=portrait?63.5:100;$('right8').value=portrait?15:0
+ $('edit8').hidden=false;$('note8').textContent='';show8();preview8();$('edit8').scrollIntoView()
+ }catch{stop8();show8();$('note8').textContent='No pude leer la imagen. Prueba JPG o PNG.'}
+}
+function history8(){
+ $('history8').replaceChildren();$('download8').hidden=!saved8.length
+ for(const s of saved8.slice(0,5)){
+ let el=document.createElement('p')
+ el.textContent=s.symbol+' · '+new Date(s.time).toLocaleString('es-ES')+' · '+spans8.map(k=>k+' '+names8[s.readings[k].dir+1]).join(' / ')
+ $('history8').append(el)
+ }
+}
+function init8(){
+ $('slots').innerHTML=spans8.map(k=>'<div class="shot"><button id="choose'+k+'"></button><small id="line'+k+'"></small><input hidden type="file" accept="image/*" id="image'+k+'"></div>').join('')
+ for(const k of spans8){
+ $('choose'+k).onclick=()=>$('image'+k).click()
+ $('image'+k).onchange=e=>{const file=e.target.files[0];e.target.value='';open8(k,file)}
+ }
+ for(const id of ['top8','bottom8','right8'])$(id).oninput=preview8
+ $('sampleSet').onclick=()=>reset8(true);$('fresh').onclick=()=>reset8(false)
+ $('apply8').onclick=()=>{
+ const m=measure8(pending8);if(!m)return
+ if(demo8){demo8=false;active8={}}
+ active8[editing8]=m;stop8();show8();$('note8').textContent=editing8+' añadida. '+(Object.keys(active8).length===4?'Revisa el resumen.':'Continúa con la siguiente captura.')
+ $('slots').scrollIntoView()
+ }
+ $('cancel8').onclick=()=>{stop8();show8()}
+ try{let rows=JSON.parse(localStorage.getItem('horus-multi-8')||'[]');if(Array.isArray(rows))saved8=rows}catch{}
+ $('lock8').onclick=()=>{
+ if(demo8||bitmap8||!spans8.every(k=>active8[k]))return
+ const symbol=$('symbol8').value.trim();if(!symbol){$('note8').textContent='Escribe el activo.';return}
+ saved8.unshift({time:new Date().toISOString(),symbol,readings:{...active8}})
+ try{localStorage.setItem('horus-multi-8',JSON.stringify(saved8));$('stored8').textContent='Lectura guardada en este navegador sin fotos. La hora indica cuándo guardaste.'}catch{$('stored8').textContent='Solo en memoria. Descarga las lecturas antes de cerrar.'}
+ history8();$('lock8').disabled=true
+ }
+ $('download8').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(saved8)],{type:'application/json'}));a.download='Horus-lecturas.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ reset8(false);history8()
+}
+
+init8();init9()
+</script></html>
