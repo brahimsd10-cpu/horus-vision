@@ -5,7 +5,7 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.8</em></span><button id="install10">Instalar</button></header>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.9</em></span><button id="install10">Instalar</button></header>
 <button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
@@ -18,24 +18,24 @@
 <section id="monitor12">
 <div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
 <div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><span hidden id="box124"></span><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><details id="framing124"><summary>Recorte y activo · <span id="asset124">EUR/USD OTC</span></summary>
+<div id="visual" hidden><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><span hidden id="box124"></span><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><details id="framing124"><summary>Activo y recorte · <span id="asset124">EUR/USD OTC</span></summary>
 <div id="tune12"><label>Lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div>
 <div class="row"><button type="button" id="fx128">EUR/USD</button><button type="button" id="otc128">EUR/USD OTC</button></div>
 <small>Elige el mercado que muestra la cámara. Al cambiar se separan los registros.</small>
 <label for="market">Activo del gráfico</label><input id="market" maxlength="36" value="EUR/USD OTC">
 <small>Incluye la última vela. Excluye botones y precios. Comprueba los puntos blancos.</small></details><div id="setup" hidden>
 <div id="call125"><small>1 VELA · ORIENTATIVO</small><b id="action125">ESPERAR</b><span id="why125"></span></div><div id="health124"><i id="meter124"></i></div><p id="quality">Esperando la cámara…</p>
-<div id="sync12"><div><small>CIERRE DE VELA</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
-<div id="cal12"><p id="read124"></p><p>Toca los segundos del otro móvil en el vídeo. Al ajustar el reloj empieza otra sesión.</p><details id="manual125"><summary>Ajuste manual</summary><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
-<p>Si no coincide, pulsa «Nueva vela ahora» cuando cambie la vela del otro móvil. <button id="zero12">Restablecer reloj</button></p></details></div><button id="record" class="active">Reanudar registro automático</button>
-<p id="state" role="status">Comprueba el reloj antes de grabar.</p>
-</div>
-<button id="stop">Detener cámara</button></div>
+<div id="sync12"><div><small>CIERRE</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
 <div id="fib128" hidden>
 <div><label><input id="enable128" type="checkbox" checked> Fibonacci · M1</label><b id="nearest128"></b></div>
 <small id="shape128"></small>
 <details><summary>Cómo leer los niveles</summary>La flecha indica el impulso entre el mínimo y el máximo de 11 velas. Se compara la siguiente vela cerrada con el nivel más cercano a su cierre. «Tocado» incluye las mechas. Se excluye la vela en formación. Los niveles son referencias visuales y no activan señales.</details>
-</div><canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
+</div><div id="cal12"><p id="read124"></p><details id="manual125"><summary>Reloj · Ajuste manual</summary><p>Un cambio de reloj inicia otra sesión.</p><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
+<p>Si no coincide, pulsa «Nueva vela ahora» cuando cambie la vela del otro móvil. <button id="zero12">Restablecer reloj</button></p></details></div><button id="record" class="active">Reanudar registro automático</button>
+<p id="state" role="status">Comprueba el reloj antes de grabar.</p>
+</div>
+<button id="stop">Detener cámara</button></div>
+<canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
 <div class="row"><button id="zoom">Ver 20 velas</button><button id="ema">EMA 9 / 21 ✓</button></div><div id="tools"><select id="scene" aria-label="Escenario"><option>Ascendente</option><option>Lateral</option><option>Descendente</option><option>Volátil</option></select><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="pause">Pausa</button></div>
 <div id="signal12">
 <div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small id="signalOrigin">SIGUIENTE VELA</small><b id="now"></b></div>
@@ -265,6 +265,21 @@ section,details,#lab12{padding:9px;margin:6px 0;border-radius:13px}
 #fib128 details{font-size:11px;border:none;background:none;padding:0;margin:3px 0;color:#aec4df}
 #fib128 summary{font-size:11px;padding:2px 0}
 #fib128 small{font-size:11px;color:#bfd1e7}
+#feed12{max-height:39dvh}
+#monitor12:has(#feed12:not([hidden])) #signal12:not(:has(#freq:not([hidden]))):not(:has(#previous:not(:empty))){display:none}
+#sync12>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+#sync12 small{color:#6adacc;font-size:9px}
+#sync12 #countdown{font-size:11px}
+#sync12 #time12{font-size:21px}
+#cal12 #read124:empty{display:none}
+#monitor12 #fib128{padding:5px 9px;margin:3px 0}
+#monitor12 #fib128 details{margin:2px 0 0;padding:0}
+#monitor12 #fib128 summary{font-size:11px}
+#call125 b{font-size:15px}
+#record{font-size:13px;min-height:36px}
+#monitor12 #manual125:not([open]){padding:4px 9px}
+#monitor12 #manual125 summary{font-size:12px}
+@media(max-height:700px){#feed12{max-height:36dvh}}
 </style><script>
 const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
 let data=[],mode='idle',running=false,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
@@ -344,6 +359,7 @@ if(mode==='cam'&&!$('shape128').hidden&&!$('fib128').hidden&&Date.now()-lastPain
 if(mode==='cam'&&now-clockTick12>=50){tickClock12(Date.now());clockTick12=now}
 let delta=Math.min(80,now-last);last=now
 if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
+if(mode==='cam'&&session&&pending&&Date.now()-lastRead>650)next125(deadline-Date.now())
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast();arm125(true)}
 if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?(session&&Math.abs(Date.now()-deadline)<1100||check?90:155):250)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
 requestAnimationFrame(loop)}
@@ -358,15 +374,30 @@ function detect12(pixels,w,h){
   }
   if(saturated>w*.045&&longest>w*.02){bottom=Math.min(Math.floor(h*.85),y-Math.ceil(h*.04));break}
  }
+ // Isolate bright blue/yellow bodies from the cyan price line and blue background.
+ let blue=0,yellow=0
+ for(let y=0;y<bottom;y+=6)for(let x=0;x<w;x+=5){
+  const p=(y*w+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2]
+  if(b>207&&b-r>45&&b-g>30&&g>118)blue++
+  if(r>164&&g>145&&Math.min(r,g)-b>30)yellow++
+ }
+ if(blue>40&&yellow>40){
+  const sharp=pass(false,false,true)
+  if(sharp.length>=19){
+   const tail=sharp.slice(-15),gaps=tail.slice(1).map((v,i)=>v.x-tail[i].x).sort((a,b)=>a-b)
+   const unit=gaps[7]
+   if(unit>=14&&gaps[0]>.55*unit&&gaps[13]<1.45*unit)return sharp
+  }
+ }
  const first=pass(false)
  if(first.length>=15)return first
  const alt=pass(true)
  if(alt.length>=15)return alt
  const light=pass(true,true)
  return light.length>=12&&light.length>Math.max(first.length,alt.length)?light:alt.length>first.length?alt:first
- function pass(bright,light=false){
+ function pass(bright,light=false,sharp=false){
  const color=(r,g,b)=>   
-    (bright?b>195&&b-r>32&&b-g>10:b>155&&b-r>42&&b-g>25)&&g>r-30?1:
+    (bright?b>195&&b-r>32&&b-g>10:sharp?b>207&&b-r>45&&b-g>30&&g>118:b>155&&b-r>42&&b-g>25)&&g>r-30?1:
     (bright?r>180&&g>155&&Math.min(r,g)-b>14:r>164&&g>145&&Math.min(r,g)-b>30)?-1:
     g>105&&g-r>42&&g>b-8?1:r>110&&r-g>46&&r-b>22?-1:0
  const runs=[]
@@ -400,7 +431,7 @@ function detect12(pixels,w,h){
  const typical=sizes[Math.floor(sizes.length*.6)]||8
  const chunks=[]
  for(const run of runs){
-  const pieces=typical>=(bright?8:12)&&run.length>typical*1.66?Math.round(run.length/(bright?typical*1.2:typical)):1
+  const pieces=typical>=(bright?8:12)&&run.length>typical*1.66?Math.round(run.length/(bright?typical*1.2:sharp?typical*1.14:typical)):1
   if(pieces>7||pieces>1&&run.every(t=>Math.abs(t.top-run[0].top)<4&&Math.abs(t.bot-run[0].bot)<4))continue
   for(let k=0;k<pieces;k++)chunks.push(run.slice(Math.round(run.length*k/pieces),Math.round(run.length*(k+1)/pieces)))
  }
@@ -453,7 +484,7 @@ function detect12(pixels,w,h){
   for(let i=paths.length-1;i>=0;i--){
    const last=viable[i],dx=t.x-last.x
    if(dx>pitch*(light?2.35:1.65))break
-   if(dx<pitch*(light ? .62 : .54))continue
+   if(dx<pitch*(light ? .62 : sharp ? .69 : .54))continue
    const gap=Math.max(Math.min(last.o,last.c),Math.min(t.o,t.c))-Math.min(Math.max(last.o,last.c),Math.max(t.o,t.c))
    if(gap<=Math.max(pitch*2,h*.035)&&paths[i].length>chain.length)chain=paths[i]
   }
@@ -569,19 +600,20 @@ $('feed12').addEventListener('click',e=>{
  const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height
  if(x<0||x>1||y<0||y>1)return
  cancel124('Leyendo el contador… Mantén el teléfono fijo.')
- target124={x,y,start:Date.now()}
+ target124={x,y,x0:x,y0:y,start:Date.now()}
  const mark=$('box124');mark.hidden=false
  Object.assign(mark.style,{left:x*100+'%',top:y*100+'%',height:9.25*rect.width/rect.height+'%'})
 })
 function read124(src,now){
  try{
  if(!target124||now-last124<180)return
- if(now-target124.start>12500){cancel124('Sin sincronizar. Toca de nuevo los segundos o usa el ajuste manual.');return}
+ if(now-target124.start>12500){cancel124('No se pudo leer el contador. Se conserva el reloj anterior.');return}
  last124=now
  if(!canvas124){canvas124=document.createElement('canvas');canvas124.width=110;canvas124.height=40}
  const cx=canvas124.getContext('2d',{willReadFrequently:true}),unit=src.videoWidth/430
- let r
- for(const scale of [1,.6]){
+ let r,readScale
+ for(const scale of [1,.8,.6]){
+ readScale=scale
  const step=unit*scale
  cx.clearRect(0,0,110,40)
  cx.drawImage(src,target124.x*src.videoWidth-55*step,target124.y*src.videoHeight-20*step,110*step,40*step,0,0,110,40)
@@ -590,6 +622,15 @@ function read124(src,now){
  r=null
  }
  if(!r)return
+ if(r.box&&r.seconds>0&&r.seconds*1000<=duration){
+  const {l,t,width,ht}=r.box
+  const dx=(l+width/2-55)*unit*readScale,dy=(t+ht/2-20)*unit*readScale
+  const nx=target124.x+.7*dx/src.videoWidth,ny=target124.y+.7*dy/src.videoHeight
+  if(Math.abs(nx-target124.x0)<.14&&Math.abs(ny-target124.y0)<.09){
+   target124.x=nx;target124.y=ny
+   Object.assign($('box124').style,{left:nx*100+'%',top:ny*100+'%'})
+  }
+ }
  const end=trackTime12(seen124,r.seconds,now,duration)
  if(end!==null){
   align12(end%duration,true)
@@ -727,7 +768,7 @@ $('cam').onclick=async()=>{if(mode==='cam')return;switchTo('cam');duration=saved
  startDetector()
  const track=s.getVideoTracks()[0]
  v.onresize=()=>{if(token!==id||!v.videoHeight)return
- $('feed12').style.setProperty('--feedWidth',46*v.videoWidth/v.videoHeight+'dvh');$('feed12').style.setProperty('--short124',40*v.videoWidth/v.videoHeight+'dvh')
+ $('feed12').style.setProperty('--feedWidth',39*v.videoWidth/v.videoHeight+'dvh');$('feed12').style.setProperty('--short124',36*v.videoWidth/v.videoHeight+'dvh')
  $('res12').textContent=v.videoWidth+' × '+v.videoHeight}
  v.onresize()
  try{if(track.getCapabilities?.().focusMode?.includes('continuous'))track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch{}
@@ -947,19 +988,19 @@ function one125(colors,s,history,end){
  return {count,up,dir}
 }
 let armed125=false,ready125=0,lastGood127=0,pattern127=""
-function notice125(dir,reason,start=0){
+function notice125(dir,reason,start=0,status='ESPERAR'){
  const title=$('action125')
- title.textContent=dir>0?'↑ COMPRAR':dir<0?'↓ VENDER':'ESPERAR'
- title.style.color=dir>0?'#53efca':dir<0?'#ff7387':'#ffd681'
+ title.textContent=dir>0?'↑ COMPRAR':dir<0?'↓ VENDER':status
+ title.style.color=dir>0?'#53efca':dir<0?'#ff7387':status==='ESPERAR'?'#ffd681':'#99cfff'
  $('why125').textContent=reason
  title.dataset.until=String(start)
 }
 function watch125(now){
- if(!armed125||session||!stream||target124||$('framing124').open||$('manual125').open){
+ if(!armed125||session||!stream||$('framing124').open||$('manual125').open){
   ready125=0;return
  }
  // Let a brief dropout pause verification. Never start from a stale frame.
- if(now-lastGood127>850||now<lastGood127)ready125=0
+ if(now-lastGood127>950||now<lastGood127)ready125=0
  if(!stable(now))return
  const pattern=samples.at(-1).code.slice(0,14)
  if(!ready125||pattern!==pattern127)ready125=now
@@ -975,22 +1016,25 @@ function watch125(now){
 function arm125(on){
  armed125=on;ready125=0
  $('record').textContent=on?'Pausar registro automático':'Reanudar registro automático'
- $('state').textContent=on?'Inicio automático con 15 velas estables. Revisa activo y reloj.':'Registro en pausa. Puedes ajustar el reloj y el recorte.'
- notice125(0,on?'Buscando una lectura estable':'Registro en pausa')
+ $('state').textContent=on?'Inicio automático con 15 velas estables.':'Registro en pausa. Puedes ajustar el reloj y el recorte.'
+ notice125(0,on?'Buscando una lectura estable':'Registro en pausa',0,on?'VERIFICANDO':'PAUSA')
 }
 function label125(ms){return new Date(ms).toLocaleTimeString('es-ES',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function next125(left){
  if(!session)return
- if(locked){if(pending&&!stable(Date.now())&&left>350){notice125(0,'Se perdió la lectura · señal retirada');pending=0;if(nextRow){nextRow.guess=0;nextRow.v6=0;nextRow.note='lectura perdida';persist()}$('forecast').textContent='Esperar';$('reason').textContent='Lectura perdida';$('freq').hidden=true}return}
+ if(locked){if(pending&&!stable(Date.now())){notice125(0,'Se perdió la lectura · señal retirada');pending=0;if(nextRow){nextRow.guess=0;nextRow.v6=0;nextRow.note='lectura perdida';persist()}$('forecast').textContent='Esperar';$('reason').textContent='Lectura perdida';$('freq').hidden=true}return}
  const lead=Math.min(5000,duration/4)
  if(left>lead){
-  notice125(0,'Siguiente vela · evaluación en '+Math.ceil((left-lead)/1000)+' s')
+  $('forecast').textContent='Próxima vela'
+  $('reason').textContent='Se evalúa a '+lead/1000+' s del cierre.'
+  if(!stable(Date.now()))notice125(0,'Comprobando las últimas velas',0,'VERIFICANDO')
+  else notice125(0,'Evaluación en '+Math.ceil((left-lead)/1000)+' s · a '+lead/1000+' s del cierre',0,'ANALIZANDO')
   return
  }
  const now=Date.now()
  if(now>=deadline)return
  const good=stable(now)&&data.length>=15&&!!data.at(-1)
- if(!good&&left>600){notice125(0,'Verificando las últimas velas');return}
+ if(!good&&left>600){notice125(0,'Verificando las últimas velas',0,'VERIFICANDO');return}
  locked=true
  const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
  const {count,up,dir}=good?one125(colors,session,archive,deadline):{count:0,up:0,dir:0}
@@ -1014,7 +1058,7 @@ function tickClock12(now){
  const end=boundary12(now,duration,phase12)
  const seconds=Math.ceil((end-now)/1000),text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
  if($('time12').textContent!==text)$('overlayTime').textContent=$('time12').textContent=text
- const detail=visual126?'Ajustado por cámara':phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1).replace('.',',')+' s':'Reloj del móvil'
+ const detail=visual126?'Ajustado por cámara':phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1).replace('.',',')+' s':'Móvil · Toca los segundos del gráfico'
  const message=check||session&&deadline&&now>=deadline?'Confirmando el cierre anterior…':detail
  if($('countdown').textContent!==message)$('countdown').textContent=message
 }
@@ -1047,7 +1091,6 @@ function endSession(note='Sesión detenida'){
  $('record').textContent='Reanudar registro automático';$('state').textContent=note+' · Comprueba el reloj antes de grabar.'
 }
 function startSession(now){
- if(typeof cancel124==='function')cancel124()
  clearForecast()
  let asset=$('market').value.replace(/[^A-Za-z0-9áéíóúÁÉÍÓÚñÑ /_.-]/g,'').trim().replace(/^[^A-Za-z0-9]+/,'').slice(0,36)
  if(!asset){$('state').textContent='Indica el activo del gráfico.';return}
@@ -1383,7 +1426,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':10'
+ const key='horus12:'+new URL('./',location.href).pathname+':11'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
