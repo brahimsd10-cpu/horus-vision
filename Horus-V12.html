@@ -1,35 +1,35 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e18"><link rel="manifest" href="./horus-v12.webmanifest"><link rel="icon" href="horus-192.png"><link rel="apple-touch-icon" href="horus-192.png"><title>Horus Vision V12</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e18"><link rel="manifest" href="./horus-v12.webmanifest"><link rel="icon" href="horus-192.png"><link rel="apple-touch-icon" href="horus-192.png"><title>HORUS · Olymp Trade M1</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#080e18;color:#edf4ff;font:15px system-ui;max-width:880px;padding:16px;--a:#53efca;--b:#ff7387}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header{padding:8px 0 22px;font-weight:800;letter-spacing:1px}b,i{color:var(--a)}small,p,summary{color:#a6b8ce;font-size:13px;line-height:1.55}button,select{font:600 14px system-ui;color:inherit;background:#172437;border:1px solid #293b51;border-radius:12px;padding:11px 9px;min-height:44px;cursor:pointer}nav button,.row>*{flex:1;min-width:0}button.active{background:var(--a);color:#05251f}section,details{background:linear-gradient(135deg,#132134,#0e1726);border:1px solid #22334b;border-radius:19px;padding:15px;margin-top:13px}canvas{display:block;width:100%;height:clamp(205px,32vh,345px);touch-action:pan-y}#photo{height:auto;max-height:42vh;object-fit:contain}h2{font-size:24px;margin:4px 0}#meta{display:flex;justify-content:space-between;align-items:center}#clock{font:600 15px monospace;color:var(--a)}progress{width:100%;height:5px;accent-color:var(--a)}#tip{display:block;text-align:center;margin:6px auto 12px;font:12px monospace;color:#bbcbdf}#metrics div{background:#091321;border-radius:11px;padding:9px}strong{display:block;font:600 18px monospace;margin-top:5px}#bar{height:6px;background:var(--b);border-radius:8px;overflow:hidden;margin:14px 0 6px}#fill{height:100%;background:var(--a);transition:width .4s}p{margin:8px 0}summary{cursor:pointer}input{accent-color:var(--a);width:100%}footer{padding:18px 5px} [hidden]{display:none!important}#tools{display:flex;gap:6px;margin:10px 0}#tools>*{min-width:0;flex:1}#tools select{flex:2}#msg{color:#ffbf69}#lines{font:13px monospace;line-height:2;white-space:pre-wrap}svg{vertical-align:middle;margin-right:6px}
 #freq{margin:12px 0;padding:12px;border-radius:12px;background:#132337}#pair{display:flex;justify-content:space-between;gap:4px;font-weight:600;font-size:13px;margin:8px 0}#pair strong{font-size:25px}#track{height:9px;border-radius:8px;background:var(--b);overflow:hidden;margin-bottom:8px}#pct{height:100%;background:var(--a)}#sample{display:block}#phase{letter-spacing:.4px;font-size:11px}
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.12</em></span><button id="install10">Instalar</button></header>
-<button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="quickLog" type="button" data-open="stats">Registro</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.13</em></span><button id="install10">Instalar</button></header>
+<div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 3px;color:#bdd0e4"><b>OLYMP TRADE · M1</b><span>Fibonacci · <b style="color:#2de67c">↑ Verde</b> / <b style="color:#ff535c">↓ Roja</b></span></div><button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="quickLog" type="button" data-open="stats">Registro</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
 <small>MONITOR · CÁMARA</small>
 <h2 id="idleTitle">Cámara en espera</h2>
 <p id="idleNote"></p>
 <button id="resume12" class="active">Activar cámara</button>
-<p>El registro automático comienza con 15 velas estables. Guarda colores y horas en este dispositivo, sin fotos ni audio. La demo solo se abre si la eliges.</p>
+<p>En Olymp Trade elige velas verdes y rojas de 1 min. Confirma el activo y encuadra el gráfico. El registro automático comienza con 15 velas estables. Guarda colores y horas en este dispositivo, sin fotos ni audio. La demo solo se abre si la eliges.</p>
 </section>
 <section id="monitor12">
 <div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
 <div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><span hidden id="box124"></span><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><details id="framing124"><summary>Activo y recorte · <span id="asset124">EUR/USD OTC</span></summary>
+<div id="visual" hidden><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><span hidden id="box124"></span><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><details id="framing124"><summary>Activo y recorte · <span id="asset124">EUR/USD</span></summary>
 <div id="tune12"><label>Lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div>
 <div class="row"><button type="button" id="fx128">EUR/USD</button><button type="button" id="otc128">EUR/USD OTC</button></div>
 <small>Elige el mercado que muestra la cámara. Al cambiar se separan los registros.</small>
-<label for="market">Activo del gráfico</label><input id="market" maxlength="36" value="EUR/USD OTC">
+<label for="market">Activo del gráfico</label><input id="market" maxlength="36" value="EUR/USD">
 <small>Incluye la última vela. Excluye botones y precios. Comprueba los puntos blancos.</small></details><div id="setup" hidden>
 <div id="call125"><small id="stage130">1 VELA · ORIENTATIVO</small><b id="action125">ESPERAR</b><span id="why125"></span></div><div id="health124"><i id="meter124"></i></div><p id="quality">Esperando la cámara…</p>
 <div id="sync12"><div><small>CIERRE</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
 <div id="fib128" hidden>
-<div><label><input id="enable128" type="checkbox" checked> Fibonacci · M1</label><b id="nearest128"></b></div>
+<div><label><input id="enable128" type="checkbox" checked> Ver niveles · M1</label><b id="nearest128"></b></div>
 <small id="shape128"></small>
-<details><summary>Cómo leer los niveles</summary>La flecha indica el impulso entre el mínimo y el máximo de 11 velas. Se compara la siguiente vela cerrada con el nivel más cercano a su cierre. «Tocado» incluye las mechas. Se excluye la vela en formación. Los niveles son referencias visuales y no activan señales.</details>
+<details><summary>Cómo leer los niveles</summary>Se exige una ruptura al cierre del extremo de las cuatro velas anteriores. Se agrupan las pausas del impulso y se busca un primer retroceso al 50–61,8 % con cierre a favor más allá del 50 %. Se descartan los impulsos fallidos. Ocultar las líneas no pausa el análisis.</details>
 </div><div id="cal12"><p id="read124"></p><details id="manual125"><summary>Reloj · Ajuste manual</summary><p>Un cambio de reloj inicia otra sesión.</p><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
 <p>Si no coincide, pulsa «Nueva vela ahora» cuando cambie la vela del otro móvil. <button id="zero12">Restablecer reloj</button></p></details></div><button id="record" class="active">Reanudar registro automático</button>
 <p id="state" role="status">Comprueba el reloj antes de grabar.</p>
@@ -50,7 +50,7 @@
 </main><main data-page="scan" hidden><details id="multi" open><summary style="font-size:18px;color:#53efca;font-weight:bold">Escáner de velas</summary>
 <p>Para medir un gráfico, toma una foto o carga una captura en su intervalo. Puedes analizar cada foto por separado.</p>
 <div class="row"><select id="span9" aria-label="Intervalo de la foto"><option>M1</option><option>M5</option><option>H1</option><option>H4</option></select><button class="active" id="take9" style="flex:2">Fotografiar gráfico</button></div><input id="snap9" hidden type="file" accept="image/*" capture="environment">
-<p>Para comparar, elige una captura por intervalo del mismo activo y de la misma sesión. Azul o verde indica subida y amarillo o rojo indica bajada. Comprueba en la vista previa que los puntos blancos sigan las velas.</p>
+<p>Para comparar, elige una captura por intervalo del mismo activo y de la misma sesión. Verde indica subida y rojo indica bajada. Comprueba en la vista previa que los puntos blancos sigan las velas.</p>
 <div class="row"><button id="sampleSet">Ver ejemplo</button><button id="fresh" class="active">Nuevo análisis</button></div>
 <datalist id="pairs128"><option value="EUR/USD"></option><option value="EUR/USD OTC"></option></datalist><p id="mode8"></p><input list="pairs128" id="symbol8" aria-label="Activo de las capturas" value="EUR/USD OTC" maxlength="32">
 <div id="slots"></div>
@@ -133,7 +133,7 @@
 <p id="info131"></p>
 <label for="file131" id="choose131">Importar historial M1<input type="file" id="file131" accept=".csv,text/csv"></label>
 <p id="note131" role="status"></p>
-<small>Usa solo el CSV HORUS M1 de EUR/USD OTC. El archivo no indica el activo. Si hay menos de 10 casos en cámara, se consulta el CSV sin mezclar las dos fuentes.</small>
+<small>Usa solo el CSV HORUS M1 de EUR/USD OTC. El archivo no indica el activo. Esta referencia se guarda aparte y no interviene en Fibonacci.</small>
 <button id="remove131" hidden>Quitar historial importado</button>
 </section><section id="book">
 <small>REGISTRO VISUAL · CÁMARA</small>
@@ -149,7 +149,7 @@
 </div>
 <p id="storageNote"></p>
 <details><summary>Cómo registrar una sesión</summary><p>En otra pantalla, abre el gráfico con velas verdes y rojas. Deja visibles al menos 15 velas regulares, incluida la que se está formando. Usa un soporte fijo y evita reflejos e indicadores de colores. En Horus, abre Cámara, ajusta el recorte y elige la duración correcta. Comprueba el activo y el reloj. El registro empieza solo. Pausa para ajustar y luego pulsa Reanudar.</p>
-<p>La cuenta atrás usa el reloj del móvil y el intervalo elegido. Toca el contador blanco MM:SS del vídeo antes de grabar. Se comprueban varias lecturas descendentes. Si falla, el reloj se conserva. Si el otro reloj va distinto, ajusta antes de grabar. Para cambiar el ajuste durante una sesión, finalízala y empieza otra. Tras cada cierre se compara la secuencia de colores anterior con tres lecturas de la nueva pantalla. Si no se distingue el avance de una vela, el cierre se marca dudoso. Incluso una lectura estable puede contener errores. Revisa el encuadre si hay muchos descartes.</p>
+<p>La cuenta atrás usa el reloj del móvil y el intervalo elegido. Toca el contador blanco MM:SS del vídeo si está visible. Se comprueban varias lecturas descendentes. Si falla, el reloj se conserva. Si el otro reloj va distinto, ajusta antes de grabar. Al corregirlo se inicia otra sesión. Tras cada cierre se compara la secuencia de colores anterior con tres lecturas de la nueva pantalla. Si no se distingue el avance de una vela, el cierre se marca dudoso. Incluso una lectura estable puede contener errores. Revisa el encuadre si hay muchos descartes.</p>
 <p>La primera vela no tiene predicción. Las siguientes se evalúan solo si hubo estimación previa y cierre válido. El CSV incluye los intentos sin resultado. Las horas están en UTC. Son datos de color, no precios OHLC. No se importan como precios en la prueba cronológica.</p>
 <p>Si ocultas la página, cambias de modo o detienes la cámara, la sesión termina. Al volver debes sincronizar de nuevo. Exporta el CSV antes de borrar datos del navegador.</p></details>
 </section>
@@ -180,7 +180,7 @@
 <label class="pref10"><input type="checkbox" id="buzz10"> Vibración</label>
 <button id="test10">Probar aviso</button>
 <p id="alert10" role="status"></p></details>
-<details><summary>¿Cómo estima la siguiente vela?</summary><p>Busca el mismo par de colores de las dos últimas velas completas y cuenta el color que apareció dos posiciones después, dejando una vela intermedia como la que ahora se está formando. Usa ese patrón como referencia para la siguiente, sin incluir la vela en formación. Para la cámara se cuentan hasta 500 cierres de la vista y el historial del mismo activo e intervalo, sin unir sesiones. Se requieren 10 casos y una mayoría del 60 %. En la demo se toman como máximo 119 velas completas. Los porcentajes excluyen empates y se redondean a una décima. V6 exige 10 casos y una mayoría del 60 %. V7 responde en las mismas ocasiones y combina la frecuencia general con la asociada a uno, dos y tres colores. Da más peso a los métodos con menor error reciente al estimar cierres anteriores. Puede discrepar de V6. Las frecuencias visibles son las del par de colores de V6. Son umbrales experimentales, sin probabilidad de acierto validada. La demo genera datos artificiales con el sesgo del escenario elegido. Los resultados solo describen ese ejercicio. En cámara comprueba la sincronización y mantener visible la vela en formación. No uses esto para operar.</p></details><footer><small>Simulación educativa y lectura aproximada de píxeles. Sin precios en directo ni ejecución de órdenes. La cámara y las fotos se procesan en este dispositivo. En imágenes se excluye la última vela y se estima el cuerpo por color. Las mechas y otros elementos pueden alterar la lectura.</small></footer>
+<details><summary>Fibonacci para Olymp Trade</summary><p>En cámara M1 se usan las últimas 12 velas cerradas. Tras confirmar la apertura se evalúa una vez la vela recién abierta. La señal es orientativa y puede llegar unos segundos después de la apertura. Se registra el color completo de la vela, no un resultado de operación. Demo, IA local y pruebas V7 son ejercicios distintos. Sin conexión a una cuenta.</p></details><footer><small>Simulación educativa y lectura aproximada de píxeles. Sin precios en directo ni ejecución de órdenes. La cámara y las fotos se procesan en este dispositivo. En imágenes se excluye la última vela y se estima el cuerpo por color. Las mechas y otros elementos pueden alterar la lectura.</small></footer>
 </main><nav id="dock12" aria-label="Navegación"><button data-open="live"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16m-2-11h4v6H3zM12 2v18m-2-14h4v6h-4zM19 6v16m-2-11h4v7h-4z"/></svg>Monitor</button><button data-open="scan"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20M8 8v1m8 6v1"/></svg>Escáner</button><button data-open="ai"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 0v7m0 6v7M3 7l6 4m6 2 6 4M3 17l6-4m6-2 6-4M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>IA local</button><button data-open="stats"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2-6L3 9m0-5v5h5m4-2v6l3 2"/></svg>Registro</button><button data-open="more"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4h4v4H9zm5 6h4v4h-4zm-8 6h4v4H6z"/></svg>Ajustes</button></nav><style>:root{color-scheme:dark;background:#050811}
 body{max-width:680px;min-height:100dvh;padding:0 12px calc(94px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 90% 0,#122337,transparent 45%),#070b14;color:#e6efff;font:14px system-ui;--a:#4ef4d1;--b:#ff6288}
 header{padding:12px 3px;letter-spacing:2.4px;font-size:17px}
@@ -294,7 +294,7 @@ section,details,#lab12{padding:9px;margin:6px 0;border-radius:13px}
 #history131 p:empty{display:none}
 #remove131{margin-top:10px;width:100%}
 </style><script>
-const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
+const $=id=>document.getElementById(id),green='#27dc76',red='#ff4555',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
 let data=[],mode='idle',running=false,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
 const rnd=()=>Math.random()-.5,avg=a=>a.reduce((x,y)=>x+y,0)/a.length
 function series(a,n){let m=a[0];return a.map(x=>m+=(x-m)*2/(n+1))}
@@ -314,18 +314,34 @@ $('why').textContent='La EMA 9 está '+Math.abs(gap).toFixed(1)+unit+(gap>=0?' p
 $('rsi').textContent=r.toFixed(1);$('macd').textContent=m.toFixed(2)
 if(mode!=='cam'||Date.now()-prevLog>2000){prevLog=Date.now();historyRows.unshift([new Date().toLocaleTimeString('es-ES'),mode,$('trend').textContent,r.toFixed(1),m.toFixed(2)]);historyRows.length=Math.min(100,historyRows.length);$('lines').textContent=historyRows.slice(0,6).map(a=>a[0]+'  '+a[2]).join('\n')}
 }
+// 12 velas cerradas [sentido, mechaSuperior, mechaInferior, máximo, mínimo]
+function fibonacci(b){
+ if(b.length!==12)return {s:0};
+ const close=([s,u,d,h,l])=>s>0?h-u:l+d;
+ for(let j=10;j>=4;j--){
+  for(const s of [1,-1]){
+   const h=b.map(x=>s>0?x[3]:-x[4]),l=b.map(x=>s>0?x[4]:-x[3]);
+   if(s*close(b[j])<=Math.max(...h.slice(j-4,j)))continue;
+   const a=Math.min(...l.slice(j-4,j)),z=Math.max(...h.slice(j,11)),k=h.lastIndexOf(z,10);
+   const top=z-.5*(z-a),bottom=z-.618*(z-a);
+   const r={s:0,levels:[top*s,bottom*s],k,start:l.lastIndexOf(a,j-1)};
+   if(h[11]>=z||l[11]<=a||Math.min(...l.slice(k+1,11))<=top)return r;
+   for(let i=k+2;i<11;i++)if(h[i]>h[i-1]&&h[i]>=h[i+1])return r;
+   if(l[11]<=top&&h[11]>=bottom&&s*close(b[11])>top&&b[11][0]===s)r.s=s;
+   return r;
+  }
+ }
+ return {s:0};
+}
+
+function olympBars(marks){
+ return marks.slice(-13,-1).map(t=>[Math.sign(t.c-t.o),t.h-Math.max(t.o,t.c),Math.min(t.o,t.c)-t.l,t.h,t.l])
+}
 function levels128(marks){
- // Exclude the forming candle. Measure the last closed candle against its 11 predecessors.
- if(marks.length<13)return null
- const seq=marks.slice(-13,-2),bar=marks.at(-2)
- const high=Math.max(...seq.map(v=>v.h)),low=Math.min(...seq.map(v=>v.l))
- const a=seq.findIndex(v=>v.h===high),b=seq.findIndex(v=>v.l===low)
- if(a===b||!(high>low))return null
- const up=a>b
- const levels=[23.6,38.2,50,61.8,78.6].map(r=>{
-  const price=up?high-(high-low)*r/100:low+(high-low)*r/100
-  return {price,label:String(r).replace('.',',')+'%',gap:Math.abs(price-bar.c),touch:bar.l<=price&&bar.h>=price}
- })
+ const f=fibonacci(olympBars(marks))
+ if(!f.levels)return null
+ const bar=marks.at(-2),up=f.levels[0]>f.levels[1]
+ const levels=f.levels.map((price,i)=>({price,label:i?'61,8%':'50%',gap:Math.abs(price-bar.c),touch:bar.l<=price&&bar.h>=price}))
  const near=levels.reduce((x,y)=>x.gap<=y.gap?x:y)
  const upper=bar.h-Math.max(bar.o,bar.c),lower=Math.min(bar.o,bar.c)-bar.l
  const body=Math.abs(bar.c-bar.o)
@@ -336,7 +352,7 @@ function panel128(){
  root.hidden=mode!=='cam'||duration!==60000
  if(root.hidden)return null
  const f=$('enable128').checked&&stable(Date.now())?levels128(data):null
- $('nearest128').textContent=!$('enable128').checked?'Oculto':!f?'Esperando lectura estable':(f.up?'↑ ':'↓ ')+f.near.label+(f.near.touch?' · Tocado':' · Sin tocar')
+ $('nearest128').textContent=!$('enable128').checked?'Oculto':!f?'Sin impulso confirmado':(f.up?'↑ ':'↓ ')+f.near.label+(f.near.touch?' · Tocado':' · Sin tocar')
  $('shape128').textContent=f?f.shape+' · Última cerrada estimada':''
  $('shape128').hidden=!f
  return f
@@ -373,7 +389,7 @@ if(mode==='cam'&&now-clockTick12>=50){tickClock12(Date.now());clockTick12=now}
 let delta=Math.min(80,now-last);last=now
 if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
 if(mode==='cam'&&previewAt130&&(!preview130||Date.now()-previewAt130>=650||Date.now()>=preview130.end))notice125(0,'Esperando una lectura reciente',0,'VERIFICANDO')
-if(mode==='cam'&&session&&pending&&Date.now()-lastRead>650)next125(deadline-Date.now())
+if(mode==='cam'&&session&&liveRow?.guess&&Date.now()-lastRead>650&&Date.now()<deadline)next125(deadline-Date.now())
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast();arm125(true)}
 if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?(session&&Math.abs(Date.now()-deadline)<1100||check?90:155):250)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
 requestAnimationFrame(loop)}
@@ -388,32 +404,9 @@ function detect12(pixels,w,h){
   }
   if(saturated>w*.045&&longest>w*.02){bottom=Math.min(Math.floor(h*.85),y-Math.ceil(h*.04));break}
  }
- // Isolate bright blue/yellow bodies from the cyan price line and blue background.
- let blue=0,yellow=0
- for(let y=0;y<bottom;y+=6)for(let x=0;x<w;x+=5){
-  const p=(y*w+x)*4,r=pixels[p],g=pixels[p+1],b=pixels[p+2]
-  if(b>207&&b-r>45&&b-g>30&&g>118)blue++
-  if(r>164&&g>145&&Math.min(r,g)-b>30)yellow++
- }
- if(blue>40&&yellow>40){
-  const sharp=pass(false,false,true)
-  if(sharp.length>=19){
-   const tail=sharp.slice(-15),gaps=tail.slice(1).map((v,i)=>v.x-tail[i].x).sort((a,b)=>a-b)
-   const unit=gaps[7]
-   if(unit>=14&&gaps[0]>.55*unit&&gaps[13]<1.45*unit)return sharp
-  }
- }
- const first=pass(false)
- if(first.length>=15)return first
- const alt=pass(true)
- if(alt.length>=15)return alt
- const light=pass(true,true)
- return light.length>=12&&light.length>Math.max(first.length,alt.length)?light:alt.length>first.length?alt:first
+ return pass(false)
  function pass(bright,light=false,sharp=false){
- const color=(r,g,b)=>   
-    (bright?b>195&&b-r>32&&b-g>10:sharp?b>207&&b-r>45&&b-g>30&&g>118:b>155&&b-r>42&&b-g>25)&&g>r-30?1:
-    (bright?r>180&&g>155&&Math.min(r,g)-b>14:r>164&&g>145&&Math.min(r,g)-b>30)?-1:
-    g>105&&g-r>42&&g>b-8?1:r>110&&r-g>46&&r-b>22?-1:0
+ const color=shade
  const runs=[]
  for(let i=0;i<w;i++){
   let sign=0,start=0,best=0,col=null
@@ -737,8 +730,8 @@ function scan(src){
 }
 function closeCam(){armed125=false;ready125=0;cancel124();stopDetector();endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
 let savedPeriod12=60000,savedPhase12=0
-function remember12(key,value){try{sessionStorage.setItem('horus12-'+key,value)}catch{}}
-function recall12(key){try{return sessionStorage.getItem('horus12-'+key)}catch{return null}}
+function remember12(key,value){try{sessionStorage.setItem('horus-olymp-'+key,value)}catch{}}
+function recall12(key){try{return sessionStorage.getItem('horus-olymp-'+key)}catch{return null}}
 const restoredPeriod=Number(recall12('period'))
 if([5000,15000,30000,60000,300000].includes(restoredPeriod)){
  savedPeriod12=restoredPeriod
@@ -777,7 +770,7 @@ $('demo').onclick=()=>{
 }
 $('img').onclick=()=>$('pick').click()
 $('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=token;try{let p=await createImageBitmap(f);if(id!==token)return;switchTo('img');pic=p;scan(pic)}catch{$('msg').textContent='No se pudo leer. Prueba con un PNG o JPG.'}}
-$('cam').onclick=async()=>{if(mode==='cam')return;switchTo('cam');duration=savedPeriod12;$('period').value=String(duration);align12(savedPhase12);let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
+$('cam').onclick=async()=>{if(mode==='cam')return;switchTo('cam');duration=60000;$('period').value=String(duration);align12(savedPhase12);let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
  arm125(true);$('source').textContent='CÁMARA · EN VIVO'
  $('return12').hidden=!document.querySelector('[data-page="live"]').hidden
  startDetector()
@@ -934,7 +927,7 @@ function saveLog(){
 }
 function listSessions(){
  const el=$('sessions');el.hidden=!archive.length;el.replaceChildren()
- archive.forEach((s,i)=>el.add(new Option('V'+(s.version||6)+' · '+s.asset+' · '+s.sec+' s · '+new Date(s.start).toLocaleString('es-ES'),i)))
+ archive.forEach((s,i)=>el.add(new Option((s.method==='olympFib'?'Olymp Trade':'Anterior · V'+(s.version||6))+' · '+s.asset+' · '+s.sec+' s · '+new Date(s.start).toLocaleString('es-ES'),i)))
  el.value='0';renderSession()
 }
 function renderSession(){
@@ -953,7 +946,7 @@ function renderSession(){
  calls++;wins+=Number(r.guess===r.actual);v6wins+=Number(r.v6===r.actual)
  }
  $('valid').textContent=valid;$('miss').textContent=bad;$('rate').textContent=percent(wins,calls)
- $('scoreline').textContent=wins+' aciertos · '+(calls-wins)+' fallos · '+skip+' válidas sin estimación. '+(s.method==='pair125'?'Pares de colores · una vela.':s.version===7?'V6 en los mismos cierres · '+percent(v6wins,calls):'Sesión original V6.')
+ $('scoreline').textContent=wins+' aciertos · '+(calls-wins)+' fallos · '+skip+' válidas sin estimación. '+(s.method==='olympFib'?(s.sec===60?'Olymp Trade · Fibonacci M1 · tras apertura.':'Olymp Trade · Solo registro.'):s.method==='pair125'?'Pares de colores · una vela.':s.version===7?'V6 en los mismos cierres · '+percent(v6wins,calls):'Sesión original V6.')
  $('recent').textContent=s.rows.slice(-6).reverse().map(r=>new Date(r.end).toLocaleTimeString('es-ES')+'  '+(r.guess===1?'↑':r.guess===-1?'↓':'·')+'  '+(r.actual===1?'Verde':r.actual===-1?'Roja':r.status)+(r.guess&&r.actual?(r.guess===r.actual?'  ✓':'  ×'):'')).join('\n')
 }
 function longestRun(s){
@@ -974,7 +967,7 @@ $('review').onclick=()=>{
 $('sessions').onchange=renderSession
 function visualCSV(s){
  const iso=n=>n?new Date(n).toISOString():''
- return ['activo,intervalo_s,cierre_estimado_utc,estimacion_utc,casos,subidas_previas,estimacion,color_observado,estado,resultado,verificacion_utc,motivo,version,estimacion_v6',...s.rows.map(r=>[s.asset,s.sec,iso(r.end),iso(r.time),r.count,r.up,r.guess===1?'sube':r.guess===-1?'baja':'sin_estimacion',r.actual===1?'verde':r.actual===-1?'roja':'',r.status,r.guess&&r.actual?(r.guess===r.actual?'acierto':'fallo'):'sin_evaluar',iso(r.checked),r.note,s.version||6,(r.v6??r.guess)||0].join(','))].join('\r\n')
+ return ['activo,intervalo_s,cierre_estimado_utc,estimacion_utc,casos,subidas_previas,estimacion,color_observado,estado,resultado,verificacion_utc,motivo,version,estimacion_v6',...s.rows.map(r=>[s.asset,s.sec,iso(r.end),iso(r.time),r.count,r.up,r.guess===1?'sube':r.guess===-1?'baja':'sin_estimacion',r.actual===1?'verde':r.actual===-1?'roja':'',r.status,r.guess&&r.actual?(r.guess===r.actual?'acierto':'fallo'):'sin_evaluar',iso(r.checked),String(r.note||"").replaceAll(",","."),s.version||6,(r.v6??r.guess)||0].join(','))].join('\r\n')
 }
 $('exportVisual').onclick=()=>{const s=archive[Number($('sessions').value)];if(!s)return
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([visualCSV(s)],{type:'text/csv;charset=utf-8'}));link.download='Horus-visual-'+s.start+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
@@ -1013,7 +1006,7 @@ function status131(note=''){
  $('info131').textContent=a?a.valid.toLocaleString('es-ES')+' velas · '+(a.sequence.length-a.valid)+' sin verificar · '+a.windows+' patrones completos':'Sin historial importado'
  $('remove131').hidden=!a
  $('note131').textContent=note
- $('ai131').textContent=a?'EUR/USD OTC · M1 · '+a.valid+' velas del CSV como respaldo del Monitor. Se muestran aparte de las sesiones.':''
+ $('ai131').textContent=a?'EUR/USD OTC · M1 · '+a.valid+' velas del CSV como referencia independiente. Se muestran aparte de las sesiones.':''
  $('ai131').hidden=!a
 }
 try{const text=localStorage.getItem(localKey131);if(text)imported131=prepare131(text)}catch{}
@@ -1030,7 +1023,7 @@ $('file131').onchange=async e=>{
   if(imported131&&!confirm('¿Sustituir el historial importado de EUR/USD OTC? Se conservan las sesiones de cámara.'))return
   try{localStorage.setItem(localKey131,a.sequence)}catch{throw Error('No se pudo guardar. Comprueba el espacio del navegador.')}
   imported131=a;preview130=null
-  status131('Guardado en este navegador. Disponible en Monitor para EUR/USD OTC de 1 minuto.')
+  status131('Guardado en este navegador. Referencia independiente de Olymp Trade.')
  }catch(err){status131(err.message||'No se pudo leer el CSV.')}
  finally{input.disabled=false}
 }
@@ -1040,68 +1033,19 @@ $('remove131').onclick=()=>{
  imported131=null;preview130=null;status131('Historial importado eliminado.')
 }
 
-// Match completed pairs with one intervening candle, independently in each session.
-function one125(colors,s,history,end){
- const pair=colors.slice(-2),ms=s.sec*1000,seen=new Set()
- let count=0,up=0
- const visible=colors.slice(-119)
- const add=(x,y,z,stamp)=>{
-  const id=Math.round((stamp-end)/ms)
-  if(seen.has(id)||id>=0)return
-  seen.add(id)
-  if(x===pair[0]&&y===pair[1]){count++;up+=Number(z>0)}
- }
- for(let i=visible.length-1;i>=3;i--)add(visible[i-3],visible[i-2],visible[i],end-(visible.length-i)*ms)
- for(const past of history){
-  if(past.sec!==s.sec||String(past.asset).trim().toUpperCase()!==s.asset.trim().toUpperCase())continue
-  for(let i=past.rows.length-1;i>=3&&seen.size<500;i--){
-   const block=past.rows.slice(i-3,i+1)
-   if(block.some((r,j)=>r.status!=='valida'||Math.abs(r.actual)!==1||!Number.isFinite(r.end)||r.end>=end||j&&r.end-block[j-1].end!==ms))continue
-   add(block[0].actual,block[1].actual,block[3].actual,block[3].end)
-  }
-  if(seen.size>=500)break
- }
- let fromCSV=false
- if(count<10&&imported131&&s.sec===60&&s.asset.trim().toUpperCase()==='EUR/USD OTC'&&pair.length===2&&pair.every(v=>Math.abs(v)===1)){
-  const ref=imported131.pairs.get(pair.map(v=>v===1?'A':'B').join(''))
-  if(ref&&ref.count>=10){count=ref.count;up=ref.up;fromCSV=true}
- }
- const dir=count>=10&&Math.max(up,count-up)>=count*.6?Math.sign(up*2-count):0
- return {count,up,dir,fromCSV}
-}
 let armed125=false,ready125=0,lastGood127=0,pattern127=""
 let preview130=null,previewAt130=0
 function notice125(dir,reason,start=0,status='ESPERAR'){
  previewAt130=0
- $('stage130').textContent=start?'1 VELA · FINAL':'1 VELA · ORIENTATIVO'
+ $('stage130').textContent='FIBONACCI · M1'
  const title=$('action125')
- title.textContent=dir>0?'↑ COMPRAR':dir<0?'↓ VENDER':status
- title.style.color=dir>0?'#53efca':dir<0?'#ff7387':status==='ESPERAR'?'#ffd681':'#99cfff'
+ title.textContent=dir>0?'↑ SUBIDA':dir<0?'↓ BAJADA':status
+ title.style.color=dir>0?green:dir<0?red:status==='ESPERAR'?'#ffd681':'#99cfff'
  $('why125').textContent=reason
  title.dataset.until=String(start)
 }
-// Preview never writes a forecast, score or closing row. The final evaluation runs afresh.
 function early130(now,end){
- const asset=session?.asset||$('market').value.trim()
- if(!asset||end<=now||!stable(now)||data.length<15){
-  notice125(0,asset?'Comprobando las últimas velas':'Indica el activo',0,'VERIFICANDO')
-  return
- }
- const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
- const key=colors.slice(-119).join(',')
- if(!preview130||preview130.key!==key||preview130.asset!==asset||preview130.end!==end||
-   preview130.session!==session||now-preview130.at>=1000||now<preview130.at){
-  const result=one125(colors,session||{asset,sec:duration/1000},archive,end)
-  preview130={key,asset,end,session,at:now,result}
- }
- const {dir,count,up,fromCSV}=preview130.result
- const label=count<10?'FALTAN CASOS':dir>0?'↑ ALCISTA':dir<0?'↓ BAJISTA':'SIN MAYORÍA'
- const detail=count<10?count+' de 10 casos similares':up+' subidas · '+(count-up)+' bajadas'
- const lead=Math.min(5000,duration/4)
- notice125(0,(fromCSV?'CSV · ':'')+detail+' · '+(end-now>lead?'Revisión a '+lead/1000+' s del cierre':'Pendiente del cierre'),0,label)
- $('stage130').textContent='VISTA PREVIA'
- $('action125').style.color=dir>0?'#53efca':dir<0?'#ff7387':'#ffd681'
- previewAt130=now
+ notice125(0,stable(now)?'Fibonacci · Esperando el próximo cierre':'Encuadra 15 velas verdes y rojas')
 }
 function watch125(now){
  if(!armed125||session||!stream||$('framing124').open||$('manual125').open){
@@ -1134,31 +1078,29 @@ function arm125(on){
 }
 function label125(ms){return new Date(ms).toLocaleTimeString('es-ES',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 function next125(left){
- if(!session)return
- if(locked){if(pending&&!stable(Date.now())){notice125(0,'Se perdió la lectura · señal retirada');pending=0;if(nextRow){nextRow.guess=0;nextRow.v6=0;nextRow.note='lectura perdida';persist()}$('forecast').textContent='Esperar';$('reason').textContent='Lectura perdida';$('freq').hidden=true}return}
- const lead=Math.min(5000,duration/4)
- if(left>lead){
-  if(check){notice125(0,'Comprobando la apertura de la vela',0,'VERIFICANDO');return}
-  early130(Date.now(),deadline)
-  $('forecast').textContent='Próxima vela · Preliminar'
-  $('reason').textContent=$('why125').textContent
+ if(!session||!liveRow)return
+ const now=Date.now()
+ if(duration!==60000){notice125(0,'Selecciona 1 min para Fibonacci');return}
+ if(check||!liveRow.evaluated){
+  notice125(0,check?'Confirmando cierre y cambio de vela':'Esperando el primer cierre M1')
   return
  }
- const now=Date.now()
- if(now>=deadline)return
- const good=stable(now)&&data.length>=15&&!!data.at(-1)
- if(!good&&left>600){notice125(0,'Verificando las últimas velas',0,'VERIFICANDO');return}
- locked=true
- const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
- const {count,up,dir,fromCSV}=good?one125(colors,session,archive,deadline):{count:0,up:0,dir:0}
- const reason=(fromCSV?'CSV · '+count+' casos · ':'')+(!good?'Lectura inestable':count<10?count+' de 10 casos similares':!dir?'Sin mayoría del 60 %':(dir>0?up:count-up)+' de '+count+' casos similares')
- nextRow=row(deadline+duration)
- Object.assign(nextRow,{time:now,count,up,v6:dir,guess:dir,note:reason})
- pending=dir
- notice125(dir,(dir?'Próxima vela '+label125(deadline)+' – '+label125(deadline+duration)+' · ':'')+reason,deadline)
+ const ok=stable(now)&&liveRow.pattern===samples.at(-1).code.slice(0,14)
+ const dir=ok?liveRow.guess:0
+ const reason=ok?liveRow.fibNote:'Lectura inestable o gráfico cambiado'
+ notice125(dir,reason,deadline)
+ $('stage130').textContent='M1 · VELA EN CURSO'
  $('forecast').textContent=dir>0?'Sesgo alcista':dir<0?'Sesgo bajista':'Esperar'
- $('reason').textContent=reason+' · Frecuencia histórica, sin garantía.'
- frequencies(up,count);persist()
+ $('reason').textContent=reason
+ $('freq').hidden=true
+}
+function confirmOlymp(sign,now,end){
+ if(!liveRow||liveRow.end!==end+60000||duration!==60000||liveRow.evaluated)return
+ const tail=samples.slice(-3)
+ const ok=sign&&now>=end&&now-end<=5000&&stable(now)&&tail.length===3&&tail.every(t=>t.now>=end&&t.code&&t.code.slice(0,14)===tail[2].code.slice(0,14))
+ const dir=ok&&tail.every(t=>t.fib===tail[2].fib)?tail[2].fib:0
+ const note=!ok?'Cierre tardío o sin confirmar':!dir?'Sin rechazo confirmado del 50–61,8 %':'Rechazo 50–61,8 % · hasta '+label125(liveRow.end)+' · orientativo'
+ Object.assign(liveRow,{evaluated:true,guess:dir,time:dir?now:0,pattern:tail.at(-1)?.code.slice(0,14),fibNote:note,note})
 }
 function row(end){const r={end,time:0,count:0,up:0,guess:0,actual:0,status:'pendiente',checked:0,note:''};session.rows.push(r);return r}
 let visual126=false,phase12=0,clockTick12=-1
@@ -1167,7 +1109,7 @@ function boundary12(now,period,phase){
 }
 function tickClock12(now){
  const until=Number($('action125').dataset?.until)
- if(until&&now>=until)notice125(0,'La vela ya empezó')
+ if(until&&now>=until){notice125(0,'Confirmando cierre');$('forecast').textContent='Esperar';$('reason').textContent='Fin de vela'}
  const end=boundary12(now,duration,phase12)
  const seconds=Math.ceil((end-now)/1000),text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
  if($('time12').textContent!==text)$('overlayTime').textContent=$('time12').textContent=text
@@ -1207,7 +1149,7 @@ function startSession(now){
  clearForecast()
  let asset=$('market').value.replace(/[^A-Za-z0-9áéíóúÁÉÍÓÚñÑ /_.-]/g,'').trim().replace(/^[^A-Za-z0-9]+/,'').slice(0,36)
  if(!asset){$('state').textContent='Indica el activo del gráfico.';return}
- session={version:7,method:'pair125',asset,start:now,sec:duration/1000,rows:[]};archive.unshift(session)
+ session={version:8,method:'olympFib',asset,start:now,sec:duration/1000,rows:[]};archive.unshift(session)
  deadline=boundary12(now,duration,phase12);lastRead=now;lockClock12(true);session.offsetMs=phase12;scanEpoch++;
  before=samples.map(t=>({...t}));liveRow=row(deadline);liveRow.note='primera vela'
  $('period').disabled=$('market').disabled=$('crop').disabled=$('vertical').disabled=true
@@ -1223,7 +1165,7 @@ function sample(now){
  const a=data.slice(-15),gaps=a.slice(1).map((t,i)=>t.x-a[i].x),step=gaps.slice().sort((a,b)=>a-b)[7]
  const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>!t.uncertain&&t.h>t.l&&t.purity>=.65)
  const code=ok?a.map(t=>t.c>t.o?'G':'R').join(''):''
- samples.push({now,code});samples=samples.slice(-5)
+ samples.push({now,code,fib:ok?fibonacci(olympBars(a)).s:0});samples=samples.slice(-5)
  const good=stable(now)
  $('meter124').style.width=(good?100:ok?65:Math.min(data.length*2,40))+'%'
  $('meter124').style.background=good?'#53efca':'#ffc56c'
@@ -1238,10 +1180,10 @@ function stable(now){
  return !!matches(samples.at(-2))&&samples.filter(matches).length>=3
 }
 function finishCheck(now,sign,note){
- let r=check.r;r.actual=sign;r.checked=now;r.status=sign?'valida':'dudosa';r.note=note
+ let r=check.r;r.actual=sign;r.checked=now;r.status=sign?'valida':'dudosa';r.note=r.fibNote?r.fibNote+" · "+note:note
  $('state').textContent='● Registrando · Último cierre '+(sign?(sign>0?'alcista':'bajista'):'dudoso · '+note)
  if(sign)$('state').textContent+=' · Confirmado '+((now-r.end)/1000).toFixed(1)+' s después'
- check=null;persist()
+ confirmOlymp(sign,now,r.end);check=null;persist()
  if(sign){
   const i=session.rows.indexOf(r),prev=session.rows.slice(Math.max(0,i-4),i+1)
   let length=0
@@ -1276,8 +1218,7 @@ function recordFrame(now){
  }
  before.push({now,code});before=before.slice(-5)
  const remaining=deadline-Date.now()
- if(remaining>0&&deadline-session.start>=Math.min(5000,duration/4))estimate(remaining)
- else if(remaining>0)notice125(0,'Inicio cerca del cierre · esperando otra vela')
+ if(remaining>0)estimate(remaining)
 }
 for(const past of archive)for(const r of past.rows)if(r.status==='pendiente'){r.status='interrumpida';r.note='sesión anterior sin cierre'}
 $('storageNote').textContent=memOnly?'Solo en memoria. Descarga el CSV antes de salir.':'Registro local en este navegador.'
@@ -1314,9 +1255,7 @@ pending=null;locked=false
 }
 idle12('Activa la cámara para ver el gráfico del otro dispositivo.',true);requestAnimationFrame(loop)
 function shade(r,g,b){
- if(b>80&&b-r>39&&b-g>31&&g-r<26)return 1
- if(r>153&&g>111&&g-b>67&&r-b>88)return -1
- return g>95&&g-r>42&&g>b-8?1:r>110&&r-g>46&&r-b>22?-1:0
+ return g>87&&g-r>34&&g-b>12?1:r>103&&r-g>41&&r-b>24?-1:0
 }
 function geometry9(a){
  const median=values=>values.sort((a,b)=>a-b)[Math.floor(values.length/2)]
@@ -1472,12 +1411,12 @@ function init8(){
  $('slots').scrollIntoView()
  }
  $('cancel8').onclick=()=>{stop8();show8()}
- try{let rows=JSON.parse(localStorage.getItem('horus-multi-12')||'[]');if(Array.isArray(rows))saved8=rows}catch{}
+ try{let rows=JSON.parse(localStorage.getItem('horus-olymp-scan')||'[]');if(Array.isArray(rows))saved8=rows}catch{}
  $('lock8').onclick=()=>{
  if(demo8||bitmap8||!spans8.every(k=>active8[k]))return
  const symbol=$('symbol8').value.trim();if(!symbol){$('note8').textContent='Escribe el activo.';return}
  saved8.unshift({time:new Date().toISOString(),symbol,readings:{...active8}})
- try{localStorage.setItem('horus-multi-12',JSON.stringify(saved8));$('stored8').textContent='Lectura guardada en este navegador sin fotos. La hora indica cuándo guardaste.'}catch{$('stored8').textContent='Solo en memoria. Descarga las lecturas antes de cerrar.'}
+ try{localStorage.setItem('horus-olymp-scan',JSON.stringify(saved8));$('stored8').textContent='Lectura guardada en este navegador sin fotos. La hora indica cuándo guardaste.'}catch{$('stored8').textContent='Solo en memoria. Descarga las lecturas antes de cerrar.'}
  history8();$('lock8').disabled=true
  }
  $('download8').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(saved8)],{type:'application/json'}));a.download='Horus-lecturas.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
@@ -1539,7 +1478,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':14'
+ const key='horus12:'+new URL('./',location.href).pathname+':15'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
@@ -1652,9 +1591,9 @@ function example12(){
  const key=a=>a.asset.trim().toUpperCase()
  function draw(){
   if(session)demo=false
-  const source=demo?[example12()]:[...archive,...older].filter(s=>s&&typeof s.asset==='string'&&Number.isFinite(s.start)&&Number.isFinite(s.sec)&&s.sec>0&&Array.isArray(s.rows)).sort((a,b)=>a.start-b.start)
+  const source=demo?[example12()]:[...archive,...older].filter(x=>older.includes(x)||x?.method==="olympFib").filter(s=>s&&typeof s.asset==='string'&&Number.isFinite(s.start)&&Number.isFinite(s.sec)&&s.sec>0&&Array.isArray(s.rows)).sort((a,b)=>a.start-b.start)
   const s=session||source.at(-1)
-  const group=source.filter(a=>key(a)===key(s)&&a.sec===s.sec)
+  const group=source.filter(a=>key(a)===key(s)&&a.sec===s.sec&&a.method===s.method)
   const m=model12(group),seq=m.series
   const up=seq.filter(v=>v===1).length
   $('source12').textContent=demo?'EJEMPLO FICTICIO':session?'Grabando':s?'Historial local':'Sin grabación'
@@ -1670,7 +1609,7 @@ function example12(){
   $('alert12').textContent=m.streak>=4?(demo?'Ejemplo · ':session?'Racha · ':'Historial · ')+m.streak+(seq.at(-1)>0?' subidas':' bajadas')+' seguidas.':''
   $('demo12').disabled=!!session
   $('demo12').textContent=demo?'Volver a mis datos':'Probar con ejemplo'
-  $('note12').textContent=warning||(demo?'Datos ficticios. No se guardan.':(older.length?older.length+' sesiones de V11 incluidas en la selección. ':'')+(s?group.length+' sesiones del mismo activo e intervalo. ':'')+'Se usa la sesión más reciente. El Monitor evalúa por separado los pares de colores.')
+  $('note12').textContent=warning||(demo?'Datos ficticios. No se guardan.':(older.length?older.length+' sesiones de V11 disponibles aparte. ':'')+(s?group.length+' sesiones del mismo activo e intervalo. ':'')+'Se usa la sesión más reciente. El Monitor usa Fibonacci M1 por separado.')
  }
  $('demo12').onclick=()=>{demo=!demo;draw()}
  $('goto12').onclick=()=>{demo=false;draw();$('live10').scrollIntoView()}
