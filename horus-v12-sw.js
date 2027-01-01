@@ -1,6 +1,6 @@
 const root=new URL('./',self.location.href)
 const prefix='horus12:'+root.pathname+':'
-const version=prefix+'11'
+const version=prefix+'12'
 const assets=['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'].map(name=>new URL(name,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)

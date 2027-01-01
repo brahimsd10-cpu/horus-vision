@@ -5,7 +5,7 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.9</em></span><button id="install10">Instalar</button></header>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.10</em></span><button id="install10">Instalar</button></header>
 <button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
@@ -24,7 +24,7 @@
 <small>Elige el mercado que muestra la cámara. Al cambiar se separan los registros.</small>
 <label for="market">Activo del gráfico</label><input id="market" maxlength="36" value="EUR/USD OTC">
 <small>Incluye la última vela. Excluye botones y precios. Comprueba los puntos blancos.</small></details><div id="setup" hidden>
-<div id="call125"><small>1 VELA · ORIENTATIVO</small><b id="action125">ESPERAR</b><span id="why125"></span></div><div id="health124"><i id="meter124"></i></div><p id="quality">Esperando la cámara…</p>
+<div id="call125"><small id="stage130">1 VELA · ORIENTATIVO</small><b id="action125">ESPERAR</b><span id="why125"></span></div><div id="health124"><i id="meter124"></i></div><p id="quality">Esperando la cámara…</p>
 <div id="sync12"><div><small>CIERRE</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
 <div id="fib128" hidden>
 <div><label><input id="enable128" type="checkbox" checked> Fibonacci · M1</label><b id="nearest128"></b></div>
@@ -359,6 +359,7 @@ if(mode==='cam'&&!$('shape128').hidden&&!$('fib128').hidden&&Date.now()-lastPain
 if(mode==='cam'&&now-clockTick12>=50){tickClock12(Date.now());clockTick12=now}
 let delta=Math.min(80,now-last);last=now
 if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
+if(mode==='cam'&&previewAt130&&(!preview130||Date.now()-previewAt130>=650||Date.now()>=preview130.end))notice125(0,'Esperando una lectura reciente',0,'VERIFICANDO')
 if(mode==='cam'&&session&&pending&&Date.now()-lastRead>650)next125(deadline-Date.now())
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast();arm125(true)}
 if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?(session&&Math.abs(Date.now()-deadline)<1100||check?90:155):250)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
@@ -656,6 +657,7 @@ function startDetector(){
  }catch{stopDetector()}
 }
 function market128(name){
+ if(previewAt130)notice125(0,'Comprobando el activo',0,'VERIFICANDO')
  if(session&&session.asset!==name){endSession('Cambio de activo');clearForecast();arm125(true)}
  if($('market').value!==name){
   samples=[];ready125=0;scanEpoch++
@@ -988,19 +990,49 @@ function one125(colors,s,history,end){
  return {count,up,dir}
 }
 let armed125=false,ready125=0,lastGood127=0,pattern127=""
+let preview130=null,previewAt130=0
 function notice125(dir,reason,start=0,status='ESPERAR'){
+ previewAt130=0
+ $('stage130').textContent=start?'1 VELA · FINAL':'1 VELA · ORIENTATIVO'
  const title=$('action125')
  title.textContent=dir>0?'↑ COMPRAR':dir<0?'↓ VENDER':status
  title.style.color=dir>0?'#53efca':dir<0?'#ff7387':status==='ESPERAR'?'#ffd681':'#99cfff'
  $('why125').textContent=reason
  title.dataset.until=String(start)
 }
+// Preview never writes a forecast, score or closing row. The final evaluation runs afresh.
+function early130(now,end){
+ const asset=session?.asset||$('market').value.trim()
+ if(!asset||end<=now||!stable(now)||data.length<15){
+  notice125(0,asset?'Comprobando las últimas velas':'Indica el activo',0,'VERIFICANDO')
+  return
+ }
+ const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
+ const key=colors.slice(-119).join(',')
+ if(!preview130||preview130.key!==key||preview130.asset!==asset||preview130.end!==end||
+   preview130.session!==session||now-preview130.at>=1000||now<preview130.at){
+  const result=one125(colors,session||{asset,sec:duration/1000},archive,end)
+  preview130={key,asset,end,session,at:now,result}
+ }
+ const {dir,count,up}=preview130.result
+ const label=count<10?'FALTAN CASOS':dir>0?'↑ ALCISTA':dir<0?'↓ BAJISTA':'SIN MAYORÍA'
+ const detail=count<10?count+' de 10 casos similares':up+' subidas · '+(count-up)+' bajadas'
+ const lead=Math.min(5000,duration/4)
+ notice125(0,detail+' · '+(end-now>lead?'Revisión a '+lead/1000+' s del cierre':'Pendiente del cierre'),0,label)
+ $('stage130').textContent='VISTA PREVIA'
+ $('action125').style.color=dir>0?'#53efca':dir<0?'#ff7387':'#ffd681'
+ previewAt130=now
+}
 function watch125(now){
  if(!armed125||session||!stream||$('framing124').open||$('manual125').open){
+  if(previewAt130)notice125(0,'Cierra los ajustes para continuar',0,'VERIFICANDO')
   ready125=0;return
  }
  // Let a brief dropout pause verification. Never start from a stale frame.
  if(now-lastGood127>950||now<lastGood127)ready125=0
+ const end=boundary12(now,duration,phase12)
+ if(end-now>Math.min(5000,duration/4)+500)early130(now,end)
+ else notice125(0,'Inicio cerca del cierre · esperando otra vela')
  if(!stable(now))return
  const pattern=samples.at(-1).code.slice(0,14)
  if(!ready125||pattern!==pattern127)ready125=now
@@ -1014,6 +1046,7 @@ function watch125(now){
  startSession(now)
 }
 function arm125(on){
+ preview130=null
  armed125=on;ready125=0
  $('record').textContent=on?'Pausar registro automático':'Reanudar registro automático'
  $('state').textContent=on?'Inicio automático con 15 velas estables.':'Registro en pausa. Puedes ajustar el reloj y el recorte.'
@@ -1025,10 +1058,10 @@ function next125(left){
  if(locked){if(pending&&!stable(Date.now())){notice125(0,'Se perdió la lectura · señal retirada');pending=0;if(nextRow){nextRow.guess=0;nextRow.v6=0;nextRow.note='lectura perdida';persist()}$('forecast').textContent='Esperar';$('reason').textContent='Lectura perdida';$('freq').hidden=true}return}
  const lead=Math.min(5000,duration/4)
  if(left>lead){
-  $('forecast').textContent='Próxima vela'
-  $('reason').textContent='Se evalúa a '+lead/1000+' s del cierre.'
-  if(!stable(Date.now()))notice125(0,'Comprobando las últimas velas',0,'VERIFICANDO')
-  else notice125(0,'Evaluación en '+Math.ceil((left-lead)/1000)+' s · a '+lead/1000+' s del cierre',0,'ANALIZANDO')
+  if(check){notice125(0,'Comprobando la apertura de la vela',0,'VERIFICANDO');return}
+  early130(Date.now(),deadline)
+  $('forecast').textContent='Próxima vela · Preliminar'
+  $('reason').textContent=$('why125').textContent
   return
  }
  const now=Date.now()
@@ -1038,7 +1071,7 @@ function next125(left){
  locked=true
  const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
  const {count,up,dir}=good?one125(colors,session,archive,deadline):{count:0,up:0,dir:0}
- const reason=!good?'Lectura inestable':count<10?count+' de 10 casos similares mínimos':!dir?'Sin mayoría del 60 %':(dir>0?up:count-up)+' de '+count+' casos similares'
+ const reason=!good?'Lectura inestable':count<10?count+' de 10 casos similares':!dir?'Sin mayoría del 60 %':(dir>0?up:count-up)+' de '+count+' casos similares'
  nextRow=row(deadline+duration)
  Object.assign(nextRow,{time:now,count,up,v6:dir,guess:dir,note:reason})
  pending=dir
@@ -1163,7 +1196,7 @@ function recordFrame(now){
  }
  before.push({now,code});before=before.slice(-5)
  const remaining=deadline-Date.now()
- if(remaining>0&&deadline-session.start>=Math.min(5000,duration/4)+500)estimate(remaining)
+ if(remaining>0&&deadline-session.start>=Math.min(5000,duration/4))estimate(remaining)
  else if(remaining>0)notice125(0,'Inicio cerca del cierre · esperando otra vela')
 }
 for(const past of archive)for(const r of past.rows)if(r.status==='pendiente'){r.status='interrumpida';r.note='sesión anterior sin cierre'}
@@ -1426,7 +1459,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':11'
+ const key='horus12:'+new URL('./',location.href).pathname+':12'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
