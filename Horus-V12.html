@@ -11,12 +11,14 @@
 <section>
 <div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
 <div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><p>Detector 12.1 · Encuadra velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
+<div id="visual" hidden><p>HORUS 12.2 · Encuadra velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
 <label for="market">Activo del gráfico</label>
 <input id="market" maxlength="36" value="EUR/USD OTC">
 <p id="quality">Esperando la cámara…</p>
-<p id="countdown"></p><button id="record" class="active">Sincronizar y grabar cierres</button>
-<p id="state" role="status">Pulsa al abrirse una vela. Mantén la pantalla encendida y la app visible.</p>
+<div id="sync12"><div><small>CIERRE DE VELA</small><p id="countdown"></p></div><b id="time12">--:--</b></div>
+<div id="cal12"><div class="row"><button id="minus12">−0,5 s</button><button id="anchor12">Nueva vela ahora</button><button id="plus12">+0,5 s</button></div>
+<p>Si no coincide, pulsa «Nueva vela ahora» cuando cambie la vela del otro móvil. <button id="zero12">Restablecer reloj</button></p></div><button id="record" class="active">Grabar cierres</button>
+<p id="state" role="status">Comprueba la cuenta atrás antes de grabar. Mantén la pantalla encendida y la app visible.</p>
 </div>
 <button id="stop">Detener cámara</button></div>
 <canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
@@ -125,8 +127,8 @@
 <p id="chain"></p><button id="review" hidden>Evaluar colores consecutivos</button>
 </div>
 <p id="storageNote"></p>
-<details><summary>Cómo registrar una sesión</summary><p>En otra pantalla, abre el gráfico con velas verdes y rojas. Deja visibles al menos 15 velas regulares, incluida la que se está formando. Usa un soporte fijo y evita reflejos e indicadores de colores. En Horus, abre Cámara, ajusta el recorte y elige la duración correcta. Pulsa sincronizar al empezar una vela nueva.</p>
-<p>El reloj es manual. Tras cada cierre se compara la secuencia de colores anterior con tres lecturas de la nueva pantalla. Si no se distingue el avance de una vela, el cierre se marca dudoso. Incluso una lectura estable puede contener errores. Revisa el encuadre si hay muchos descartes.</p>
+<details><summary>Cómo registrar una sesión</summary><p>En otra pantalla, abre el gráfico con velas verdes y rojas. Deja visibles al menos 15 velas regulares, incluida la que se está formando. Usa un soporte fijo y evita reflejos e indicadores de colores. En Horus, abre Cámara, ajusta el recorte y elige la duración correcta. Comprueba la cuenta atrás y pulsa Grabar cierres.</p>
+<p>La cuenta atrás usa el reloj del móvil y el intervalo elegido. No lee los números del gráfico. Si el otro reloj va distinto, ajusta antes de grabar. Para cambiar el ajuste durante una sesión, finalízala y empieza otra. Tras cada cierre se compara la secuencia de colores anterior con tres lecturas de la nueva pantalla. Si no se distingue el avance de una vela, el cierre se marca dudoso. Incluso una lectura estable puede contener errores. Revisa el encuadre si hay muchos descartes.</p>
 <p>La primera vela no tiene predicción. Las siguientes se evalúan solo si hubo estimación previa y cierre válido. El CSV incluye los intentos sin resultado. Las horas están en UTC. Son datos de color, no precios OHLC. No se importan como precios en la prueba cronológica.</p>
 <p>Si ocultas la página, cambias de modo o detienes la cámara, la sesión termina. Al volver debes sincronizar de nuevo. Exporta el CSV antes de borrar datos del navegador.</p></details>
 </section>
@@ -194,11 +196,16 @@ button:active{transform:scale(.97)}button:disabled{opacity:.55}
 #feed12{max-height:56dvh;width:min(100%,var(--feedWidth,100%));margin-inline:auto}
 #marks12{position:absolute;pointer-events:none;outline:1px solid var(--a);box-shadow:0 0 0 100vmax #03101e88}
 #stopQuick{position:absolute;right:8px;top:8px;background:#29101ecf;color:white;border-color:#ff6288}
-#res12{position:absolute;bottom:6px;left:7px;padding:4px 6px;background:#020617d9;border-radius:6px;font:11px monospace}
+#overlayTime{position:absolute;bottom:7px;right:8px;background:#020817e8;padding:4px 8px;border-radius:7px;font:700 18px monospace}#res12{position:absolute;bottom:6px;left:7px;padding:4px 6px;background:#020617d9;border-radius:6px;font:11px monospace}
 #return12{width:100%;color:#ffadbf}
 #tune12{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin:8px 0}
 #tune12 input{margin:6px 0}
-#setup{padding:4px 0}#stop{width:100%}
+#setup{padding:4px 0}
+#sync12{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;border:1px solid #246057;border-radius:12px;background:#0a2027;margin:7px 0}
+#sync12 small{font-size:10px;letter-spacing:1px}#countdown{margin:0;color:#c0e8de}#time12{font:700 30px monospace}
+#cal12 .row{gap:5px}#cal12 button{padding:6px 2px;font-size:12px}#cal12 #anchor12{flex:2;color:var(--a)}
+#cal12 #zero12{background:none;color:var(--a);border:0;text-decoration:underline;min-height:28px}
+#stop{width:100%}
 #multi>p,#book p{margin:7px 0}
 #lab12{background:radial-gradient(ellipse at top right,#153847,transparent 53%),#0c1526}
 #bars12{margin:12px 0}
@@ -239,10 +246,12 @@ if(show)lines.forEach((l,k)=>{g.lineWidth=1.6;for(let i=1;i<n;i++)line(X(i-1),y(
 let i=selected===null?n-1:Math.min(n-1,selected),t=a[i];g.setLineDash([3,4]);line(0,y(t.c),w-44,y(t.c),'#e2edff99');if(selected!==null)line(X(i),0,X(i),h,'#fff');g.setLineDash([])
 $('tip').textContent=selected===null?'Toca una vela para ver sus datos':'Vela '+(i+1)+' · Abre '+t.o.toFixed(1)+' · Cierra '+t.c.toFixed(1)
 }
-function loop(now){let delta=Math.min(80,now-last);last=now
+function loop(now){
+if(mode==='cam'&&now-clockTick12>=50){tickClock12(Date.now());clockTick12=now}
+let delta=Math.min(80,now-last);last=now
 if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast()}
-if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?155:295)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
+if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?(session&&Math.abs(Date.now()-deadline)<1100||check?90:155):250)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
 requestAnimationFrame(loop)}
 function detect12(pixels,w,h){
  const color=(r,g,b)=>
@@ -301,13 +310,13 @@ function stopDetector(){
 function startDetector(){
  if(!window.Worker)return
  try{
- const script='const avg='+avg.toString()+';'+shade.toString()+detect12.toString()+';onmessage=({data:a})=>postMessage({marks:detect12(a.p,a.w,a.h),w:a.w,h:a.h,epoch:a.epoch})'
+ const script='const avg='+avg.toString()+';'+shade.toString()+detect12.toString()+';onmessage=({data:a})=>postMessage({marks:detect12(a.p,a.w,a.h),w:a.w,h:a.h,epoch:a.epoch,captured:a.captured})'
  const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}))
  try{detector=new Worker(url)}finally{URL.revokeObjectURL(url)}
  detector.onerror=()=>stopDetector()
  detector.onmessage=({data:a})=>{
  busy=false
- if(mode==='cam'&&a.epoch===scanEpoch&&performance.now()-began<550)render12(a.marks,a.w,a.h)
+ if(mode==='cam'&&a.epoch===scanEpoch&&performance.now()-began<550)render12(a.marks,a.w,a.h,a.captured)
  }
  }catch{stopDetector()}
 }
@@ -315,7 +324,7 @@ function preview12(){
  const f=+$('crop').value,b=+$('vertical').value
  Object.assign($('marks12').style,{left:f+'%',top:b+'%',width:(100-2*f)+'%',height:(100-2*b)+'%'})
 }
-function render12(marks,w,h){
+function render12(marks,w,h,captured){
  data=marks
  let dots=ctx
  if(mode==='cam'){
@@ -327,9 +336,10 @@ function render12(marks,w,h){
  dots.fillStyle='white'
  for(const t of marks)dots.fillRect(t.x-2,h-t.h-6,4,4)
  $('clock').textContent=data.length+' detectadas';analyse();draw()
- if(mode==='cam'){recordFrame(Date.now());if(!session)estimate(0)}else estimate(0)
+ if(mode==='cam'){recordFrame(captured);if(!session)estimate(0)}else estimate(0)
 }
 function scan(src){
+ const captured=Date.now()
  if(busy&&performance.now()-began>700)stopDetector()
  if(busy)return
  let W=src.videoWidth||src.width,H=src.videoHeight||src.height
@@ -340,9 +350,9 @@ function scan(src){
  const p=ctx.getImageData(0,0,w,h).data
  if(mode==='cam'&&detector){
   busy=true;began=performance.now()
-  try{detector.postMessage({p,w,h,epoch:scanEpoch},[p.buffer]);return}catch{stopDetector()}
+  try{detector.postMessage({p,w,h,epoch:scanEpoch,captured},[p.buffer]);return}catch{stopDetector()}
  }
- render12(detect12(p,w,h),w,h)
+ render12(detect12(p,w,h),w,h,captured)
 }
 function closeCam(){stopDetector();endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
 function switchTo(k){
@@ -354,7 +364,7 @@ $('visual').hidden=k==='demo';$('tools').hidden=$('timer').hidden=k!=='demo';$('
 $('demo').onclick=()=>{switchTo('demo');play(true);reset()}
 $('img').onclick=()=>$('pick').click()
 $('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=token;try{let p=await createImageBitmap(f);if(id!==token)return;switchTo('img');pic=p;scan(pic)}catch{$('msg').textContent='No se pudo leer. Prueba con un PNG o JPG.'}}
-$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
+$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;align12(0);let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
  startDetector()
  const track=s.getVideoTracks()[0]
  v.onresize=()=>{if(token!==id||!v.videoHeight)return
@@ -495,7 +505,7 @@ $('phase').textContent='PATRÓN · SIGUIENTE VELA'
 $('sample').textContent=(mode==='demo'?'Demo':'Cámara')+' · '+count+' casos similares · '+up+' subidas y '+(count-up)+' bajadas.'
 }
 function clearForecast(){$('freq').hidden=true;$('previous').textContent='';locked=false;deadline=0;pending=target=null;hits=totalCalls=0;$('score').textContent='';$('now').textContent='';$('forecast').textContent='Sin estimación';$('reason').textContent=mode==='img'?'Una foto no permite sincronizar el cierre.':mode==='cam'?'Selecciona la duración y sincroniza al abrirse una vela. Para estimar se requieren al menos 27 velas visibles.':'Se fija antes del cierre.'}
-$('period').onchange=()=>{duration=Number($('period').value);clearForecast();if(mode==='demo'){play(true);reset()}}
+$('period').onchange=()=>{duration=Number($('period').value);align12(0);clearForecast();if(mode==='demo'){play(true);reset()}}
 let lastVideoTime=-1
 const storeKey='horus-visual-v12',byColor=t=>Math.sign(t.c-t.o)
 let storedSnapshot=null,archive=[],session=null,samples=[],before=[],check=null,liveRow=null,nextRow=null,memOnly=false,lastRead=0
@@ -551,22 +561,49 @@ function visualCSV(s){
 $('exportVisual').onclick=()=>{const s=archive[Number($('sessions').value)];if(!s)return
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([visualCSV(s)],{type:'text/csv;charset=utf-8'}));link.download='Horus-visual-'+s.start+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
 function row(end){const r={end,time:0,count:0,up:0,guess:0,actual:0,status:'pendiente',checked:0,note:''};session.rows.push(r);return r}
+let phase12=0,clockTick12=-1
+function boundary12(now,period,phase){
+ return (Math.floor((now-phase)/period)+1)*period+phase
+}
+function tickClock12(now){
+ const end=boundary12(now,duration,phase12)
+ const seconds=Math.ceil((end-now)/1000),text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
+ if($('time12').textContent!==text)$('overlayTime').textContent=$('time12').textContent=text
+ const detail=phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1)+' s':'Reloj del móvil'
+ const message=check||session&&deadline&&now>=deadline?'Confirmando el cierre anterior…':detail
+ if($('countdown').textContent!==message)$('countdown').textContent=message
+}
+function align12(value){
+ if(session)return
+ const half=duration/2
+ phase12=((value+half)%duration+duration)%duration-half
+ tickClock12(Date.now())
+}
+$('minus12').onclick=()=>align12(phase12-500)
+$('plus12').onclick=()=>align12(phase12+500)
+$('zero12').onclick=()=>align12(0)
+$('anchor12').onclick=()=>align12(Date.now()%duration)
+function lockClock12(on){
+ for(const id of ['minus12','plus12','zero12','anchor12'])$(id).disabled=on
+ $('cal12').hidden=on
+}
 function persist(){saveLog();renderSession();window.dispatchEvent(new Event('horus-refresh'))}
 function endSession(note='Sesión detenida'){
  if(session){
  for(const r of session.rows.slice(-3))if(r.status==='pendiente'){r.status='interrumpida';r.note=note}
  persist()
  }
- $('countdown').textContent='';session=null;window.dispatchEvent(new Event('horus-refresh'));check=liveRow=nextRow=null;deadline=0;before=[];samples=[]
+ lockClock12(false);$('countdown').textContent='';session=null;window.dispatchEvent(new Event('horus-refresh'));check=liveRow=nextRow=null;deadline=0;before=[];samples=[]
  $('period').disabled=$('market').disabled=$('crop').disabled=$('vertical').disabled=false
- $('record').textContent='Sincronizar y grabar cierres';$('state').textContent=note+' · Sincroniza al empezar una vela.'
+ $('record').textContent='Grabar cierres';$('state').textContent=note+' · Comprueba el reloj antes de grabar.'
 }
 function startSession(now){
  clearForecast()
  let asset=$('market').value.replace(/[^A-Za-z0-9áéíóúÁÉÍÓÚñÑ /_.-]/g,'').trim().replace(/^[^A-Za-z0-9]+/,'').slice(0,36)
  if(!asset){$('state').textContent='Indica el activo del gráfico.';return}
  session={version:7,asset,start:now,sec:duration/1000,rows:[]};archive.unshift(session)
- deadline=now+duration;lastRead=now;liveRow=row(deadline);liveRow.note='primera vela'
+ deadline=boundary12(now,duration,phase12);lastRead=now;lockClock12(true);session.offsetMs=phase12;scanEpoch++;
+ before=samples.map(t=>({...t}));liveRow=row(deadline);liveRow.note='primera vela'
  $('period').disabled=$('market').disabled=$('crop').disabled=$('vertical').disabled=true
  $('record').textContent='Finalizar sesión';$('state').textContent='● Registrando · '+asset+' · Mantén la pantalla activa.'
  listSessions();persist()
@@ -588,6 +625,7 @@ function stable(now){return samples.length===3&&now-samples[0].now<1550&&now-sam
 function finishCheck(now,sign,note){
  let r=check.r;r.actual=sign;r.checked=now;r.status=sign?'valida':'dudosa';r.note=note
  $('state').textContent='● Registrando · Último cierre '+(sign?(sign>0?'alcista':'bajista'):'dudoso · '+note)
+ if(sign)$('state').textContent+=' · Confirmado '+((now-r.end)/1000).toFixed(1)+' s después'
  check=null;persist()
  if(sign){
   const i=session.rows.indexOf(r),prev=session.rows.slice(Math.max(0,i-4),i+1)
@@ -615,15 +653,15 @@ function recordFrame(now){
  const age=now-check.r.end
  if(age>2900)finishCheck(now,0,'avance sin confirmar')
  else if(!check.key)finishCheck(now,0,'lectura previa inestable')
- else if(age>=250){
+ else if(age>=0){
  let shifted=code&&code.slice(0,14)===check.key.slice(1)&&code.slice(0,14)!==check.key.slice(0,14)
  check.after.push(shifted?code[13]:'');check.after=check.after.slice(-3)
- if(check.after.length===3&&check.after[0]&&check.after.every(x=>x===check.after[0]))finishCheck(now,check.after[0]==='G'?1:-1,'avance observado')
+ if(check.after.length===3&&check.after[0]&&check.after.every(x=>x===check.after[0]))finishCheck(Date.now(),check.after[0]==='G'?1:-1,'avance observado')
  }
  }
  before.push({now,code});before=before.slice(-5)
- const left=deadline-now;$('countdown').textContent='Cierre en '+(left/1000).toFixed(1)+' s · Reloj manual';$('clock').textContent=(left/1000).toFixed(1)+' s ≈'
- estimate(left)
+ const remaining=deadline-Date.now()
+ if(remaining>0&&deadline-session.start>=Math.min(5000,duration/4)+500)estimate(remaining)
 }
 for(const past of archive)for(const r of past.rows)if(r.status==='pendiente'){r.status='interrumpida';r.note='sesión anterior sin cierre'}
 $('storageNote').textContent=memOnly?'Solo en memoria. Descarga el CSV antes de salir.':'Registro local en este navegador.'
@@ -636,7 +674,7 @@ if(mode==='img'||locked)return
 if(mode==='cam'&&!deadline)return
 let lead=Math.min(5000,duration/4)
 $('forecast').textContent='En '+Math.max(0,(left-lead)/1000).toFixed(1)+' s'
-$('reason').textContent='Se fija a '+lead/1000+' s del cierre'+(mode==='cam'?' · reloj manual':' · tiempo simulado')
+$('reason').textContent='Se fija a '+lead/1000+' s del cierre'+(mode==='cam'?' · reloj ajustable':' · tiempo simulado')
 if(left>lead)return
 locked=true;let {count,up,dir,v6}=ensemble(data.map(sign),data.length-1)
 if(mode==='cam'){
@@ -888,7 +926,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':3'
+ const key='horus12:'+new URL('./',location.href).pathname+':4'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
@@ -902,7 +940,7 @@ initPhone10()
 <script>
 ;(()=>{
 function summary11(s,last=false){
- if(!s)return 'Sin sesiones de cámara. Abre Cámara, encuadra el gráfico y pulsa Sincronizar y grabar cierres.'
+ if(!s)return 'Sin sesiones de cámara. Abre Cámara, encuadra el gráfico y pulsa Grabar cierres.'
  const valid=s.rows.filter(r=>r.status==='valida'&&Math.abs(r.actual)===1)
  const up=valid.filter(r=>r.actual===1).length
  const bad=s.rows.filter(r=>['dudosa','interrumpida'].includes(r.status)).length
