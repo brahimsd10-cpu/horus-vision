@@ -5,7 +5,7 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.10</em></span><button id="install10">Instalar</button></header>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.11</em></span><button id="install10">Instalar</button></header>
 <button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
@@ -79,7 +79,7 @@
 </details>
 </main><main data-page="ai" hidden><section id="lab12">
 <div class="top12"><b>MODELO LOCAL</b><small id="source12">En tu dispositivo</small></div>
-<h2 id="title12">Patrones de cierres</h2>
+<p id="ai131" hidden></p><h2 id="title12">Patrones de cierres</h2>
 <div id="bars12" aria-hidden="true"></div>
 <p id="trend12"></p>
 <div class="stats12"><div><small>Ejemplos</small><strong id="n12">0</strong></div><div><small>Modelo</small><strong id="acc12">—</strong></div><div><small>Referencia</small><strong id="base12">—</strong></div></div>
@@ -128,7 +128,14 @@
 .choices11{display:flex;flex-wrap:wrap;gap:6px}.choices11 button{flex:1 1 auto;padding:11px 9px;font-size:14px}
 #panel11 small{display:block;margin-top:12px;line-height:1.55}#reply11{border-left:2px solid #53efca;padding-left:10px}
 </style>
-</main><main data-page="stats" hidden><section id="book">
+</main><main data-page="stats" hidden><section id="history131">
+<small>HISTORIAL LOCAL · 1 MIN</small><h2>EUR/USD OTC</h2>
+<p id="info131"></p>
+<label for="file131" id="choose131">Importar historial M1<input type="file" id="file131" accept=".csv,text/csv"></label>
+<p id="note131" role="status"></p>
+<small>Usa solo el CSV HORUS M1 de EUR/USD OTC. El archivo no indica el activo. Si hay menos de 10 casos en cámara, se consulta el CSV sin mezclar las dos fuentes.</small>
+<button id="remove131" hidden>Quitar historial importado</button>
+</section><section id="book">
 <small>REGISTRO VISUAL · CÁMARA</small>
 <h2 id="sessionTitle">Cierres observados</h2>
 <select id="sessions" aria-label="Sesión guardada"></select>
@@ -280,6 +287,12 @@ section,details,#lab12{padding:9px;margin:6px 0;border-radius:13px}
 #monitor12 #manual125:not([open]){padding:4px 9px}
 #monitor12 #manual125 summary{font-size:12px}
 @media(max-height:700px){#feed12{max-height:36dvh}}
+#choose131{display:block;position:relative;overflow:hidden;background:#51efce;border-radius:11px;padding:11px;text-align:center;font-weight:650;color:#06172b;cursor:pointer}
+#choose131:focus-within{outline:2px solid white}
+#file131{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#note131,#ai131{color:#6fffe0;font-size:13px}
+#history131 p:empty{display:none}
+#remove131{margin-top:10px;width:100%}
 </style><script>
 const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
 let data=[],mode='idle',running=false,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
@@ -965,6 +978,68 @@ function visualCSV(s){
 }
 $('exportVisual').onclick=()=>{const s=archive[Number($('sessions').value)];if(!s)return
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([visualCSV(s)],{type:'text/csv;charset=utf-8'}));link.download='Horus-visual-'+s.start+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),4000)}
+// Relative times cannot be deduplicated against dated camera rows. Keep sources independent.
+const localKey131='horus12-otc-m1-v1'
+let imported131=null
+function prepare131(sequence){
+ if(typeof sequence!=='string'||!/^[AB?]{4,100000}$/.test(sequence))throw Error('Secuencia M1 no válida.')
+ const pairs=new Map()
+ let valid=0,windows=0
+ for(let i=0;i<sequence.length;i++){
+  if(sequence[i]!=='?')valid++
+  if(i<3||sequence.slice(i-3,i+1).includes('?'))continue
+  const key=sequence.slice(i-3,i-1),item=pairs.get(key)||{count:0,up:0}
+  item.count++;item.up+=Number(sequence[i]==='A');pairs.set(key,item);windows++
+ }
+ if(!windows)throw Error('Faltan cuatro velas consecutivas.')
+ return {sequence,pairs,valid,windows}
+}
+function parse131(text){
+ const lines=text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/)
+ if(!lines.shift().startsWith('Orden;Hora relativa UTC+1;Dirección estimada;Primera lectura en vídeo (s);Bloque;'))throw Error('Elige el CSV HORUS M1 de EUR/USD OTC.')
+ const codes=new Map([['Sube','A'],['Baja','B'],['Sin verificar','?']])
+ let sequence='',last=-1
+ for(const [i,line] of lines.entries()){
+  const fields=line.split(';'),match=/^Día (\d{1,3}) · ([01]\d|2[0-3]):([0-5]\d)$/.exec(fields[1])
+  if(fields[0]!==String(i+1)||!match||!codes.has(fields[2])||fields.length!==14)throw Error('Fila incorrecta en el minuto '+(i+1)+'.')
+  const minute=Number(match[1])*1440+Number(match[2])*60+Number(match[3])
+  if(i&&minute!==last+1)throw Error('Hay minutos repetidos o falta una fila.')
+  last=minute;sequence+=codes.get(fields[2])
+ }
+ return prepare131(sequence)
+}
+function status131(note=''){
+ const a=imported131
+ $('info131').textContent=a?a.valid.toLocaleString('es-ES')+' velas · '+(a.sequence.length-a.valid)+' sin verificar · '+a.windows+' patrones completos':'Sin historial importado'
+ $('remove131').hidden=!a
+ $('note131').textContent=note
+ $('ai131').textContent=a?'EUR/USD OTC · M1 · '+a.valid+' velas del CSV como respaldo del Monitor. Se muestran aparte de las sesiones.':''
+ $('ai131').hidden=!a
+}
+try{const text=localStorage.getItem(localKey131);if(text)imported131=prepare131(text)}catch{}
+status131()
+$('file131').onchange=async e=>{
+ const input=e.target,file=input.files?.[0]
+ if(!file)return
+ input.value=''
+ input.disabled=true
+ try{
+  if(file.size>16000000)throw Error('El archivo supera los 16 MB.')
+  const a=parse131(await file.text())
+  if(imported131?.sequence===a.sequence){status131('Ya estaba guardado. No se duplicaron las velas.');return}
+  if(imported131&&!confirm('¿Sustituir el historial importado de EUR/USD OTC? Se conservan las sesiones de cámara.'))return
+  try{localStorage.setItem(localKey131,a.sequence)}catch{throw Error('No se pudo guardar. Comprueba el espacio del navegador.')}
+  imported131=a;preview130=null
+  status131('Guardado en este navegador. Disponible en Monitor para EUR/USD OTC de 1 minuto.')
+ }catch(err){status131(err.message||'No se pudo leer el CSV.')}
+ finally{input.disabled=false}
+}
+$('remove131').onclick=()=>{
+ if(!confirm('¿Quitar solo el historial importado? Se conservan las sesiones de cámara.'))return
+ try{localStorage.removeItem(localKey131)}catch{status131('No se pudo borrar el historial.');return}
+ imported131=null;preview130=null;status131('Historial importado eliminado.')
+}
+
 // Match completed pairs with one intervening candle, independently in each session.
 function one125(colors,s,history,end){
  const pair=colors.slice(-2),ms=s.sec*1000,seen=new Set()
@@ -986,8 +1061,13 @@ function one125(colors,s,history,end){
   }
   if(seen.size>=500)break
  }
+ let fromCSV=false
+ if(count<10&&imported131&&s.sec===60&&s.asset.trim().toUpperCase()==='EUR/USD OTC'&&pair.length===2&&pair.every(v=>Math.abs(v)===1)){
+  const ref=imported131.pairs.get(pair.map(v=>v===1?'A':'B').join(''))
+  if(ref&&ref.count>=10){count=ref.count;up=ref.up;fromCSV=true}
+ }
  const dir=count>=10&&Math.max(up,count-up)>=count*.6?Math.sign(up*2-count):0
- return {count,up,dir}
+ return {count,up,dir,fromCSV}
 }
 let armed125=false,ready125=0,lastGood127=0,pattern127=""
 let preview130=null,previewAt130=0
@@ -1014,11 +1094,11 @@ function early130(now,end){
   const result=one125(colors,session||{asset,sec:duration/1000},archive,end)
   preview130={key,asset,end,session,at:now,result}
  }
- const {dir,count,up}=preview130.result
+ const {dir,count,up,fromCSV}=preview130.result
  const label=count<10?'FALTAN CASOS':dir>0?'↑ ALCISTA':dir<0?'↓ BAJISTA':'SIN MAYORÍA'
  const detail=count<10?count+' de 10 casos similares':up+' subidas · '+(count-up)+' bajadas'
  const lead=Math.min(5000,duration/4)
- notice125(0,detail+' · '+(end-now>lead?'Revisión a '+lead/1000+' s del cierre':'Pendiente del cierre'),0,label)
+ notice125(0,(fromCSV?'CSV · ':'')+detail+' · '+(end-now>lead?'Revisión a '+lead/1000+' s del cierre':'Pendiente del cierre'),0,label)
  $('stage130').textContent='VISTA PREVIA'
  $('action125').style.color=dir>0?'#53efca':dir<0?'#ff7387':'#ffd681'
  previewAt130=now
@@ -1070,8 +1150,8 @@ function next125(left){
  if(!good&&left>600){notice125(0,'Verificando las últimas velas',0,'VERIFICANDO');return}
  locked=true
  const colors=data.slice(0,-1).map(t=>Math.sign(t.c-t.o))
- const {count,up,dir}=good?one125(colors,session,archive,deadline):{count:0,up:0,dir:0}
- const reason=!good?'Lectura inestable':count<10?count+' de 10 casos similares':!dir?'Sin mayoría del 60 %':(dir>0?up:count-up)+' de '+count+' casos similares'
+ const {count,up,dir,fromCSV}=good?one125(colors,session,archive,deadline):{count:0,up:0,dir:0}
+ const reason=(fromCSV?'CSV · '+count+' casos · ':'')+(!good?'Lectura inestable':count<10?count+' de 10 casos similares':!dir?'Sin mayoría del 60 %':(dir>0?up:count-up)+' de '+count+' casos similares')
  nextRow=row(deadline+duration)
  Object.assign(nextRow,{time:now,count,up,v6:dir,guess:dir,note:reason})
  pending=dir
@@ -1459,7 +1539,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':12'
+ const key='horus12:'+new URL('./',location.href).pathname+':13'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
@@ -1623,7 +1703,7 @@ function example12(){
  $('review').addEventListener('click',()=>showPage('stats'))
  $('stopQuick').onclick=()=>$('stop').click()
  $('cam').addEventListener('click',()=>window.scrollTo(0,0))
- showPage(recall12('page')||'live')
+ showPage(location.hash==='#historial'?'stats':recall12('page')||'live')
 })()
 </script></html>
 
