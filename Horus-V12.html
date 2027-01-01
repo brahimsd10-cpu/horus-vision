@@ -5,7 +5,7 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.6</em></span><button id="install10">Instalar</button></header>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.7</em></span><button id="install10">Instalar</button></header>
 <button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
 <section id="standby12" hidden>
@@ -364,7 +364,23 @@ function detect12(pixels,w,h){
  // Reject isolated labels, thin price lines and controls outside the main run.
  const viable=data.filter(a=>a.purity>=.66&&a.h-a.l>=Math.max(3,typical*.48))
  const distances=viable.slice(1).map((t,i)=>t.x-viable[i].x).filter(d=>d>=3&&d<w*.14).sort((a,b)=>a-b)
- const pitch=distances[light?Math.floor(distances.length*.75):distances.length>>1]||typical
+ let pitch=distances[light?Math.floor(distances.length*.75):distances.length>>1]||typical
+ // A band of text or controls between candle columns can bias the spacing.
+ const crowded=!light&&pitch<typical
+ if(crowded){
+  const local=[]
+  for(let i=1;i<viable.length;i++){
+   const t=viable[i]
+   for(let j=i-1;j>=0;j--){
+    const a=viable[j],dx=t.x-a.x
+    if(dx>typical*2.2)break
+    if(dx>=typical*.65&&Math.abs(a.c-t.o)<Math.max(h*.04,typical*2)){
+     local.push(dx);break
+    }
+   }
+  }
+  if(local.length>=12)pitch=local.sort((a,b)=>a-b)[local.length>>1]
+ }
  const paths=[]
  let best=[]
  for(const t of viable){
@@ -636,7 +652,7 @@ $('stop').onclick=()=>idle12('Has detenido la cámara. Los cierres anteriores es
 function suspend12(){if(mode==='cam')idle12('Cámara detenida al salir de HORUS. Reactívala y comprueba el reloj antes de volver a grabar.')}
 window.addEventListener('pagehide',suspend12)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend12()})
-for(let id of ['crop','vertical'])$(id).oninput=()=>{samples=[];scanEpoch++;preview12();if(mode==='img')scan(pic)}
+for(let id of ['crop','vertical'])$(id).oninput=()=>{ready125=0;samples=[];scanEpoch++;preview12();if(mode==='img')scan(pic)}
 function play(on){running=on;$('pause').textContent=on?'Pausa':'Seguir';if(on)selected=null}
 $('pause').onclick=()=>play(!running)
 $('scene').onchange=()=>{clearForecast();play(true);reset()}
@@ -845,7 +861,7 @@ function one125(colors,s,history,end){
  const dir=count>=10&&Math.max(up,count-up)>=count*.6?Math.sign(up*2-count):0
  return {count,up,dir}
 }
-let armed125=false,ready125=0
+let armed125=false,ready125=0,lastGood127=0,pattern127=""
 function notice125(dir,reason,start=0){
  const title=$('action125')
  title.textContent=dir>0?'↑ COMPRAR':dir<0?'↓ VENDER':'ESPERAR'
@@ -854,11 +870,19 @@ function notice125(dir,reason,start=0){
  title.dataset.until=String(start)
 }
 function watch125(now){
- if(!armed125||session||!stream||target124||$('framing124').open||$('manual125').open||!stable(now)){
+ if(!armed125||session||!stream||target124||$('framing124').open||$('manual125').open){
   ready125=0;return
  }
- if(!ready125)ready125=now
- if(now-ready125<1600)return
+ // Let a brief dropout pause verification. Never start from a stale frame.
+ if(now-lastGood127>850||now<lastGood127)ready125=0
+ if(!stable(now))return
+ const pattern=samples.at(-1).code.slice(0,14)
+ if(!ready125||pattern!==pattern127)ready125=now
+ pattern127=pattern;lastGood127=now
+ const progress=Math.min(1,(now-ready125)/1200)
+ $('meter124').style.width=(65+35*progress)+'%'
+ $('quality').textContent=data.length+' velas · '+(progress<1?'Confirmando lectura…':'Lectura estable')
+ if(progress<1)return
  ready125=0
  if(!$('market').value.trim()){$('state').textContent='Indica el activo para iniciar el registro.';return}
  startSession(now)
@@ -958,14 +982,20 @@ function sample(now){
  const a=data.slice(-15),gaps=a.slice(1).map((t,i)=>t.x-a[i].x),step=gaps.slice().sort((a,b)=>a-b)[7]
  const ok=a.length===15&&step>3&&gaps.every(z=>Math.abs(z-step)<step*.45)&&a.every(t=>!t.uncertain&&t.h>t.l&&t.purity>=.65)
  const code=ok?a.map(t=>t.c>t.o?'G':'R').join(''):''
- samples.push({now,code});samples=samples.slice(-3)
+ samples.push({now,code});samples=samples.slice(-5)
  const good=stable(now)
  $('meter124').style.width=(good?100:ok?65:Math.min(data.length*2,40))+'%'
  $('meter124').style.background=good?'#53efca':'#ffc56c'
- $('quality').textContent=data.length+' velas · '+(good?(data.length<27?'Lectura estable':'Lectura estable'):a.some(t=>t.uncertain)?'Baja el brillo del otro móvil':data.length<15?'Acerca el gráfico y muestra 15 o más':!ok?'Centra las velas y evita reflejos':'Verificando · mantén el móvil fijo')
+ $('quality').textContent=data.length+' velas · '+(good?(session?'Registrando':'Lectura estable'):a.some(t=>t.uncertain)?'Baja el brillo del otro móvil':data.length<15?'Acerca el gráfico y muestra 15 o más':!ok?'Centra las velas y evita reflejos':'Verificando las últimas velas')
  return code
 }
-function stable(now){return samples.length===3&&now-samples[0].now<1550&&now-samples[2].now<650&&samples[0].code&&samples.every(t=>t.code.slice(0,14)===samples[0].code.slice(0,14))}
+function stable(now){
+ const last=samples.at(-1)
+ if(!last?.code||now<last.now||now-last.now>=650)return false
+ const pattern=last.code.slice(0,14)
+ const matches=t=>t&&now-t.now<1550&&t.code.slice(0,14)===pattern
+ return !!matches(samples.at(-2))&&samples.filter(matches).length>=3
+}
 function finishCheck(now,sign,note){
  let r=check.r;r.actual=sign;r.checked=now;r.status=sign?'valida':'dudosa';r.note=note
  $('state').textContent='● Registrando · Último cierre '+(sign?(sign>0?'alcista':'bajista'):'dudoso · '+note)
@@ -1268,7 +1298,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':8'
+ const key='horus12:'+new URL('./',location.href).pathname+':9'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
