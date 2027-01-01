@@ -5,13 +5,20 @@
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12</em></span><button id="install10">Instalar</button></header>
-<button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="demo" class="active">Demo</button><button id="img">Imagen</button><button id="cam">Cámara</button></nav>
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12.3</em></span><button id="install10">Instalar</button></header>
+<button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="cam" class="active">Cámara</button><button id="img">Imagen</button><button id="demo">Demo</button></nav>
 <input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
-<section>
+<section id="standby12" hidden>
+<small>MONITOR · CÁMARA</small>
+<h2 id="idleTitle">Cámara en espera</h2>
+<p id="idleNote"></p>
+<button id="resume12" class="active">Activar cámara</button>
+<p>Encuadra al menos 15 velas, comprueba el contador y pulsa Grabar cierres. La demo solo se abre si la eliges.</p>
+</section>
+<section id="monitor12">
 <div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
 <div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><p>HORUS 12.2 · Encuadra velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
+<div id="visual" hidden><p>HORUS 12.3 · Encuadra velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><b id="overlayTime"></b><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
 <label for="market">Activo del gráfico</label>
 <input id="market" maxlength="36" value="EUR/USD OTC">
 <p id="quality">Esperando la cámara…</p>
@@ -24,7 +31,7 @@
 <canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
 <div class="row"><button id="zoom">Ver 20 velas</button><button id="ema">EMA 9 / 21 ✓</button></div><div id="tools"><select id="scene" aria-label="Escenario"><option>Ascendente</option><option>Lateral</option><option>Descendente</option><option>Volátil</option></select><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="pause">Pausa</button></div>
 <div id="signal12">
-<div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small>SIGUIENTE VELA</small><b id="now"></b></div>
+<div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small id="signalOrigin">SIGUIENTE VELA</small><b id="now"></b></div>
 <h2 id="forecast" aria-live="polite"></h2><small id="reason"></small>
 <div id="freq" hidden><small id="phase"></small>
 <div id="pair"><span style="color:var(--a)">↑ Subidas<strong id="rise"></strong></span><span style="color:var(--b);text-align:right">↓ Bajadas<strong id="fall"></strong></span></div>
@@ -32,7 +39,7 @@
 <div><small id="previous"  style="color:#ffcf71"></small></div><small id="score"></small>
 </div>
 </section>
-<section><small id="label">LECTURA · VELAS COMPLETAS</small><h2 id="trend"></h2><p id="why"></p><div id="bar"><div id="fill"></div></div><small id="ratio"></small><div class="row" id="metrics" style="margin-top:14px"><div><small>RSI 14</small><strong id="rsi"></strong></div><div><small>MACD</small><strong id="macd"></strong></div><div><small>Rango</small><strong id="range"></strong></div></div></section>
+<section id="reading12"><small id="label">LECTURA · VELAS COMPLETAS</small><h2 id="trend"></h2><p id="why"></p><div id="bar"><div id="fill"></div></div><small id="ratio"></small><div class="row" id="metrics" style="margin-top:14px"><div><small>RSI 14</small><strong id="rsi"></strong></div><div><small>MACD</small><strong id="macd"></strong></div><div><small>Rango</small><strong id="range"></strong></div></div></section>
 </main><main data-page="scan" hidden><details id="multi" open><summary style="font-size:18px;color:#53efca;font-weight:bold">Escáner de velas</summary>
 <p>Para medir un gráfico, toma una foto o carga una captura en su intervalo. Puedes analizar cada foto por separado.</p>
 <div class="row"><select id="span9" aria-label="Intervalo de la foto"><option>M1</option><option>M5</option><option>H1</option><option>H4</option></select><button class="active" id="take9" style="flex:2">Fotografiar gráfico</button></div><input id="snap9" hidden type="file" accept="image/*" capture="environment">
@@ -135,7 +142,7 @@
 <section id="backtest">
 <small>PRUEBA CRONOLÓGICA · INDEPENDIENTE DE LA CÁMARA</small>
 <h2>Rendimiento</h2>
-<div class="row"><button class="active" id="sim">Probar 5.000</button><button id="load">Importar CSV</button></div>
+<div class="row"><button class="active" id="sim">Simular 5.000</button><button id="load">Importar CSV</button></div>
 <input type="file" accept=".csv,text/csv" id="dataset" hidden>
 <p>Importa los cierres de cámara de V6 o V7, o un CSV de precios.</p><p id="origin" role="status"></p>
 <div id="result" hidden>
@@ -201,6 +208,11 @@ button:active{transform:scale(.97)}button:disabled{opacity:.55}
 #tune12{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin:8px 0}
 #tune12 input{margin:6px 0}
 #setup{padding:4px 0}
+#standby12{padding:24px 18px;background:radial-gradient(ellipse at top right,#134749,#10192a 68%)}
+#standby12 h2{margin:14px 0;font-size:24px}#standby12 button{width:100%;margin:12px 0}
+#standby12 small{color:var(--a);letter-spacing:2px}
+#source{color:#4ef4d1}#source.sim12{color:#ffcc74}#source.sim12:before{color:#ffcc74}
+
 #sync12{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;border:1px solid #246057;border-radius:12px;background:#0a2027;margin:7px 0}
 #sync12 small{font-size:10px;letter-spacing:1px}#countdown{margin:0;color:#c0e8de}#time12{font:700 30px monospace}
 #cal12 .row{gap:5px}#cal12 button{padding:6px 2px;font-size:12px}#cal12 #anchor12{flex:2;color:var(--a)}
@@ -214,7 +226,7 @@ button:active{transform:scale(.97)}button:disabled{opacity:.55}
 @media(max-width:360px){body{padding-inline:7px}section,details,#lab12{padding:9px}#dock12 button{font-size:9px}}
 </style><script>
 const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
-let data=[],mode='demo',running=true,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
+let data=[],mode='idle',running=false,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
 const rnd=()=>Math.random()-.5,avg=a=>a.reduce((x,y)=>x+y,0)/a.length
 function series(a,n){let m=a[0];return a.map(x=>m+=(x-m)*2/(n+1))}
 function start(){let o=data.at(-1)?.c??100,k=$('scene').selectedIndex,d=[.4,(100-o)*.19,-.4,0][k]+rnd()*(k===3?6:2.6);data.push({o,h:o,l:o,c:o,d});if(data.length>120)data.shift()}
@@ -336,7 +348,7 @@ function render12(marks,w,h,captured){
  dots.fillStyle='white'
  for(const t of marks)dots.fillRect(t.x-2,h-t.h-6,4,4)
  $('clock').textContent=data.length+' detectadas';analyse();draw()
- if(mode==='cam'){recordFrame(captured);if(!session)estimate(0)}else estimate(0)
+ if(mode==='cam'){$('source').textContent=session?'CÁMARA · GRABANDO':'CÁMARA · EN VIVO';recordFrame(captured);if(!session)estimate(0)}else estimate(0)
 }
 function scan(src){
  const captured=Date.now()
@@ -355,16 +367,50 @@ function scan(src){
  render12(detect12(p,w,h),w,h,captured)
 }
 function closeCam(){stopDetector();endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
+let savedPeriod12=60000,savedPhase12=0
+function remember12(key,value){try{sessionStorage.setItem('horus12-'+key,value)}catch{}}
+function recall12(key){try{return sessionStorage.getItem('horus12-'+key)}catch{return null}}
+const restoredPeriod=Number(recall12('period'))
+if([5000,15000,30000,60000,300000].includes(restoredPeriod)){
+ savedPeriod12=restoredPeriod
+ const offset=Number(recall12('phase'))
+ if(Number.isFinite(offset)&&Math.abs(offset)<=savedPeriod12/2)savedPhase12=offset
+}
+function idle12(reason='',initial=false){
+ if(mode==='cam'){savedPeriod12=duration;savedPhase12=phase12}
+ closeCam();mode='idle';running=false;data=[];selected=null;historyRows=[]
+ clearForecast();$('lines').textContent='';$('msg').textContent=''
+ $('standby12').hidden=false;$('monitor12').hidden=$('reading12').hidden=true
+ $('return12').hidden=true
+ $('idleTitle').textContent=initial?'Cámara en espera':'Cámara en pausa'
+ $('idleNote').textContent=reason
+ $('resume12').textContent=initial?'Activar cámara':'Reactivar cámara'
+ for(const id of ['cam','img','demo'])$(id).classList.toggle('active',id==='cam')
+}
+$('resume12').onclick=()=>$('cam').click()
 function switchTo(k){
+ if(mode==='cam'){savedPeriod12=duration;savedPhase12=phase12}
+ $('standby12').hidden=true;$('monitor12').hidden=$('reading12').hidden=false
+ $('source').classList.toggle('sim12',k==='demo')
+ $('signalOrigin').textContent={cam:'CÁMARA · PATRÓN V7',demo:'DEMO · DATOS SIMULADOS',img:'FOTO · SIN DIRECTO'}[k]
+ $('quality').textContent='Esperando una lectura…'
+ $('sample').textContent='';$('tip').textContent='';$('now').textContent=''
+ $('marks12').width=1
+
 closeCam();mode=k;$('feed12').hidden=k!=='cam';ph.hidden=k==='cam';$('return12').hidden=true;$('res12').textContent='';preview12();historyRows=[];$('lines').textContent='';$('msg').textContent='';selected=null;data=[];clearForecast()
 for(let id of ['cam','demo','img'])$(id).classList.toggle('active',id===k)
-$('source').textContent={cam:'CÁMARA · PÍXELES',img:'IMAGEN · PÍXELES',demo:'SIMULACIÓN'}[k]
+$('source').textContent={cam:'ABRIENDO CÁMARA',img:'IMAGEN FIJA',demo:'DEMO · SIMULACIÓN'}[k]
 $('visual').hidden=k==='demo';$('tools').hidden=$('timer').hidden=k!=='demo';$('stop').hidden=k!=='cam';$('clock').textContent='';$('setup').hidden=k!=='cam';$('length').hidden=k==='img';analyse();draw()
 }
-$('demo').onclick=()=>{switchTo('demo');play(true);reset()}
+$('demo').onclick=()=>{
+ if(mode==='cam'&&!confirm('¿Detener la cámara y abrir la simulación?'))return
+ switchTo('demo');$('period').value='5000';duration=5000;play(true);reset()
+}
 $('img').onclick=()=>$('pick').click()
 $('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=token;try{let p=await createImageBitmap(f);if(id!==token)return;switchTo('img');pic=p;scan(pic)}catch{$('msg').textContent='No se pudo leer. Prueba con un PNG o JPG.'}}
-$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;align12(0);let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
+$('cam').onclick=async()=>{if(mode==='cam')return;switchTo('cam');duration=savedPeriod12;$('period').value=String(duration);align12(savedPhase12);let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
+ $('source').textContent='CÁMARA · EN VIVO'
+ $('return12').hidden=!document.querySelector('[data-page="live"]').hidden
  startDetector()
  const track=s.getVideoTracks()[0]
  v.onresize=()=>{if(token!==id||!v.videoHeight)return
@@ -372,9 +418,12 @@ $('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60
  $('res12').textContent=v.videoWidth+' × '+v.videoHeight}
  v.onresize()
  try{if(track.getCapabilities?.().focusMode?.includes('continuous'))track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch{}
- track.onended=()=>{if(stream===s){$('demo').click();$('msg').textContent='Cámara desconectada. Revisa el registro visual.'}}}catch{if(token===id){$('demo').click();$('msg').textContent='Cámara no disponible. Usa Imagen o abre la página por HTTPS y permite la cámara.'}}}
-$('stop').onclick=()=>$('demo').click()
-for(let ev of ['pagehide','visibilitychange'])window.addEventListener(ev,()=>{if(mode==='cam'&&(document.hidden||ev==='pagehide'))$('demo').click()})
+ track.onended=()=>{if(stream===s)idle12('Cámara desconectada. Se conservan los cierres registrados.')}
+ }catch{if(token===id)idle12('No se pudo abrir la cámara. Comprueba los permisos y vuelve a intentarlo.')}}
+$('stop').onclick=()=>idle12('Has detenido la cámara. Los cierres anteriores están en Registro.')
+function suspend12(){if(mode==='cam')idle12('Cámara detenida al salir de HORUS. Reactívala y comprueba el reloj antes de volver a grabar.')}
+window.addEventListener('pagehide',suspend12)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend12()})
 for(let id of ['crop','vertical'])$(id).oninput=()=>{samples=[];scanEpoch++;preview12();if(mode==='img')scan(pic)}
 function play(on){running=on;$('pause').textContent=on?'Pausa':'Seguir';if(on)selected=null}
 $('pause').onclick=()=>play(!running)
@@ -493,7 +542,7 @@ $('dataset').onchange=async e=>{let file=e.target.files[0];if(!file)return;e.tar
  try{if(file.size>16000000)throw Error('El CSV supera 16 MB.');const txt=(await file.text()).trim();if(txt.startsWith('activo,intervalo_s,')){const {a,title}=readVisual(txt);runTest(a,title)}else runTest(parseHistory(txt),'CSV local · '+file.name)}
  catch(err){$('result').hidden=true;$('origin').textContent=err.message}}
 $('audit').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([report.join('\n')],{type:'text/csv'}));a.download='Horus-prueba.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-$('sim').click()
+$('origin').textContent='Elige una prueba o importa tus datos.'
 function frequencies(up,count){
 $('freq').hidden=count<10
 if(count<10)return
@@ -569,7 +618,7 @@ function tickClock12(now){
  const end=boundary12(now,duration,phase12)
  const seconds=Math.ceil((end-now)/1000),text=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
  if($('time12').textContent!==text)$('overlayTime').textContent=$('time12').textContent=text
- const detail=phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1)+' s':'Reloj del móvil'
+ const detail=phase12?'Ajuste '+(phase12>0?'+':'')+(phase12/1000).toFixed(1).replace('.',',')+' s':'Reloj del móvil'
  const message=check||session&&deadline&&now>=deadline?'Confirmando el cierre anterior…':detail
  if($('countdown').textContent!==message)$('countdown').textContent=message
 }
@@ -577,6 +626,7 @@ function align12(value){
  if(session)return
  const half=duration/2
  phase12=((value+half)%duration+duration)%duration-half
+ if(mode==='cam'){remember12('period',String(duration));remember12('phase',String(phase12))}
  tickClock12(Date.now())
 }
 $('minus12').onclick=()=>align12(phase12-500)
@@ -698,8 +748,7 @@ target=pending}
 $('previous').textContent=pending?'Estimación para la vela en curso '+(pending>0?'↑ subida':'↓ bajada'):''
 pending=null;locked=false
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='cam')$('demo').click()})
-$('demo').click();requestAnimationFrame(loop)
+idle12('Activa la cámara para ver el gráfico del otro dispositivo.',true);requestAnimationFrame(loop)
 function shade(r,g,b){
  if(b>80&&b-r>39&&b-g>31&&g-r<26)return 1
  if(r>153&&g>111&&g-b>67&&r-b>88)return -1
@@ -926,7 +975,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':4'
+ const key='horus12:'+new URL('./',location.href).pathname+':5'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
@@ -1041,7 +1090,7 @@ function example12(){
   $('alert12').textContent=m.streak>=4?(demo?'Ejemplo · ':session?'Racha · ':'Historial · ')+m.streak+(seq.at(-1)>0?' subidas':' bajadas')+' seguidas.':''
   $('demo12').disabled=!!session
   $('demo12').textContent=demo?'Volver a mis datos':'Probar con ejemplo'
-  $('note12').textContent=warning||(demo?'Datos ficticios. No se guardan.':(older.length?older.length+' sesiones de V11 incluidas en la selección. ':'')+(s?group.length+' sesiones del mismo activo e intervalo. ':'')+'Se usa la sesión más reciente. Solo se leen registros locales.')
+  $('note12').textContent=warning||(demo?'Datos ficticios. No se guardan.':(older.length?older.length+' sesiones de V11 incluidas en la selección. ':'')+(s?group.length+' sesiones del mismo activo e intervalo. ':'')+'Se usa la sesión más reciente. Esta evaluación no genera la estimación V7 del Monitor.')
  }
  $('demo12').onclick=()=>{demo=!demo;draw()}
  $('goto12').onclick=()=>{demo=false;draw();$('live10').scrollIntoView()}
@@ -1060,6 +1109,8 @@ function example12(){
 </script><script>;(()=>{
  const pages=[...document.querySelectorAll('[data-page]')],dock=[...document.querySelectorAll('[data-open]')]
  function showPage(name){
+  if(!pages.some(p=>p.dataset.page===name))name='live'
+  remember12('page',name)
   for(const p of pages)p.hidden=p.dataset.page!==name
   for(const b of dock)b.setAttribute('aria-current',b.dataset.open===name?'page':'false')
   $('return12').hidden=mode!=='cam'||name==='live'
@@ -1068,11 +1119,11 @@ function example12(){
  }
  dock.forEach(b=>b.onclick=()=>showPage(b.dataset.open))
  $('return12').onclick=()=>showPage('live')
- $('goto12').onclick=()=>{showPage('live');if(mode!=='cam')$('cam').click()}
+ $('goto12').addEventListener('click',()=>{showPage('live');if(mode!=='cam')$('cam').click()})
  $('review').addEventListener('click',()=>showPage('stats'))
  $('stopQuick').onclick=()=>$('stop').click()
  $('cam').addEventListener('click',()=>window.scrollTo(0,0))
- showPage('live')
+ showPage(recall12('page')||'live')
 })()
 </script></html>
 
