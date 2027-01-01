@@ -1,15 +1,67 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e18"><link rel="manifest" href="./horus-v12.webmanifest"><link rel="icon" href="horus-192.png"><link rel="apple-touch-icon" href="horus-192.png"><title>Horus Vision V12</title>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080e18"><link rel="manifest" href="./horus-v12.webmanifest"><link rel="icon" href="horus-192.png"><link rel="apple-touch-icon" href="horus-192.png"><title>Horus Vision V12</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#080e18;color:#edf4ff;font:15px system-ui;max-width:880px;padding:16px;--a:#53efca;--b:#ff7387}header,nav,.row{display:flex;align-items:center;gap:8px;justify-content:space-between}header{padding:8px 0 22px;font-weight:800;letter-spacing:1px}b,i{color:var(--a)}small,p,summary{color:#a6b8ce;font-size:13px;line-height:1.55}button,select{font:600 14px system-ui;color:inherit;background:#172437;border:1px solid #293b51;border-radius:12px;padding:11px 9px;min-height:44px;cursor:pointer}nav button,.row>*{flex:1;min-width:0}button.active{background:var(--a);color:#05251f}section,details{background:linear-gradient(135deg,#132134,#0e1726);border:1px solid #22334b;border-radius:19px;padding:15px;margin-top:13px}canvas{display:block;width:100%;height:clamp(205px,32vh,345px);touch-action:pan-y}#photo{height:auto;max-height:42vh;object-fit:contain}h2{font-size:24px;margin:4px 0}#meta{display:flex;justify-content:space-between;align-items:center}#clock{font:600 15px monospace;color:var(--a)}progress{width:100%;height:5px;accent-color:var(--a)}#tip{display:block;text-align:center;margin:6px auto 12px;font:12px monospace;color:#bbcbdf}#metrics div{background:#091321;border-radius:11px;padding:9px}strong{display:block;font:600 18px monospace;margin-top:5px}#bar{height:6px;background:var(--b);border-radius:8px;overflow:hidden;margin:14px 0 6px}#fill{height:100%;background:var(--a);transition:width .4s}p{margin:8px 0}summary{cursor:pointer}input{accent-color:var(--a);width:100%}footer{padding:18px 5px} [hidden]{display:none!important}#tools{display:flex;gap:6px;margin:10px 0}#tools>*{min-width:0;flex:1}#tools select{flex:2}#msg{color:#ffbf69}#lines{font:13px monospace;line-height:2;white-space:pre-wrap}svg{vertical-align:middle;margin-right:6px}
 #freq{margin:12px 0;padding:12px;border-radius:12px;background:#132337}#pair{display:flex;justify-content:space-between;gap:4px;font-weight:600;font-size:13px;margin:8px 0}#pair strong{font-size:25px}#track{height:9px;border-radius:8px;background:var(--b);overflow:hidden;margin-bottom:8px}#pct{height:100%;background:var(--a)}#sample{display:block}#phase{letter-spacing:.4px;font-size:11px}
 #market,#sessions{max-width:100%;width:100%;font-size:16px}#market{background:#101b2a;color:white;border:1px solid #425366;border-radius:10px;padding:10px;margin:6px 0}#setup{padding:12px 0}#record,#exportVisual{width:100%}#state,#quality{color:#ffd681}#recent{font:14px/1.9 monospace;white-space:pre-wrap;margin:10px 0}#book strong{color:var(--a)}#storageNote{overflow-wrap:anywhere}#stop{width:100%}#photo{background:#060d16}#clock{white-space:nowrap}#summary .row{margin-top:12px}#visual{margin-top:8px}#sync{display:none}#book{scroll-margin-top:15px}
 .method{display:grid;grid-template-columns:1.3fr 1fr .85fr;gap:3px;align-items:center;font-size:13px;padding:9px 0;border-bottom:1px solid #29394d}.method b,.method small{text-align:right;font-variant-numeric:tabular-nums}.method:first-child{color:#53efca;font-weight:bold}#pairs{border-left:3px solid #53efca;padding:8px 10px;background:#091321}#origin{color:#ffce7c}
 .shot{display:grid;grid-template-columns:116px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #2b384c}.trail{display:flex;height:34px;gap:4px}.trail i{position:relative;width:6%;height:8px;border-radius:2px}#symbol8{background:#081321;color:white;border:1px solid #425064;border-radius:9px;padding:12px;font-size:16px}#preview8{max-height:52vh;object-fit:contain}#summary8{line-height:1.55;background:#081321;border-radius:12px;padding:13px}button:disabled{opacity:.5}#history8{overflow-wrap:anywhere}#sizes>div{background:#071424;padding:9px 4px;border-radius:9px;text-align:center}#sizes strong{font-size:16px}#verdict9{border-left:3px solid #53efca;padding:10px;background:#071424}#lens9{cursor:crosshair}#scanner{padding:8px 0}#span9{min-width:76px}header{padding:0 0 6px}#install10{font-size:13px;color:#53efca}.tabs10{display:flex;gap:5px;justify-content:space-between;margin:14px 0}.tabs10 a{color:#ddedff;padding:13px 2px;text-decoration:none;text-align:center;background:#152437;border-radius:10px;flex:1;font-size:13px;font-weight:600}.pref10{min-height:46px;display:flex;align-items:center;gap:12px}.pref10 input{width:22px;height:22px}body{padding-bottom:calc(30px + env(safe-area-inset-bottom))}#live10{scroll-margin-top:10px}@media(max-width:380px){body{padding:10px}header{font-size:13px}section,details{padding:11px}.row button{font-size:13px;padding:9px 5px}}#multi,#book,#backtest{scroll-margin-top:10px}</style>
-<header><span><img src="horus-192.png" alt="" width="39" height="39" style="border-radius:12px;vertical-align:middle"> HORUS <b>VISION</b> V12</span><button id="install10">Instalar</button></header>
-<small id="offline10" role="status">Comprobando disponibilidad sin conexión…</small>
-<p id="help10" hidden>Abre esta página en Chrome y pulsa ⋮. Busca «Añadir a pantalla de inicio» o «Instalar y crear acceso directo» y elige «Instalar». Si solo aparece «Crear acceso directo», espera a que termine la primera carga y actualiza.</p>
-<div class="tabs10"><a href="#multi">Escáner</a><a href="#live10">Cámara</a><a href="#book">Registro</a><a href="#backtest">Pruebas</a></div>
-<section id="lab12">
+<header><span><svg width="36" height="33" viewBox="0 0 40 36" fill="none" stroke="#4ef4d1" stroke-width="2.3"><path d="M1 16Q20 -2 39 16Q20 35 1 16ZM4 9Q20 -3 36 9M20 25L15 34M25 25q2 8 10 4"/><circle cx="20" cy="16" r="6" fill="#4ef4d1"/><circle cx="20" cy="16" r="3" fill="#081224"/></svg>HORUS <em>V12</em></span><button id="install10">Instalar</button></header>
+<button hidden id="return12">Cámara activa · Volver al monitor</button><main data-page="live"><nav id="live10" style="margin-top:12px"><button id="demo" class="active">Demo</button><button id="img">Imagen</button><button id="cam">Cámara</button></nav>
+<input hidden type="file" accept="image/*" id="pick"><p id="msg" role="status"></p>
+<section>
+<div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
+<div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
+<div id="visual" hidden><p>Encuadra solo velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><div id="feed12" hidden><video muted playsinline id="video"></video><canvas id="marks12"></canvas><small id="res12"></small><button id="stopQuick">Detener</button></div><canvas id="photo"></canvas><div id="tune12"><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label></div><div id="setup" hidden>
+<label for="market">Activo del gráfico</label>
+<input id="market" maxlength="36" value="EUR/USD OTC">
+<p id="quality">Esperando la cámara…</p>
+<p id="countdown"></p><button id="record" class="active">Sincronizar y grabar cierres</button>
+<p id="state" role="status">Pulsa al abrirse una vela. Mantén la pantalla encendida y la app visible.</p>
+</div>
+<button id="stop">Detener cámara</button></div>
+<canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
+<div class="row"><button id="zoom">Ver 20 velas</button><button id="ema">EMA 9 / 21 ✓</button></div><div id="tools"><select id="scene" aria-label="Escenario"><option>Ascendente</option><option>Lateral</option><option>Descendente</option><option>Volátil</option></select><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="pause">Pausa</button></div>
+<div id="signal12">
+<div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small>SIGUIENTE VELA</small><b id="now"></b></div>
+<h2 id="forecast" aria-live="polite"></h2><small id="reason"></small>
+<div id="freq" hidden><small id="phase"></small>
+<div id="pair"><span style="color:var(--a)">↑ Subidas<strong id="rise"></strong></span><span style="color:var(--b);text-align:right">↓ Bajadas<strong id="fall"></strong></span></div>
+<div id="track"><div id="pct"></div></div><small id="sample"></small><small>Colores previos del patrón V6. Estos porcentajes no miden la confianza de V7.</small></div>
+<div><small id="previous"  style="color:#ffcf71"></small></div><small id="score"></small>
+</div>
+</section>
+<section><small id="label">LECTURA · VELAS COMPLETAS</small><h2 id="trend"></h2><p id="why"></p><div id="bar"><div id="fill"></div></div><small id="ratio"></small><div class="row" id="metrics" style="margin-top:14px"><div><small>RSI 14</small><strong id="rsi"></strong></div><div><small>MACD</small><strong id="macd"></strong></div><div><small>Rango</small><strong id="range"></strong></div></div></section>
+</main><main data-page="scan" hidden><details id="multi" open><summary style="font-size:18px;color:#53efca;font-weight:bold">Escáner de velas</summary>
+<p>Para medir un gráfico, toma una foto o carga una captura en su intervalo. Puedes analizar cada foto por separado.</p>
+<div class="row"><select id="span9" aria-label="Intervalo de la foto"><option>M1</option><option>M5</option><option>H1</option><option>H4</option></select><button class="active" id="take9" style="flex:2">Fotografiar gráfico</button></div><input id="snap9" hidden type="file" accept="image/*" capture="environment">
+<p>Para comparar, elige una captura por intervalo del mismo activo y de la misma sesión. Azul o verde indica subida y amarillo o rojo indica bajada. Comprueba en la vista previa que los puntos blancos sigan las velas.</p>
+<div class="row"><button id="sampleSet">Ver ejemplo</button><button id="fresh" class="active">Nuevo análisis</button></div>
+<p id="mode8"></p><input id="symbol8" aria-label="Activo de las capturas" value="EUR/USD OTC" maxlength="32">
+<div id="slots"></div>
+<div id="edit8" hidden><h2 id="which"></h2><div id="scanner">
+<div class="row"><button id="prev9" aria-label="Vela anterior">◀</button><small id="position9" style="flex:3;text-align:center"></small><button id="next9" aria-label="Vela siguiente">▶</button></div>
+<canvas width="800" height="490" id="lens9" style="height:auto;margin-top:10px;border-radius:12px"></canvas>
+<small>Toca una vela para medirla. Las flechas describen el cuerpo observado. La línea blanca une sus centros.</small>
+<h2 id="direction9"></h2>
+<div class="row" id="sizes"><div><small>Superior</small><strong id="upper9"></strong></div><div><small>Cuerpo</small><strong id="body9"></strong></div><div><small>Inferior</small><strong id="lower9"></strong></div></div>
+<p id="range9"></p><p id="verdict9"></p>
+<p>Medidas aproximadas en píxeles de la imagen analizada. Una mecha tenue puede quedar sin detectar. El porcentaje indica cuánto ocupa el cuerpo dentro del rango visible.</p>
+<div class="row"><button id="layer9">Ocultar marcas</button><button id="csv9">Medidas CSV</button></div>
+</div>
+<p>Comprueba el recorte</p><canvas id="preview8" style="height:auto"></canvas>
+<small id="found8"></small>
+<label>Inicio vertical<input id="top8" type="range" min="0" max="80" step=".1" value="27.3"></label>
+<label>Fin vertical<input id="bottom8" type="range" min="10" max="100" step=".1" value="63.5"></label>
+<label>Margen derecho<input id="right8" type="range" min="0" max="60" value="15"></label>
+<div class="row"><button id="cancel8">Cancelar</button><button id="apply8" class="active">Usar lectura</button></div></div>
+<p id="note8" role="status"></p><div id="summary8"></div>
+<p>Se comparan las posiciones medias de las primeras y últimas 4 marcas de las 12 anteriores a la última visible. Se excluye la última por si sigue abierta. Un cambio menor al 15 % del rango vertical de esas marcas se considera lateral. Las marcas pueden unir o perder velas.</p>
+<p>Las capturas no actualizan el gráfico en directo. Verifica tú el activo, el intervalo y la hora. El análisis de fotos se mantiene separado del modelo de cámara.</p>
+<button id="lock8" class="active">Guardar lectura previa</button>
+<p id="stored8"></p><div id="history8"></div>
+<button id="download8" hidden>Descargar lecturas JSON</button>
+</details>
+</main><main data-page="ai" hidden><section id="lab12">
 <div class="top12"><b>MODELO LOCAL</b><small id="source12">En tu dispositivo</small></div>
 <h2 id="title12">Patrones de cierres</h2>
 <div id="bars12" aria-hidden="true"></div>
@@ -60,67 +112,7 @@
 .choices11{display:flex;flex-wrap:wrap;gap:6px}.choices11 button{flex:1 1 auto;padding:11px 9px;font-size:14px}
 #panel11 small{display:block;margin-top:12px;line-height:1.55}#reply11{border-left:2px solid #53efca;padding-left:10px}
 </style>
-<details><summary>Sonido y vibración</summary>
-<p>Recibe avisos de cierres confirmados o solo de rachas, según la opción del modelo local. Funciona con la aplicación visible y la cámara activa. La demo no emite avisos.</p>
-<label class="pref10"><input type="checkbox" id="sound10"> Sonido breve</label>
-<label class="pref10"><input type="checkbox" id="buzz10"> Vibración</label>
-<button id="test10">Probar aviso</button>
-<p id="alert10" role="status"></p></details>
-<details id="multi" open><summary style="font-size:18px;color:#53efca;font-weight:bold">Escáner de velas</summary>
-<p>Para medir un gráfico, toma una foto o carga una captura en su intervalo. Puedes analizar cada foto por separado.</p>
-<div class="row"><select id="span9" aria-label="Intervalo de la foto"><option>M1</option><option>M5</option><option>H1</option><option>H4</option></select><button class="active" id="take9" style="flex:2">Fotografiar gráfico</button></div><input id="snap9" hidden type="file" accept="image/*" capture="environment">
-<p>Para comparar, elige una captura por intervalo del mismo activo y de la misma sesión. Azul o verde indica subida y amarillo o rojo indica bajada. Comprueba en la vista previa que los puntos blancos sigan las velas.</p>
-<div class="row"><button id="sampleSet">Ver ejemplo</button><button id="fresh" class="active">Nuevo análisis</button></div>
-<p id="mode8"></p><input id="symbol8" aria-label="Activo de las capturas" value="EUR/USD OTC" maxlength="32">
-<div id="slots"></div>
-<div id="edit8" hidden><h2 id="which"></h2><div id="scanner">
-<div class="row"><button id="prev9" aria-label="Vela anterior">◀</button><small id="position9" style="flex:3;text-align:center"></small><button id="next9" aria-label="Vela siguiente">▶</button></div>
-<canvas width="800" height="490" id="lens9" style="height:auto;margin-top:10px;border-radius:12px"></canvas>
-<small>Toca una vela para medirla. Las flechas describen el cuerpo observado. La línea blanca une sus centros.</small>
-<h2 id="direction9"></h2>
-<div class="row" id="sizes"><div><small>Superior</small><strong id="upper9"></strong></div><div><small>Cuerpo</small><strong id="body9"></strong></div><div><small>Inferior</small><strong id="lower9"></strong></div></div>
-<p id="range9"></p><p id="verdict9"></p>
-<p>Medidas aproximadas en píxeles de la imagen analizada. Una mecha tenue puede quedar sin detectar. El porcentaje indica cuánto ocupa el cuerpo dentro del rango visible.</p>
-<div class="row"><button id="layer9">Ocultar marcas</button><button id="csv9">Medidas CSV</button></div>
-</div>
-<p>Comprueba el recorte</p><canvas id="preview8" style="height:auto"></canvas>
-<small id="found8"></small>
-<label>Inicio vertical<input id="top8" type="range" min="0" max="80" step=".1" value="27.3"></label>
-<label>Fin vertical<input id="bottom8" type="range" min="10" max="100" step=".1" value="63.5"></label>
-<label>Margen derecho<input id="right8" type="range" min="0" max="60" value="15"></label>
-<div class="row"><button id="cancel8">Cancelar</button><button id="apply8" class="active">Usar lectura</button></div></div>
-<p id="note8" role="status"></p><div id="summary8"></div>
-<p>Se comparan las posiciones medias de las primeras y últimas 4 marcas de las 12 anteriores a la última visible. Se excluye la última por si sigue abierta. Un cambio menor al 15 % del rango vertical de esas marcas se considera lateral. Las marcas pueden unir o perder velas.</p>
-<p>Las capturas no actualizan el gráfico en directo. Verifica tú el activo, el intervalo y la hora. El análisis de fotos se mantiene separado del modelo de cámara.</p>
-<button id="lock8" class="active">Guardar lectura previa</button>
-<p id="stored8"></p><div id="history8"></div>
-<button id="download8" hidden>Descargar lecturas JSON</button>
-</details>
-<nav id="live10" style="margin-top:12px"><button id="demo" class="active">Demo</button><button id="img">Imagen</button><button id="cam">Cámara</button></nav><p><a style="color:#53efca" href="#book">Ver registro de cámara ↓</a></p>
-<input hidden type="file" accept="image/*" id="pick"><video hidden muted playsinline id="video"></video><p id="msg" role="status"></p>
-<section>
-<div id="meta"><small id="source">SIMULACIÓN</small><span id="clock"></span></div>
-<div id="tools"><select id="scene" aria-label="Escenario"><option>Ascendente</option><option>Lateral</option><option>Descendente</option><option>Volátil</option></select><select id="speed" aria-label="Velocidad"><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select><button id="pause">Pausa</button></div>
-<div style="background:#091422;border-radius:12px;padding:12px;margin:10px 0;border-left:3px solid #53efca">
-<div id="meta2" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px"><small>SIGUIENTE VELA</small><b id="now"></b></div>
-<h2 id="forecast" aria-live="polite"></h2><small id="reason"></small>
-<div id="freq" hidden><small id="phase"></small>
-<div id="pair"><span style="color:var(--a)">↑ Subidas<strong id="rise"></strong></span><span style="color:var(--b);text-align:right">↓ Bajadas<strong id="fall"></strong></span></div>
-<div id="track"><div id="pct"></div></div><small id="sample"></small><small>Colores previos del patrón V6. Estos porcentajes no miden la confianza de V7.</small></div>
-<div><small id="previous"  style="color:#ffcf71"></small></div><small id="score"></small>
-</div>
-<div class="row" id="length"><label for="period">Duración</label><select id="period"><option value="5000">5 s</option><option value="15000">15 s</option><option value="30000">30 s</option><option value="60000">1 min</option><option value="300000">5 min</option></select></div>
-<div id="visual" hidden><p>Encuadra solo velas azules y amarillas o verdes y rojas. Los puntos blancos marcan las detecciones.</p><canvas id="photo"></canvas><label>Recorte lateral<input id="crop" type="range" min="0" max="40" value="0"></label><label>Recorte vertical<input id="vertical" type="range" min="0" max="40" value="0"></label><div id="setup" hidden>
-<label for="market">Activo del gráfico</label>
-<input id="market" maxlength="36" value="EUR/USD OTC">
-<p id="quality">Esperando la cámara…</p>
-<p id="countdown"></p><button id="record" class="active">Sincronizar y grabar cierres</button>
-<p id="state" role="status">Pulsa al abrirse una vela. Mantén la pantalla encendida y la app visible.</p>
-</div>
-<button id="stop">Detener cámara</button></div>
-<canvas id="chart"></canvas><progress id="timer" max="1"></progress><small id="tip"></small>
-<div class="row"><button id="zoom">Ver 20 velas</button><button id="ema">EMA 9 / 21 ✓</button></div></section>
-<section id="book">
+</main><main data-page="stats" hidden><section id="book">
 <small>REGISTRO VISUAL · CÁMARA</small>
 <h2 id="sessionTitle">Cierres observados</h2>
 <select id="sessions" aria-label="Sesión guardada"></select>
@@ -138,7 +130,6 @@
 <p>La primera vela no tiene predicción. Las siguientes se evalúan solo si hubo estimación previa y cierre válido. El CSV incluye los intentos sin resultado. Las horas están en UTC. Son datos de color, no precios OHLC. No se importan como precios en la prueba cronológica.</p>
 <p>Si ocultas la página, cambias de modo o detienes la cámara, la sesión termina. Al volver debes sincronizar de nuevo. Exporta el CSV antes de borrar datos del navegador.</p></details>
 </section>
-<section><small id="label">LECTURA · VELAS COMPLETAS</small><h2 id="trend"></h2><p id="why"></p><div id="bar"><div id="fill"></div></div><small id="ratio"></small><div class="row" id="metrics" style="margin-top:14px"><div><small>RSI 14</small><strong id="rsi"></strong></div><div><small>MACD</small><strong id="macd"></strong></div><div><small>Rango</small><strong id="range"></strong></div></div></section>
 <section id="backtest">
 <small>PRUEBA CRONOLÓGICA · INDEPENDIENTE DE LA CÁMARA</small>
 <h2>Rendimiento</h2>
@@ -158,8 +149,63 @@
 <p>Para cada objetivo se omite la vela en formación y se usan las 119 anteriores. Los métodos individuales se comparan usando el mismo filtro. La referencia elige el color más frecuente de esas 119, con subida en empate. Ambos se puntúan solo cuando Horus estima. Un cierre plano cuenta como fallo para ambos. La cobertura indica en qué porcentaje de objetivos hubo estimación. Una raya significa que no hubo casos.</p>
 <p>Las bandas comparan el porcentaje observado antes de estimar con los aciertos posteriores. Las ventanas se solapan. Una diferencia positiva en esta muestra no demuestra una ventaja futura ni rentabilidad.</p></details></section>
 <details><summary>Historial de lecturas</summary><div id="lines"></div><button id="csv">Guardar CSV</button></details>
+</main><main data-page="more" hidden><small id="offline10" role="status">Comprobando disponibilidad sin conexión…</small>
+<p id="help10" hidden>Abre esta página en Chrome y pulsa ⋮. Busca «Añadir a pantalla de inicio» o «Instalar y crear acceso directo» y elige «Instalar». Si solo aparece «Crear acceso directo», espera a que termine la primera carga y actualiza.</p>
+<details><summary>Sonido y vibración</summary>
+<p>Recibe avisos de cierres confirmados o solo de rachas, según la opción del modelo local. Funciona con la aplicación visible y la cámara activa. La demo no emite avisos.</p>
+<label class="pref10"><input type="checkbox" id="sound10"> Sonido breve</label>
+<label class="pref10"><input type="checkbox" id="buzz10"> Vibración</label>
+<button id="test10">Probar aviso</button>
+<p id="alert10" role="status"></p></details>
 <details><summary>¿Cómo estima la siguiente vela?</summary><p>Busca el mismo par de colores de las dos últimas velas completas y cuenta el color que apareció dos posiciones después, dejando una vela intermedia como la que ahora se está formando. Usa ese patrón como referencia para la siguiente, sin incluir la vela en formación. Se toman como máximo 119 velas completas. Los porcentajes excluyen empates y se redondean a una décima. V6 exige 10 casos y una mayoría del 60 %. V7 responde en las mismas ocasiones y combina la frecuencia general con la asociada a uno, dos y tres colores. Da más peso a los métodos con menor error reciente al estimar cierres anteriores. Puede discrepar de V6. Las frecuencias visibles son las del par de colores de V6. Son umbrales experimentales, sin probabilidad de acierto validada. La demo genera datos artificiales con el sesgo del escenario elegido. Los resultados solo describen ese ejercicio. En cámara debes sincronizar el reloj a mano y mantener visible la vela en formación. No uses esto para operar.</p></details><footer><small>Simulación educativa y lectura aproximada de píxeles. Sin precios en directo ni ejecución de órdenes. La cámara y las fotos se procesan en este dispositivo. En imágenes se excluye la última vela y se estima el cuerpo por color. Las mechas y otros elementos pueden alterar la lectura.</small></footer>
-<script>
+</main><nav id="dock12" aria-label="Navegación"><button data-open="live"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16m-2-11h4v6H3zM12 2v18m-2-14h4v6h-4zM19 6v16m-2-11h4v7h-4z"/></svg>Monitor</button><button data-open="scan"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M2 12h20M8 8v1m8 6v1"/></svg>Escáner</button><button data-open="ai"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 0v7m0 6v7M3 7l6 4m6 2 6 4M3 17l6-4m6-2 6-4M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>IA local</button><button data-open="stats"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2-6L3 9m0-5v5h5m4-2v6l3 2"/></svg>Registro</button><button data-open="more"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4h4v4H9zm5 6h4v4h-4zm-8 6h4v4H6z"/></svg>Ajustes</button></nav><style>:root{color-scheme:dark;background:#050811}
+body{max-width:680px;min-height:100dvh;padding:0 12px calc(94px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 90% 0,#122337,transparent 45%),#070b14;color:#e6efff;font:14px system-ui;--a:#4ef4d1;--b:#ff6288}
+header{padding:12px 3px;letter-spacing:2.4px;font-size:17px}
+header em{font:600 10px monospace;color:var(--a);letter-spacing:1px;border:1px solid #22605a;background:#10332f;padding:3px 6px;border-radius:6px}
+header span{display:flex;align-items:center;gap:6px}
+header button{font-size:12px;padding:5px 10px;min-height:34px}
+#offline10{font-size:12px;display:block;margin:8px}
+#dock12{position:fixed;bottom:0;inset-inline:0;max-width:660px;margin:auto;z-index:12;display:flex;gap:2px;background:#0b1223f5;border:1px solid #24314c;border-bottom:none;backdrop-filter:blur(18px);border-radius:23px 23px 0 0;padding:6px 5px calc(7px + env(safe-area-inset-bottom))}
+#dock12 button{display:grid;justify-items:center;gap:4px;padding:8px 0;font-size:10px;border:none;background:none;color:#91a6c4}
+#dock12 svg{margin:0}
+#dock12 [aria-current=page]{background:linear-gradient(#183e43,#11232f);color:var(--a);box-shadow:inset 0 2px #4ef4d1}
+#dock12 [aria-current=page] svg{filter:drop-shadow(0 0 6px #4ef4d16b)}
+section,details,#lab12{border:1px solid #202e47;background:linear-gradient(125deg,#101b30,#0a111f);padding:12px;border-radius:16px;margin:9px 0}
+h2,#lab12 h2{font-size:19px;letter-spacing:-.45px}
+p,small,summary{font-size:12px;line-height:1.45;color:#a6b7d3}
+p:empty,small:empty{display:none}
+button,select{border-radius:10px;background:#162238;border-color:#253650;font-size:13px;min-height:39px;padding:8px}
+button:active{transform:scale(.97)}button:disabled{opacity:.55}
+#live10{padding:4px;border-radius:14px;background:#0e1729;border:1px solid #23334c;gap:4px;margin:0!important}
+#live10 button{background:transparent;border:0;color:#91a5c1;min-height:36px}
+#live10 button.active{background:#47eed0;color:#052220;box-shadow:0 0 14px #28ddba22}
+#meta{padding:2px 0 6px}#source,#label,#phase,#meta2 small{font-size:10px;letter-spacing:1.3px;font-weight:700}
+#source:before{content:'◆ ';color:var(--a)}
+#chart{height:clamp(160px,25dvh,270px);background:linear-gradient(0deg,#090f1b,#0c1626);border-radius:12px}
+#tip{font-size:11px;margin:2px 0 7px}
+#tools{margin:6px 0}#length{gap:6px;font-size:12px}#length>*{flex:0 1 auto}
+#length select,#tools>*,#zoom,#ema{min-height:34px;padding:6px;font-size:12px}
+#tools select{flex:2}#tools #speed{flex:1}
+#metrics{margin-top:8px!important}#metrics strong{font-size:16px}
+#signal12{border:1px solid #2a3851;background:linear-gradient(100deg,#132337,#111a2f);padding:10px;border-radius:12px;margin:8px 0 0}
+#freq{padding:6px;margin:5px 0}#pair strong{font-size:18px}
+#feed12{position:relative;overflow:hidden;border-radius:14px;background:black;margin:4px 0}
+#video{display:block;width:100%;height:auto}
+#feed12{max-height:56dvh;width:min(100%,var(--feedWidth,100%));margin-inline:auto}
+#marks12{position:absolute;pointer-events:none;outline:1px solid var(--a);box-shadow:0 0 0 100vmax #03101e88}
+#stopQuick{position:absolute;right:8px;top:8px;background:#29101ecf;color:white;border-color:#ff6288}
+#res12{position:absolute;bottom:6px;left:7px;padding:4px 6px;background:#020617d9;border-radius:6px;font:11px monospace}
+#return12{width:100%;color:#ffadbf}
+#tune12{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;margin:8px 0}
+#tune12 input{margin:6px 0}
+#setup{padding:4px 0}#stop{width:100%}
+#multi>p,#book p{margin:7px 0}
+#lab12{background:radial-gradient(ellipse at top right,#153847,transparent 53%),#0c1526}
+#bars12{margin:12px 0}
+#lab12 .stats12 strong{color:var(--a)}
+#lab12 .stats12 div{padding:10px 1px}
+@media(max-width:360px){body{padding-inline:7px}section,details,#lab12{padding:9px}#dock12 button{font-size:9px}}
+</style><script>
 const $=id=>document.getElementById(id),green='#53efca',red='#ff7387',v=$('video'),c=$('chart'),g=c.getContext('2d'),ph=$('photo'),ctx=ph.getContext('2d',{willReadFrequently:true})
 let data=[],mode='demo',running=true,elapsed=0,last=0,amount=40,show=true,selected=null,historyRows=[],stream=null,pic=null,token=0,frame=0,prevLog=0
 const rnd=()=>Math.random()-.5,avg=a=>a.reduce((x,y)=>x+y,0)/a.length
@@ -196,24 +242,69 @@ $('tip').textContent=selected===null?'Toca una vela para ver sus datos':'Vela '+
 function loop(now){let delta=Math.min(80,now-last);last=now
 if(mode==='demo'&&running&&!document.hidden){elapsed+=delta*Number($('speed').value);if(elapsed>=duration){tick(1);rollover();start();elapsed-=duration;analyse()}if(now-frame>40||duration-elapsed<=Math.min(5000,duration/4)&&!locked){frame=now;tick(elapsed/duration);estimate(duration-elapsed);$('clock').textContent=((duration-elapsed)/1000).toFixed(1)+' s';$('timer').value=elapsed/duration;draw()}}
 if(mode==='cam'&&session&&Date.now()-lastRead>2200){endSession('Sin fotogramas recientes');clearForecast()}
-if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>300&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
+if(mode==='cam'&&stream&&v.readyState>=2&&now-frame>(detector?155:295)&&v.currentTime!==lastVideoTime){lastVideoTime=v.currentTime;frame=now;scan(v)}
 requestAnimationFrame(loop)}
-const buffer=new Int32Array(3200)
-function scan(src){
-let W=src.videoWidth||src.width,H=src.videoHeight||src.height,f=+$('crop').value/100,b=+$('vertical').value/100,w=800,h=Math.max(20,Math.min(1400,Math.round(800*H*(1-2*b)/(W*(1-2*f)))))
-if(ph.width!==w)ph.width=w;if(ph.height!==h)ph.height=h;ctx.drawImage(src,W*f,H*b,W*(1-2*f),H*(1-2*b),0,0,w,h)
-let pixels=ctx.getImageData(0,0,w,h).data,cols=[],groups=[]
-buffer.fill(0)
+function detect12(pixels,w,h){const buffer=new Int32Array(3200),groups=[];let data=[];buffer.fill(0)
 for(let j=0,p=0;j<h;j++)for(let i=0;i<w;i++,p+=4){
 let r=pixels[p],a=pixels[p+1],z=pixels[p+2],s=shade(r,a,z)
 if(s){if(!buffer[i])buffer[i+1600]=j;buffer[i]++;buffer[i+800]+=s;buffer[i+2400]=j}}
 for(let i=0;i<w;i++){let count=buffer[i],sum=buffer[i+800],top=buffer[i+1600],bot=buffer[i+2400]
 if(count>=3&&bot-top<.65*h){let last=groups.at(-1);if(!last||last.at(-1).i<i-1)groups.push([]);groups.at(-1).push({i,top,bot,sum})}}
-data=[];for(let block of groups){if(block.length<2||block.length>65)continue;let top=Math.round(avg(block.map(z=>z.top))),bot=Math.round(avg(block.map(z=>z.bot))),up=avg(block.map(z=>z.sum))>0,l=h-bot,H=h-top;data.push({x:avg(block.map(z=>z.i)),purity:Math.abs(avg(block.map(z=>z.sum/(z.bot-z.top+1)))),h:H,l,o:up?l:H,c:up?H:l});ctx.fillStyle='white';ctx.fillRect(avg(block.map(z=>z.i))-2,top-6,4,4)}
-$('clock').textContent=data.length+' detectadas';analyse();draw();if(mode==='cam'){recordFrame(Date.now());if(!session)estimate(0)}else estimate(0)}
-function closeCam(){endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
+data=[];for(let block of groups){if(block.length<2||block.length>65)continue;let top=Math.round(avg(block.map(z=>z.top))),bot=Math.round(avg(block.map(z=>z.bot))),up=avg(block.map(z=>z.sum))>0,l=h-bot,H=h-top;data.push({x:avg(block.map(z=>z.i)),purity:Math.abs(avg(block.map(z=>z.sum/(z.bot-z.top+1)))),h:H,l,o:up?l:H,c:up?H:l})}return data}
+let detector=null,busy=false,began=0,scanEpoch=0
+function stopDetector(){
+ scanEpoch++;busy=false
+ detector?.terminate();detector=null
+}
+function startDetector(){
+ if(!window.Worker)return
+ try{
+ const script='const avg='+avg.toString()+';'+shade.toString()+detect12.toString()+';onmessage=({data:a})=>postMessage({marks:detect12(a.p,a.w,a.h),w:a.w,h:a.h,epoch:a.epoch})'
+ const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}))
+ try{detector=new Worker(url)}finally{URL.revokeObjectURL(url)}
+ detector.onerror=()=>stopDetector()
+ detector.onmessage=({data:a})=>{
+ busy=false
+ if(mode==='cam'&&a.epoch===scanEpoch&&performance.now()-began<550)render12(a.marks,a.w,a.h)
+ }
+ }catch{stopDetector()}
+}
+function preview12(){
+ const f=+$('crop').value,b=+$('vertical').value
+ Object.assign($('marks12').style,{left:f+'%',top:b+'%',width:(100-2*f)+'%',height:(100-2*b)+'%'})
+}
+function render12(marks,w,h){
+ data=marks
+ let dots=ctx
+ if(mode==='cam'){
+ const layer=$('marks12')
+ if(layer.width!==w)layer.width=w
+ if(layer.height!==h)layer.height=h
+ dots=layer.getContext('2d');dots.clearRect(0,0,w,h)
+ }
+ dots.fillStyle='white'
+ for(const t of marks)dots.fillRect(t.x-2,h-t.h-6,4,4)
+ $('clock').textContent=data.length+' detectadas';analyse();draw()
+ if(mode==='cam'){recordFrame(Date.now());if(!session)estimate(0)}else estimate(0)
+}
+function scan(src){
+ if(busy&&performance.now()-began>700)stopDetector()
+ if(busy)return
+ let W=src.videoWidth||src.width,H=src.videoHeight||src.height
+ if(!W||!H)return
+ let f=+$('crop').value/100,b=+$('vertical').value/100,w=800,h=Math.max(20,Math.min(1400,Math.round(w*H*(1-2*b)/(W*(1-2*f)))))
+ if(ph.width!==w)ph.width=w;if(ph.height!==h)ph.height=h
+ ctx.drawImage(src,W*f,H*b,W*(1-2*f),H*(1-2*b),0,0,w,h)
+ const p=ctx.getImageData(0,0,w,h).data
+ if(mode==='cam'&&detector){
+  busy=true;began=performance.now()
+  try{detector.postMessage({p,w,h,epoch:scanEpoch},[p.buffer]);return}catch{stopDetector()}
+ }
+ render12(detect12(p,w,h),w,h)
+}
+function closeCam(){stopDetector();endSession();token++;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null}
 function switchTo(k){
-closeCam();mode=k;historyRows=[];$('lines').textContent='';$('msg').textContent='';selected=null;data=[];clearForecast()
+closeCam();mode=k;$('feed12').hidden=k!=='cam';ph.hidden=k==='cam';$('return12').hidden=true;$('res12').textContent='';preview12();historyRows=[];$('lines').textContent='';$('msg').textContent='';selected=null;data=[];clearForecast()
 for(let id of ['cam','demo','img'])$(id).classList.toggle('active',id===k)
 $('source').textContent={cam:'CÁMARA · PÍXELES',img:'IMAGEN · PÍXELES',demo:'SIMULACIÓN'}[k]
 $('visual').hidden=k==='demo';$('tools').hidden=$('timer').hidden=k!=='demo';$('stop').hidden=k!=='cam';$('clock').textContent='';$('setup').hidden=k!=='cam';$('length').hidden=k==='img';analyse();draw()
@@ -221,10 +312,18 @@ $('visual').hidden=k==='demo';$('tools').hidden=$('timer').hidden=k!=='demo';$('
 $('demo').onclick=()=>{switchTo('demo');play(true);reset()}
 $('img').onclick=()=>$('pick').click()
 $('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';let id=token;try{let p=await createImageBitmap(f);if(id!==token)return;switchTo('img');pic=p;scan(pic)}catch{$('msg').textContent='No se pudo leer. Prueba con un PNG o JPG.'}}
-$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();s.getVideoTracks()[0].onended=()=>{if(stream===s){$('demo').click();$('msg').textContent='Cámara desconectada. Revisa el registro visual.'}}}catch{if(token===id){$('demo').click();$('msg').textContent='Cámara no disponible. Usa Imagen o abre la página por HTTPS y permite la cámara.'}}}
+$('cam').onclick=async()=>{switchTo('cam');$('period').value='60000';duration=60000;let id=token;try{let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:60}},audio:false});if(id!==token){s.getTracks().forEach(t=>t.stop());return}stream=s;lastVideoTime=-1;v.srcObject=s;await v.play();if(id!==token)return
+ startDetector()
+ const track=s.getVideoTracks()[0]
+ v.onresize=()=>{if(token!==id||!v.videoHeight)return
+ $('feed12').style.setProperty('--feedWidth',56*v.videoWidth/v.videoHeight+'dvh')
+ $('res12').textContent=v.videoWidth+' × '+v.videoHeight}
+ v.onresize()
+ try{if(track.getCapabilities?.().focusMode?.includes('continuous'))track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{})}catch{}
+ track.onended=()=>{if(stream===s){$('demo').click();$('msg').textContent='Cámara desconectada. Revisa el registro visual.'}}}catch{if(token===id){$('demo').click();$('msg').textContent='Cámara no disponible. Usa Imagen o abre la página por HTTPS y permite la cámara.'}}}
 $('stop').onclick=()=>$('demo').click()
 for(let ev of ['pagehide','visibilitychange'])window.addEventListener(ev,()=>{if(mode==='cam'&&(document.hidden||ev==='pagehide'))$('demo').click()})
-for(let id of ['crop','vertical'])$(id).oninput=()=>{samples=[];if(mode==='img')scan(pic)}
+for(let id of ['crop','vertical'])$(id).oninput=()=>{samples=[];scanEpoch++;preview12();if(mode==='img')scan(pic)}
 function play(on){running=on;$('pause').textContent=on?'Pausa':'Seguir';if(on)selected=null}
 $('pause').onclick=()=>play(!running)
 $('scene').onchange=()=>{clearForecast();play(true);reset()}
@@ -747,7 +846,7 @@ function initPhone10(){
  const check=()=>{if(worker.state==='activated'){clearTimeout(timer);ok()}else if(worker.state==='redundant'){clearTimeout(timer);fail()}}
  worker.addEventListener('statechange',check);check()
  })
- const key='horus12:'+new URL('./',location.href).pathname+':1'
+ const key='horus12:'+new URL('./',location.href).pathname+':2'
  const cache=await caches.open(key)
  for(const name of ['Horus-V12.html','horus-v12.webmanifest','horus-192.png','horus-512.png'])if(!await cache.match(new URL(name,location.href).href))throw Error()
  info.textContent='● Lista para usar sin conexión';info.style.color='#53efca'
@@ -877,6 +976,23 @@ function example12(){
  }
  window.addEventListener('horus-refresh',draw)
  draw()
+})()
+</script><script>;(()=>{
+ const pages=[...document.querySelectorAll('[data-page]')],dock=[...document.querySelectorAll('[data-open]')]
+ function showPage(name){
+  for(const p of pages)p.hidden=p.dataset.page!==name
+  for(const b of dock)b.setAttribute('aria-current',b.dataset.open===name?'page':'false')
+  $('return12').hidden=mode!=='cam'||name==='live'
+  window.scrollTo(0,0)
+  if(name==='live')requestAnimationFrame(draw)
+ }
+ dock.forEach(b=>b.onclick=()=>showPage(b.dataset.open))
+ $('return12').onclick=()=>showPage('live')
+ $('goto12').onclick=()=>{showPage('live');if(mode!=='cam')$('cam').click()}
+ $('review').addEventListener('click',()=>showPage('stats'))
+ $('stopQuick').onclick=()=>$('stop').click()
+ $('cam').addEventListener('click',()=>window.scrollTo(0,0))
+ showPage('live')
 })()
 </script></html>
 
